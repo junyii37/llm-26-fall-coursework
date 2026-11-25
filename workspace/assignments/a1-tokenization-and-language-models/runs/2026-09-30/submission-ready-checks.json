@@ -1,0 +1,50 @@
+{
+  "validated_at_utc": "2026-09-30T13:32:48.623667+00:00",
+  "status": "passed",
+  "submission_files": [
+    "a1/__init__.py",
+    "a1/bpe.py",
+    "a1/ngram.py",
+    "a1/nplm.py",
+    "a1/evaluate.py",
+    "results.json",
+    "report.md"
+  ],
+  "sha256": {
+    "a1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "a1/bpe.py": "e70093454ccb0f8b0246e7ddbf6fdbf0174f3a054b648e525353bba260777eb5",
+    "a1/ngram.py": "0e2e5240b870140bbff0b02aae0e8056e3ce9b97ebb8fd0ba97a67bebc08a0f1",
+    "a1/nplm.py": "0aea689fc2bc5e02c5282b3a4543db3020b75189b2483b64c09ddc36c6317efa",
+    "a1/evaluate.py": "9dc8b8b9738b913c6be20d46856ec64cf3ce3dda9ad7663e8433c7086d866442",
+    "results.json": "60629a3c3c6fa12586c3673721076267d1fec8c4250d572efa5294e9011e45e6",
+    "report.md": "a6b3bb7edc33693bc343bfd00b2f51c099cea4ad4de9637303dc65e234332db0",
+    "runs/2026-09-30/final-audit.json": "d894b20beadbcdad642cd1ae666e975cddef444010c7a6629b1dc58a4339730a",
+    "runs/2026-09-30/final-audit.log": "db7bf06381c5ad067431c66cb15433f5837b3d17abd10c0a0a77c7ef5d7028c1",
+    "runs/2026-09-30/tests-final.log": "63731435c9ed22adfbdf5d6721ec91b11288e10f08c1373661c913ee1d866fd7",
+    "runs/2026-09-30/checkpoint-dev-validation.json": "af841a221492ea2805d0261cc9d66be0bc21eeff3290e37fa32c761d2e21cd0e"
+  },
+  "archive_created": true,
+  "tests": "25 passed",
+  "report_words_sections_2_to_4_excluding_tables": 411,
+  "hidden_instructor_tests_available": false,
+  "remote_working_directory": "/tmp/codex-a1-20260930-final-audit",
+  "provider_instance_id": "c6b24493-cd90-49d9-81d9-f42445aee75c",
+  "provider_state": "stopped",
+  "provider_stopped_verified_at_utc": "2026-09-30T13:35:47.720160+00:00",
+  "provider_verification": "Provider detail page shows stopped; SSH link disabled; no node assigned.",
+  "post_remote_report_edit": {
+    "reason": "Shortened AI-use disclosure after student confirmed compliance with course policy.",
+    "previous_remote_verified_report_sha256": "fe3dcf494d8d3d27077f50e78a05fdb5b7390bfad9c5fc7a60f2c6c96278596e",
+    "new_locally_validated_report_sha256": "a6b3bb7edc33693bc343bfd00b2f51c099cea4ad4de9637303dc65e234332db0",
+    "validated_at_utc": "2026-09-30T13:41:07.299955+00:00",
+    "official_report_check": "passed",
+    "code_and_results_unchanged": true
+  },
+  "archive_created_at_utc": "2026-09-30T13:45:04.496860+00:00",
+  "archive_path": "/Users/hejunyi/Documents/FDU/fdu-26-fall/llm-26-fall/workspace/assignments/a1-tokenization-and-language-models/a1-26210980043.zip",
+  "local_upload_file": "/Users/hejunyi/Downloads/a1-26210980043.zip",
+  "archive_sha256": "f066efd809327287bfc419bd2d720e58475e5f7630832a7381f97691bb12fac4",
+  "archive_size_bytes": 19621,
+  "archive_validation": "CRC passed; exact seven-file allowlist; every archived byte matches checked source; local upload copy identical.",
+  "elearning_submission_status": "awaiting student manual upload and final submit"
+}

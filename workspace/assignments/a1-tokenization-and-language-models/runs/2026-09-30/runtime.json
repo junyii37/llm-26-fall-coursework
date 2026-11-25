@@ -1,0 +1,72 @@
+{
+  "date": "2026-09-30",
+  "run_id": "codex-a1-20260930-run02",
+  "server_alias": "fdu-llm",
+  "server_hostname": "llm-course-ssh--f42445aee75c-b2h4kzj4kh",
+  "remote_working_copy": "/tmp/codex-a1-20260930-run02/a1-tokenization-and-language-models",
+  "remote_working_copy_persistence": "temporary; results, logs, and selected neural checkpoint were copied to the ignored local workspace",
+  "environment": {
+    "python": "3.12.3",
+    "pytorch": "2.6.0",
+    "torch_cuda_runtime": "12.6",
+    "pytest": "7.2.0",
+    "accelerator": "PPU-ZW810",
+    "accelerator_memory_bytes": 103079215104,
+    "accelerator_multiprocessors": 72,
+    "driver": "1.5.3-5239a4",
+    "cuda_available": true
+  },
+  "execution_policy": {
+    "bpe": "CPU; standard library implementation",
+    "ngram": "CPU; standard library implementation",
+    "neural_ngram": "CUDA PPU-ZW810",
+    "omp_num_threads": 2,
+    "torch_interop_threads": 1,
+    "torch_seed": 0
+  },
+  "data_checksums": "all files verified against data/SHA256SUMS on fdu-llm",
+  "full_experiment_command": "OMP_NUM_THREADS=2 python -u a1/evaluate.py data/",
+  "full_experiment_status": "success (exit code 0)",
+  "tests": {
+    "command": "OMP_NUM_THREADS=2 python -m pytest -q --disable-warnings tests/",
+    "result": "22 passed; 5910 warnings; 5.43 seconds",
+    "scope": "8 public tests and 14 private edge/independent-oracle tests"
+  },
+  "supplemental_experiments": {
+    "bpe": "40 deterministic random Unicode corpora compared against independent full-recount BPE; round trips also checked for empty, ASCII, accented, emoji, and Chinese strings",
+    "ngram": "independent count/probability checks through order 4; EOS and unseen histories; EM likelihood trace for all 20 iterations",
+    "interpolation": "uniform weights versus 20-step dev-tuned EM weights for orders 1-3 on both corpora",
+    "context_matched_ngram": "order-4 statistical model (three-token context), tuned on dev and evaluated on test for both corpora",
+    "sparsity": "order-3 and order-4 unseen-history and unseen-continuation rates on dev",
+    "neural": "same-seed three-epoch baseline and up-to-30-epoch early stopping; patience 5; min_delta 0.001 nats/token; end-of-epoch train/dev losses; best-dev checkpoint restored",
+    "generation": "three interpolated-trigram samples with fixed seeds 11, 23, and 37",
+    "selected_neural_epoch": 21,
+    "stopped_after_epoch": 26,
+    "neural_test_baseline": {"perplexity": 17.6, "bits_per_byte": 1.3114},
+    "neural_test_early_stopped": {"perplexity": 16.7, "bits_per_byte": 1.2876},
+    "statistical_order4_tinystories_test_bits_per_byte": 1.1549
+  },
+  "validation": {
+    "results_schema": "required sources, orders, and metrics present; extra diagnostic outputs stored separately",
+    "numerics": "metrics finite and positive; interpolation weights normalized; EM dev bits/byte non-increasing across iterations",
+    "neural_model": "best checkpoint epoch matches minimum dev-loss epoch; checkpoint metric matches results.json; parameter counts and five neighbours per query verified",
+    "samples": "three non-empty deterministic interpolated-trigram samples verified",
+    "copy_integrity": "SHA-256 hashes of results, supplement, checkpoint, and logs match remote copies"
+  },
+  "artifact_sha256": {
+    "results.json": "7490ff635c46c5084997fa550e312387425cb292a32b10f9ccff6800e8e350d2",
+    "runs/2026-09-30/supplemental.json": "a3b96577d43f23ea3967d0fc4c6d36933a1e1353c81e7f78c955167d3657a057",
+    "runs/2026-09-30/nplm-best.pt": "d12025cc1da9e4686de327ca8aa37de0f47b7375d57c941da9fb06ef75ba4ea2",
+    "runs/2026-09-30/full-extended-experiment.log": "d5b423b1570452768242b65bbba462d11e81c00c85d23ba1ac2a5b91be8ea22d",
+    "runs/2026-09-30/tests-extended.log": "453c76a164b5e32746a7fc4d1fe0c493f002595a84645199be9d8701b873f275"
+  },
+  "provider_instance": {
+    "name": "llm-course-ssh",
+    "instance_id": "c6b24493-cd90-49d9-81d9-f42445aee75c",
+    "state": "stopped",
+    "verified_stopped_at_utc": "2026-09-30 11:45:42 UTC",
+    "verified_in_provider_ui": "detail page shows 已停止 and 停止成功; SSH disabled; no node assigned",
+    "auto_stop_policy": "disabled",
+    "mode": "direct stop after local artifacts and SHA-256 copies were verified"
+  }
+}

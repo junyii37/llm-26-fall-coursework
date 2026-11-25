@@ -1,0 +1,86 @@
+{
+  "corpora": {
+    "tinystories": {
+      "round_trip_documents": 14863,
+      "test_bytes": 998009,
+      "test_tokens_excluding_eos": 315078,
+      "test_documents": 1276,
+      "vocab_size": 1000,
+      "merges": 744,
+      "bytes_per_token": 3.167,
+      "mle_order1_unseen_history_events": 0,
+      "mle_order2_unseen_history_events": 0,
+      "mle_order3_unseen_history_events": 2992
+    },
+    "chinese": {
+      "round_trip_documents": 2768,
+      "test_bytes": 999707,
+      "test_tokens_excluding_eos": 406103,
+      "test_documents": 232,
+      "vocab_size": 1000,
+      "merges": 744,
+      "bytes_per_token": 2.462,
+      "mle_order1_unseen_history_events": 0,
+      "mle_order2_unseen_history_events": 2,
+      "mle_order3_unseen_history_events": 11932
+    }
+  },
+  "mle_changes": [
+    {
+      "corpus": "tinystories",
+      "order": 3,
+      "before": {
+        "perplexity": 46.45,
+        "bits_per_byte": 1.7553
+      },
+      "after": {
+        "perplexity": 40.76,
+        "bits_per_byte": 1.6956
+      }
+    },
+    {
+      "corpus": "chinese",
+      "order": 2,
+      "before": {
+        "perplexity": 118.23,
+        "bits_per_byte": 2.7986
+      },
+      "after": {
+        "perplexity": 118.22,
+        "bits_per_byte": 2.7986
+      }
+    },
+    {
+      "corpus": "chinese",
+      "order": 3,
+      "before": {
+        "perplexity": 3651.25,
+        "bits_per_byte": 4.81
+      },
+      "after": {
+        "perplexity": 2433.61,
+        "bits_per_byte": 4.5722
+      }
+    }
+  ],
+  "data_checksums_verified": 18,
+  "neural": {
+    "checkpoint_epoch": 21,
+    "test_predictions": 316354,
+    "device": "cuda",
+    "test_metrics": {
+      "perplexity": 16.7,
+      "bits_per_byte": 1.2876
+    },
+    "parameter_counts_and_neighbours": "verified"
+  },
+  "elapsed_seconds": 568.68,
+  "status": "passed",
+  "code_sha256": {
+    "a1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "a1/nplm.py": "0aea689fc2bc5e02c5282b3a4543db3020b75189b2483b64c09ddc36c6317efa",
+    "a1/ngram.py": "0e2e5240b870140bbff0b02aae0e8056e3ce9b97ebb8fd0ba97a67bebc08a0f1",
+    "a1/evaluate.py": "9dc8b8b9738b913c6be20d46856ec64cf3ce3dda9ad7663e8433c7086d866442",
+    "a1/bpe.py": "e70093454ccb0f8b0246e7ddbf6fdbf0174f3a054b648e525353bba260777eb5"
+  }
+}

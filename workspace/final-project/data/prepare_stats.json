@@ -1,0 +1,18 @@
+{
+  "raw": 5383,
+  "kept": 5380,
+  "dropped": {
+    "answer_mismatch": 3,
+    "too_long": 0
+  },
+  "dev": 200,
+  "pool": 5180,
+  "test": 500,
+  "max_len": 4608,
+  "split_seed": 0,
+  "pool_response_tokens": {
+    "long": 7138950,
+    "short": 2239499,
+    "answer": 69753
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "dev_n": 200,
+  "pool_n": 5180,
+  "pool_response_tokens_including_eos": {
+    "long": 7138950,
+    "short": 2239499,
+    "answer": 69753
+  },
+  "retained_final_box": {
+    "512": {
+      "long": 6,
+      "short": 166,
+      "both": 6,
+      "neither": 34,
+      "long_only": 0,
+      "short_only": 160
+    },
+    "1024": {
+      "long": 84,
+      "short": 199,
+      "both": 84,
+      "neither": 1,
+      "long_only": 0,
+      "short_only": 115
+    },
+    "2048": {
+      "long": 171,
+      "short": 200,
+      "both": 171,
+      "neither": 0,
+      "long_only": 0,
+      "short_only": 29
+    }
+  },
+  "whole_question_coverage": {
+    "short_questions": 5180,
+    "budget": 2239499,
+    "long_by_seed": [
+      {
+        "seed": 1,
+        "long_questions": 1650,
+        "long_response_tokens": 2239332
+      },
+      {
+        "seed": 2,
+        "long_questions": 1639,
+        "long_response_tokens": 2239487
+      },
+      {
+        "seed": 3,
+        "long_questions": 1611,
+        "long_response_tokens": 2239396
+      }
+    ]
+  }
+}

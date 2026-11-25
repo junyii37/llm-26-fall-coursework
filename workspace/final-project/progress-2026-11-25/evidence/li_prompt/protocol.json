@@ -1,0 +1,35 @@
+{
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "seed": 20261125,
+  "cap": 512,
+  "dtype": "bfloat16",
+  "device": "mps",
+  "torch": "2.14.0",
+  "transformers": "5.22.1",
+  "ids": [
+    "train-00068",
+    "train-02225",
+    "train-02959",
+    "train-03747",
+    "train-01691",
+    "train-00215",
+    "train-03395",
+    "train-02683",
+    "train-01148",
+    "train-04445",
+    "train-03173",
+    "train-05254",
+    "train-00719",
+    "train-02137",
+    "train-04142",
+    "train-05210"
+  ],
+  "prompt_template": "Solve the following math problem. Present the final answer in the format: Final Answer: \\boxed{your_answer}.\nProblem: {problem}\nAnswer:",
+  "stop": [
+    "\n\nProblem:",
+    "\nProblem:"
+  ],
+  "greedy": true,
+  "prompt_source": "https://github.com/Small-Model-Gap/Small-Model-Learnability-Gap/blob/1863f15a7c58b8a69fb1d18235ea85bca26d0484/lm-evaluation-harness/lm_eval/tasks/hendrycks_math_500/hendrycks_math_500.yaml"
+}

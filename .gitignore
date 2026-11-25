@@ -49,6 +49,16 @@ checkpoints/
 
 # uv.lock is intentionally tracked for reproducible course environments.
 
-# Student workspace: everything inside is local except the README
+# Personal coursework tracked in the private repository
 workspace/*
 !workspace/README.md
+!workspace/assignments/
+!workspace/final-project/
+!workspace/projects/
+!workspace/notes/
+!workspace/slides/
+!workspace/remote/
+!workspace/llm-26-fall-project-context.md
+workspace/notes/.pdf-build/
+workspace/remote/a100/downloads/
+workspace/final-project/results/

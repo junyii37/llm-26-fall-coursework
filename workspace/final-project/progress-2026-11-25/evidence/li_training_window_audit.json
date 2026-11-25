@@ -1,0 +1,28 @@
+{
+  "type": "Local length audit of the public UWNSL MATH long and short solutions. Counts are before any truncation.",
+  "training_repository_commit": "1863f15a7c58b8a69fb1d18235ea85bca26d0484",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "tokenizer_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "template_segments_encoded_separately_without_added_tokens": [
+    "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n",
+    "<|im_start|>user\n{problem}<|im_end|>\n<|im_start|>assistant\n",
+    "{solution}<|im_end|>\n"
+  ],
+  "public_config_cutoff_len": 8192,
+  "results": {
+    "long": {
+      "dataset_sha256": "195cb2e36a0648c0ab237a8d160245cb548de7bdebc4ebffbbb30aad9e868b78",
+      "records": 5383,
+      "max_sequence_tokens": 4052,
+      "over_8192": 0,
+      "over_16384": 0
+    },
+    "short": {
+      "dataset_sha256": "e359f2ebf2a68f56b296e2b5a4a6da7ce5431576404b48c77026e55f75d69e1b",
+      "records": 5383,
+      "max_sequence_tokens": 1976,
+      "over_8192": 0,
+      "over_16384": 0
+    }
+  }
+}

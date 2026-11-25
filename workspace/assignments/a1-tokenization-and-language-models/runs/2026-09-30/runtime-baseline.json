@@ -1,0 +1,53 @@
+{
+  "date": "2026-09-30",
+  "server_alias": "fdu-llm",
+  "server_hostname": "llm-course-ssh--f42445aee75c-b2h4kzj4kh",
+  "remote_working_copy": "/tmp/codex-a1-20260930-run01/a1-tokenization-and-language-models",
+  "remote_working_copy_persistence": "temporary; run records and results are copied to this ignored local workspace",
+  "environment": {
+    "python": "3.12.3",
+    "pytorch": "2.6.0",
+    "torch_cuda_runtime": "12.6",
+    "pytest": "7.2.0",
+    "accelerator": "PPU-ZW810",
+    "accelerator_memory_bytes": 103079215104,
+    "accelerator_multiprocessors": 72,
+    "driver": "1.5.3-5239a4",
+    "cuda_available": true
+  },
+  "execution_policy": {
+    "bpe": "CPU; standard library implementation",
+    "ngram": "CPU; standard library implementation",
+    "neural_ngram": "CUDA accelerator when available, CPU fallback otherwise",
+    "omp_num_threads": 2,
+    "torch_interop_threads": 1,
+    "torch_seed": 0
+  },
+  "data_checksums": "verified against data/SHA256SUMS on fdu-llm",
+  "full_experiment_command": "OMP_NUM_THREADS=2 python -u a1/evaluate.py data/",
+  "full_experiment_status": "success (exit code 0)",
+  "tests": {
+    "command": "OMP_NUM_THREADS=2 python -m pytest -q --disable-warnings tests/",
+    "result": "17 passed; 5604 warnings",
+    "scope": "repository public tests and workspace edge-case tests"
+  },
+  "validation": {
+    "data_checksums": "all files match data/SHA256SUMS on fdu-llm",
+    "results_schema": "matches manifest.toml; both sources and all required model rows present",
+    "numerics": "all values finite and positive where required; interpolation weights sum to 1 within rounding tolerance",
+    "neural_model": "3 epochs; dev loss decreased; parameter-count tie difference verified; 5 neighbours per queried token",
+    "copy_integrity": "SHA-256 matches remote copies"
+  },
+  "artifact_sha256": {
+    "results.json": "f6acaf308045f5e764724b00e5e248c2fbb53484d88304fd4dcfea6b614af5b1",
+    "runs/2026-09-30/full-experiment.log": "734f215796ddcdfdfb4664f7e83740effdba809ed8e8c4c0f67e37faf7cb61b2",
+    "runs/2026-09-30/tests.log": "e6c9d966fe5b58236963ee16c1f83ae8e816effc342eed62b9bc93b2594c21d1"
+  },
+  "provider_instance": {
+    "name": "llm-course-ssh",
+    "state": "stopped",
+    "stopped_at_utc": "2026-09-30 09:34:23 UTC",
+    "verified_in_provider_ui": "instance list shows 已停止 and offers 启动",
+    "mode": "direct stop; local copies of results and logs verified first"
+  }
+}

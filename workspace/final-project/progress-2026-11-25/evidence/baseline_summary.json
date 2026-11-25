@@ -1,0 +1,49 @@
+{
+  "graded_by_max_generated_tokens": {
+    "128": {
+      "correct": 0,
+      "wrong": 0,
+      "malformed": 1,
+      "truncated": 15
+    },
+    "256": {
+      "correct": 3,
+      "wrong": 0,
+      "malformed": 3,
+      "truncated": 10
+    },
+    "512": {
+      "correct": 5,
+      "wrong": 1,
+      "malformed": 4,
+      "truncated": 6
+    }
+  },
+  "n": 16,
+  "sum_generation_seconds": 254.846,
+  "sum_generated_tokens": 5578,
+  "max_observed_post_question_mps_driver_mib": 1426,
+  "post_hoc_review_of_unboxed_final_answers": {
+    "train-02225": {
+      "plain_text_final_answer": "2",
+      "gold": "2",
+      "final_answer_matches": true
+    },
+    "train-02683": {
+      "plain_text_final_answer": "60",
+      "gold": "60",
+      "final_answer_matches": true
+    },
+    "train-04445": {
+      "plain_text_final_answer": "50%",
+      "gold": "50",
+      "final_answer_matches": true
+    },
+    "train-00719": {
+      "plain_text_final_answer": "24",
+      "gold": "6",
+      "final_answer_matches": false
+    }
+  },
+  "prepared_data_sha256": "ee5e7b1755c061b526538cbc0ada5f9a962c57253c6c63b133c4edf9ef60bc32"
+}

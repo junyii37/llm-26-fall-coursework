@@ -1,0 +1,15 @@
+{
+  "criterion": "Post-hoc, unblinded inspection of every completed answer the automatic scorer rejected. Credit an explicit final value or set equivalent to the reference, including prose and units appropriate to the question. Keep the automatic credit for accepted answers and zero for all truncated generations. No credit is assigned for reasoning quality.",
+  "original": {
+    "train-02225": {"matches": true, "note": "Explicitly sums the reciprocals to 2; no box."},
+    "train-02683": {"matches": true, "note": "Explicit final value 60; no box."},
+    "train-04445": {"matches": true, "note": "States 50 percent, the requested percentage, without a box. The inequality in the explanation is reversed."},
+    "train-05254": {"matches": false, "note": "Boxes [1, 8]. The real cube roots are defined on the entire real line."},
+    "train-00719": {"matches": false, "note": "States 24. The smallest number with both prime factors is 6."}
+  },
+  "li": {
+    "train-02225": {"matches": false, "note": "Lists the reciprocals but stops without giving their sum."},
+    "train-04445": {"matches": true, "note": "Again states 50 percent without a box. The explanation still reverses the inequality."},
+    "train-05254": {"matches": true, "note": "The boxed prose says the domain is all real numbers, equivalent to the reference interval. Math-Verify rejected it."}
+  }
+}

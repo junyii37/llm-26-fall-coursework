@@ -1,0 +1,7 @@
+{
+  "selected_epoch": 21,
+  "checkpoint_dev_loss": 2.8369030402381408,
+  "history_minimum_dev_loss": 2.8369030602287757,
+  "absolute_difference": 1.9990634925193262e-08,
+  "status": "passed"
+}

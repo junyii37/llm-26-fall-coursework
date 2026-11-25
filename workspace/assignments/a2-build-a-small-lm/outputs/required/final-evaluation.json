@@ -1,0 +1,51 @@
+{
+  "checkpoint_sha256": {
+    "baseline": "7bd56677c1697440b3844715640965e5526b99911de18920ddf34a0b566dcfbd",
+    "dedup": "dfd2c9f20f87e7397ce7949fae72b634f4813498187583a8ab0911d64307a7c9"
+  },
+  "losses": {
+    "baseline": {
+      "loss": 3.7090080747954204,
+      "tokens": 25080
+    },
+    "dedup": {
+      "loss": 3.710295258298445,
+      "tokens": 25080
+    }
+  },
+  "environment": {
+    "timestamp": "2026-10-23T18:01:51.742323+00:00",
+    "python": "3.11.16",
+    "torch": "2.14.0",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "arm",
+    "logical_cpus": 6,
+    "threads": 2,
+    "command": [
+      "/Users/hejunyi/.cache/uv/builds-v0/.tmpsqpyyf/bin/python",
+      "run.py",
+      "finalize",
+      "--out",
+      "outputs/required",
+      "--results",
+      "results.json"
+    ],
+    "git_revision": "ef96ca76ada1028a424f24b518655aacc4cbffc8",
+    "git_dirty": false,
+    "packages": {
+      "torch": "2.14.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.4.6",
+      "psutil": "7.2.2"
+    },
+    "source_sha256": {
+      "run.py": "962699f4db68fab2cac4209d52fe69a8cdfd5e134a977b87b42e8cad69346a1b",
+      "support.py": "17d2660dbe91757f3671a27e30c95ea282a44e29a40844c6e51f840fb24be694",
+      "a2/__init__.py": "69d868a29eec39d5703d1405393ac15b18b1041d37614f8b56b9792dfb8466a1",
+      "a2/data_policy.py": "44380e041bafbb719d1ed4d31d00c8b88648f13be6b48f8599f6ff38e52f6af5",
+      "a2/generate.py": "63924d375cc0766d9ccf8a9b34c9aada5c93dd491afb1f9adb8851fd556c5d1f",
+      "a2/model.py": "f43f8b70620038a80f64ab6f44c117707f371da6c97a754ee2d6f75033858590",
+      "a2/train.py": "a1e42e6519ea6bf3fb83c7247982037cbcd54fa503d39c04f5e1de07e7889c05"
+    }
+  }
+}

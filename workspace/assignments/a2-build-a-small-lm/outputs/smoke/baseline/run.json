@@ -1,0 +1,188 @@
+{
+  "condition": "baseline",
+  "config": {
+    "model": {
+      "vocab_size": 4096,
+      "context": 32,
+      "width": 32,
+      "heads": 4,
+      "layers": 1,
+      "ff_width": 64,
+      "norm": "pre"
+    },
+    "steps": 8,
+    "batch_size": 2,
+    "warmup_steps": 2,
+    "max_lr": 0.001,
+    "min_lr_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "weight_decay": 0.01,
+    "seed": 20261009,
+    "threads": 2,
+    "eval_every": 4
+  },
+  "environment": {
+    "timestamp": "2026-10-17T13:54:00.146996+00:00",
+    "python": "3.11.17",
+    "torch": "2.14.0+cu130",
+    "platform": "Linux-5.10.134-16.3.al8.x86_64-x86_64-with-glibc2.35",
+    "processor": "x86_64",
+    "logical_cpus": 128,
+    "threads": 2,
+    "command": [
+      "/inspire/hdd/project/fdu-llm-26-fall/public/hejunyi/llm-26-fall/workspace/assignments/a2-build-a-small-lm/.venv/bin/python",
+      "run.py",
+      "suite",
+      "--config",
+      "configs/smoke.json",
+      "--out",
+      "outputs/smoke"
+    ],
+    "git_revision": null,
+    "git_dirty": null,
+    "packages": {
+      "torch": "2.14.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.4.6",
+      "psutil": "7.2.2"
+    },
+    "source_sha256": {
+      "run.py": "962699f4db68fab2cac4209d52fe69a8cdfd5e134a977b87b42e8cad69346a1b",
+      "support.py": "17d2660dbe91757f3671a27e30c95ea282a44e29a40844c6e51f840fb24be694",
+      "a2/__init__.py": "69d868a29eec39d5703d1405393ac15b18b1041d37614f8b56b9792dfb8466a1",
+      "a2/data_policy.py": "44380e041bafbb719d1ed4d31d00c8b88648f13be6b48f8599f6ff38e52f6af5",
+      "a2/generate.py": "63924d375cc0766d9ccf8a9b34c9aada5c93dd491afb1f9adb8851fd556c5d1f",
+      "a2/model.py": "f43f8b70620038a80f64ab6f44c117707f371da6c97a754ee2d6f75033858590",
+      "a2/train.py": "a1e42e6519ea6bf3fb83c7247982037cbcd54fa503d39c04f5e1de07e7889c05"
+    }
+  },
+  "data_manifest_sha256": "96e3df52703fd8c7177127c61de7f41293109bd12fa52b781978249c0f748350",
+  "tokenizer_sha256": "9c787a3b080c6322e2ccaeba032cee17ca9d080198c7d684d118c7a253432e0a",
+  "initial_model_sha256": "5e9737c3748b1981f33c3e8c7dc575d97713553c5fccfddd29c10eadc73bad72",
+  "final_model_sha256": "4952c693f9f74e8f82938fa2867bdecd646f07da7b973bb60deeea5f94eb0aaa",
+  "parameters": 140480,
+  "completed_steps": 8,
+  "tokens_processed": 512,
+  "retained_documents": 2816,
+  "corpus_tokens": 577449,
+  "removed_to_retained": {},
+  "history": [
+    {
+      "step": 1,
+      "lr": 0.0005,
+      "loss": 8.317842483520508,
+      "grad_norm": 1.1784757375717163
+    },
+    {
+      "step": 2,
+      "lr": 0.001,
+      "loss": 8.320955276489258,
+      "grad_norm": 1.1766357421875
+    },
+    {
+      "step": 3,
+      "lr": 0.0009397114317029974,
+      "loss": 8.323593139648438,
+      "grad_norm": 1.270068645477295
+    },
+    {
+      "step": 4,
+      "lr": 0.0007750000000000001,
+      "loss": 8.275582313537598,
+      "grad_norm": 1.2033439874649048
+    },
+    {
+      "step": 5,
+      "lr": 0.00055,
+      "loss": 8.273823738098145,
+      "grad_norm": 1.3225281238555908
+    },
+    {
+      "step": 6,
+      "lr": 0.00032500000000000015,
+      "loss": 8.232688903808594,
+      "grad_norm": 1.2057361602783203
+    },
+    {
+      "step": 7,
+      "lr": 0.00016028856829700258,
+      "loss": 8.224955558776855,
+      "grad_norm": 1.14595627784729
+    },
+    {
+      "step": 8,
+      "lr": 0.0001,
+      "loss": 8.264978408813477,
+      "grad_norm": 1.2199256420135498
+    }
+  ],
+  "dev": [
+    {
+      "step": 0,
+      "loss": 8.315333641026442,
+      "tokens": 25426
+    },
+    {
+      "step": 4,
+      "loss": 8.275039259365144,
+      "tokens": 25426
+    },
+    {
+      "step": 8,
+      "loss": 8.253675216114287,
+      "tokens": 25426
+    }
+  ],
+  "resources": {
+    "seconds": 3.832664168905467,
+    "peak_rss_bytes": 745975808,
+    "memory_method": "psutil process RSS sampled at setup, updates, evaluation, and finish; sampled peak"
+  },
+  "sessions": [
+    {
+      "environment": {
+        "timestamp": "2026-10-17T13:54:00.146996+00:00",
+        "python": "3.11.17",
+        "torch": "2.14.0+cu130",
+        "platform": "Linux-5.10.134-16.3.al8.x86_64-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "logical_cpus": 128,
+        "threads": 2,
+        "command": [
+          "/inspire/hdd/project/fdu-llm-26-fall/public/hejunyi/llm-26-fall/workspace/assignments/a2-build-a-small-lm/.venv/bin/python",
+          "run.py",
+          "suite",
+          "--config",
+          "configs/smoke.json",
+          "--out",
+          "outputs/smoke"
+        ],
+        "git_revision": null,
+        "git_dirty": null,
+        "packages": {
+          "torch": "2.14.0",
+          "tokenizers": "0.23.3",
+          "numpy": "2.4.6",
+          "psutil": "7.2.2"
+        },
+        "source_sha256": {
+          "run.py": "962699f4db68fab2cac4209d52fe69a8cdfd5e134a977b87b42e8cad69346a1b",
+          "support.py": "17d2660dbe91757f3671a27e30c95ea282a44e29a40844c6e51f840fb24be694",
+          "a2/__init__.py": "69d868a29eec39d5703d1405393ac15b18b1041d37614f8b56b9792dfb8466a1",
+          "a2/data_policy.py": "44380e041bafbb719d1ed4d31d00c8b88648f13be6b48f8599f6ff38e52f6af5",
+          "a2/generate.py": "63924d375cc0766d9ccf8a9b34c9aada5c93dd491afb1f9adb8851fd556c5d1f",
+          "a2/model.py": "f43f8b70620038a80f64ab6f44c117707f371da6c97a754ee2d6f75033858590",
+          "a2/train.py": "a1e42e6519ea6bf3fb83c7247982037cbcd54fa503d39c04f5e1de07e7889c05"
+        }
+      },
+      "resources": {
+        "seconds": 3.832664168905467,
+        "peak_rss_bytes": 745975808,
+        "memory_method": "psutil process RSS sampled at setup, updates, evaluation, and finish; sampled peak"
+      }
+    }
+  ],
+  "artifact_directory": "/inspire/hdd/project/fdu-llm-26-fall/public/hejunyi/llm-26-fall/workspace/assignments/a2-build-a-small-lm/outputs/smoke/baseline",
+  "checkpoint_sha256": "d1d74eb09f317f864e30ee2b6178083ab0d6c77b22a5f2c363be0b2717ec7d06",
+  "resumed": false
+}

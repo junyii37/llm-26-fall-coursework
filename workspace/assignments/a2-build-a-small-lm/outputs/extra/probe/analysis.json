@@ -1,0 +1,143 @@
+{
+ "dev_unigram_ce": 5.907053041621278,
+ "dev_bigram_ce_by_k": {
+  "0.01": 3.9153234019145984,
+  "0.03": 3.938159023144884,
+  "0.1": 4.044575154603794,
+  "0.3": 4.226156229134031
+ },
+ "doc_tokens": {
+  "train_mean": 205.0166015625,
+  "train_min": 91,
+  "train_median": 179,
+  "dev_mean": 198.6484375,
+  "dev_frac_shorter_than_66": 0.0
+ },
+ "duplicate_token_share_of_baseline_stream": 0.2728812414602848,
+ "memorization": {
+  "seed0/baseline": {
+   "repeated_train_docs": 3.358701066227844,
+   "unique_train_docs": 3.602283642812464,
+   "dev": 3.7027555927944853
+  },
+  "seed0/dedup": {
+   "repeated_train_docs": 3.5569571138526777,
+   "unique_train_docs": 3.582542654370795,
+   "dev": 3.694691164941967
+  },
+  "seed0/post": {
+   "repeated_train_docs": 4.593098477537966,
+   "unique_train_docs": 4.676352253901242,
+   "dev": 4.707203523204824
+  },
+  "seed1/baseline": {
+   "repeated_train_docs": 3.3661962316256107,
+   "unique_train_docs": 3.5978454802849047,
+   "dev": 3.7040901565161675
+  },
+  "seed1/dedup": {
+   "repeated_train_docs": 3.520553040673315,
+   "unique_train_docs": 3.5629751673013397,
+   "dev": 3.6881221692323742
+  },
+  "seed1/post": {
+   "repeated_train_docs": 5.287106830706446,
+   "unique_train_docs": 5.341884398079539,
+   "dev": 5.379822306654375
+  },
+  "seed2/baseline": {
+   "repeated_train_docs": 3.379385136711871,
+   "unique_train_docs": 3.6113990494505974,
+   "dev": 3.7080931143279456
+  },
+  "seed2/dedup": {
+   "repeated_train_docs": 3.54803942566406,
+   "unique_train_docs": 3.576484650684018,
+   "dev": 3.695141872339092
+  },
+  "seed2/post": {
+   "repeated_train_docs": 5.038245115337527,
+   "unique_train_docs": 5.103597490977827,
+   "dev": 5.136382173255999
+  }
+ },
+ "eos_prob_dev": {
+  "mean_at_true_end": 0.3294066429079976,
+  "mean_elsewhere": 0.004007627996228535,
+  "n_end": 128
+ },
+ "long_generation_400": [
+  {
+   "prompt": "Once upon a time",
+   "mode": "greedy",
+   "t": 1.0,
+   "p": 1.0,
+   "stop": "eos",
+   "n": 236
+  },
+  {
+   "prompt": "Once upon a time",
+   "mode": "sample",
+   "t": 0.7,
+   "p": 0.9,
+   "stop": "eos",
+   "n": 160
+  },
+  {
+   "prompt": "Once upon a time",
+   "mode": "sample",
+   "t": 1.0,
+   "p": 1.0,
+   "stop": "eos",
+   "n": 188
+  },
+  {
+   "prompt": "The little bird",
+   "mode": "greedy",
+   "t": 1.0,
+   "p": 1.0,
+   "stop": "eos",
+   "n": 80
+  },
+  {
+   "prompt": "The little bird",
+   "mode": "sample",
+   "t": 0.7,
+   "p": 0.9,
+   "stop": "eos",
+   "n": 75
+  },
+  {
+   "prompt": "The little bird",
+   "mode": "sample",
+   "t": 1.0,
+   "p": 1.0,
+   "stop": "eos",
+   "n": 165
+  },
+  {
+   "prompt": "Lily opened the door",
+   "mode": "greedy",
+   "t": 1.0,
+   "p": 1.0,
+   "stop": "eos",
+   "n": 147
+  },
+  {
+   "prompt": "Lily opened the door",
+   "mode": "sample",
+   "t": 0.7,
+   "p": 0.9,
+   "stop": "eos",
+   "n": 219
+  },
+  {
+   "prompt": "Lily opened the door",
+   "mode": "sample",
+   "t": 1.0,
+   "p": 1.0,
+   "stop": "eos",
+   "n": 260
+  }
+ ]
+}

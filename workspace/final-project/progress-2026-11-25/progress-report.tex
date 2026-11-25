@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,tabularx,microtype}
+\usepackage{xcolor}
+\definecolor{outputgray}{gray}{0.94}
+\usepackage[top=17mm,bottom=17mm,left=22mm,right=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Do Longer Teaching Traces Make a Better Small Model?},pdfauthor={Junyi He}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{plain}
+\newcommand{\subhead}[1]{\par\addvspace{5pt}{\large\bfseries #1}\par\nobreak}
+\newcommand{\samplepair}[4]{%
+  \par\noindent\begingroup\setlength{\fboxsep}{6pt}%
+  \colorbox{outputgray}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{\hspace{6mm}}>{\raggedright\arraybackslash}X@{}}
+  {\small\bfseries #1} & {\small\bfseries #3}\\[2pt]
+  #2 & #4\\
+  \end{tabularx}\end{minipage}}%
+  \endgroup\par}
+
+\begin{document}
+{\centering
+{\LARGE\bfseries Do Longer Teaching Traces Make a Better Small Model?\par}
+\vspace{3pt}
+Junyi He \enspace$\cdot$\enspace 26210980043\par
+{\small CS40008.01 \enspace$\cdot$\enspace Individual project progress report \enspace$\cdot$\enspace 25 November 2026}\par}
+\vspace{4pt}
+
+With a fixed training budget, should a small math model study fewer detailed solutions or more concise ones? We deferred the supervised fine-tuning (SFT) runs planned for weeks 10--11 until GPU server access resumes. On a Mac, we measured the untuned baseline, tested whether output limits cut off correct answers, and selected whole teacher solutions under a common token budget.
+
+\subhead{How does the output limit affect the pre-SFT baseline?}
+We drew 16 of the 200 development problems (seed 20261125) and ran Qwen3-0.6B-Base on each with two prompts. The original ends in \texttt{Solution:}. Li et al.'s prompt requests a boxed answer. We used greedy BF16 decoding on an 8\,GiB Mac. A response finishes at an end token or a new-problem marker. It earns credit if its last box matches the reference by exact string or Math-Verify. A response that hits the cap first is recorded as truncated and earns no credit.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Correct out of 16} & \multicolumn{2}{c}{Hit cap out of 16}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Output cap (tokens) & Original & Published & Original & Published\\
+\midrule
+512   & 5 & 10 & 6 & 3\\
+1,024 & 8 & 11 & 2 & 1\\
+2,048 & 8 & 11 & 1 & 1\\
+4,096 & 8 & 11 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We reran the nine responses cut off at 512 tokens. All reproduced their earlier text. Rescoring the saved responses at 1,024 tokens recovered three correct answers under the original prompt and one under the published prompt. The gap narrowed from five problems to three. Seven of the nine responses ended naturally by 2,048. Both prompts hit 4,096 tokens on the same geometry problem. Under the original prompt, the student repeated one line of Python commentary 19 times.
+
+At 512, reviewing completed rejections for equivalent final answers raises the totals to 8 and 12. The checker rejected a boxed sentence equivalent to $(-\infty,\infty)$ and accepted a correct prime count supported by faulty reasoning. Page~\pageref{samplepage} shows paired outputs.
+
+\subhead{We selected whole solutions under a common token budget}
+We paired long QwQ and short Qwen2.5 solutions for 5,383 UWNSL MATH problems. Using Li et al.'s Qwen2.5-3B training template and tokenizer, we found that even the longest input (4,052 tokens, including the solution) fit both the \href{https://github.com/Small-Model-Gap/Small-Model-Learnability-Gap/blob/1863f15a7c58b8a69fb1d18235ea85bca26d0484/LLaMA-Factory/exp/MATH_long_CoT.yaml#L12-L18}{released 8,192-token training window} and the \href{https://arxiv.org/html/2502.12143v3#A1.SS2}{paper's 16,384-token window}. Dropping three pairs with conflicting answers and holding out 200 problems left 5,180 candidate pairs. We used all short solutions (2,239,499 tokens including end tokens) as our budget. Across three shuffles (seeds 1, 2, 3), we selected 1,650, 1,639 and 1,611 whole long solutions that fit. The short set covered about 3.2 times as many problems. Before SFT, we will repeat the allocation on problems with accepted rewrites.
+
+\subhead{What the training experiment will test}
+Li et al.'s 0.5B student favored short solutions from a different teacher (16,000-token evaluation cap). In \emph{Compress-Distill}, a 0.8B LoRA student favored original traces over their rewrites (8,192-token cap). We will compare these teaching conditions first on the same questions, then under equal response-token budgets. The pilot shows how a low cap can penalize a student that takes longer to finish. After SFT, we will use all 200 development problems to choose the smallest common cap at which every trained model scores within one percentage point of its accuracy at 8,192. We will fix that cap before scoring MATH-500 and report both accuracy and truncation rate, alongside accuracy at 8,192.
+
+{\footnotesize\textbf{Sources.} \href{https://arxiv.org/abs/2502.12143}{Li et al., Small Models Struggle to Learn from Strong Reasoners}, \href{https://github.com/Small-Model-Gap/Small-Model-Learnability-Gap/blob/1863f15a7c58b8a69fb1d18235ea85bca26d0484/lm-evaluation-harness/lm_eval/tasks/hendrycks_math_500/hendrycks_math_500.yaml}{prompt} and \href{https://github.com/Small-Model-Gap/Small-Model-Learnability-Gap/blob/1863f15a7c58b8a69fb1d18235ea85bca26d0484/lm-evaluation-harness/test.sh}{evaluation script}. \href{https://arxiv.org/abs/2606.05988}{Griot et al., Compress-Distill}.\\
+\textbf{AI use.} Claude and Codex assisted with implementation. Codex ran the pilot, checked outputs against references and helped draft this report.\par}
+
+\newpage
+\setlength{\parskip}{2pt}
+\phantomsection\label{samplepage}
+{\LARGE\bfseries Examples from the development set\par}
+The gray panels show four pairs of student responses at the original 512-token cap and one pair of teacher solutions. Student headings give the automatic grade and generated token count.
+
+\subhead{Same calculation, different answer format}
+Evaluate $3x^y+4y^x$ at $x=2$, $y=3$. \hfill Reference answer $60$.
+\samplepair
+  {Original prompt, no box (203 tokens)}
+  {So, the value of the expression $3x^y + 4y^x$ when $x=2$ and $y=3$ is $60$.}
+  {Published prompt, correct (174 tokens)}
+  {$24+36=60$\par Final Answer: $\boxed{60}$}
+Both versions reach 60. The box changes the automatic score.
+
+\subhead{The correct value appears before the output limit}
+Find the cosine of the angle between the planes $2x+y-2z+3=0$ and $6x+3y+2z-5=0$. The reference is $11/21$.
+\samplepair
+  {Original prompt, cut off (512 tokens)}
+  {$\cos\theta=\frac{|11|}{3\cdot7}=\frac{11}{21}$\par Let's confirm this with Python code.\par \ldots\ \texttt{magnitude\_n2 =}}
+  {Published prompt, correct (396 tokens)}
+  {Therefore, the final answer is:\par $\boxed{\frac{11}{21}}$}
+With the longer allowance the original finished its check, boxed $11/21$ and stopped at token 640.
+
+\subhead{The checker rejects a correct answer written in words}
+Find the real domain of $z(x)=\sqrt[3]{x-1}+\sqrt[3]{8-x}$. \hfill Reference answer $(-\infty,\infty)$.
+\samplepair
+  {Original prompt, box rejected (377 tokens)}
+  {This is because the cube root of a negative number is not defined in the real number system.\par \ldots\ $\boxed{[1,8]}$}
+  {Published prompt, box rejected (195 tokens)}
+  {$\boxed{\text{The domain of }z(x)\text{ is all real numbers.}}$}
+Real cube roots exist for negative inputs. Only the published prompt yielded the full domain.
+
+\subhead{The checker accepts a correct count supported by faulty reasoning}
+How many numbers in the list $43, 4343, 434343,\ldots$ are prime? \hfill Reference answer $1$.
+\samplepair
+  {Original prompt, cut off (512 tokens)}
+  {$43$ is $4$ repeated once.\par $4343$ is $4$ repeated twice.}
+  {Published prompt, correct (507 tokens)}
+  {All subsequent numbers in the list are not prime because they are multiples of $4$.\par \ldots\ $\boxed{1}$}
+Only $43$ is prime. Later terms are odd multiples of $43$, such as $4343=43\times101$.
+
+\subhead{One problem in the paired teacher data}
+Evaluate $8^8\cdot4^4\div2^{28}$. \hfill Reference answer $16$.
+\samplepair
+  {QwQ long solution}
+  {Wait, that doesn't seem right. Maybe I messed up the division.}
+  {Qwen2.5 short solution}
+  {Now we divide by $2^{28}$:\par $2^{32}\div2^{28}=2^{32-28}=2^4$.}
+Both teachers reach 16, using 2,327 and 298 tokens including the end token. Across 200 development problems, a cut at response token 1,024 would preserve the final box in 84 long and 199 short solutions.
+
+In a training ablation, \href{https://arxiv.org/html/2606.05988#S3.SS3}{Griot et al.} cut each reasoning trace to the length of its Ministral rewrite and retained the final answer. Their 0.8B LoRA student scored 47.9\% overall on cut traces and 50.0\% on rewrites (\href{https://arxiv.org/html/2606.05988#A5}{Table~8}). We keep solutions whole and vary the number of problems.
+\end{document}

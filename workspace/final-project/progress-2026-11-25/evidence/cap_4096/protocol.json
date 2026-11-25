@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "seed": 20261125,
+  "cap": 4096,
+  "dtype": "bfloat16",
+  "device": "mps",
+  "torch": "2.14.0",
+  "transformers": "5.22.1",
+  "ids": [
+    "train-01148"
+  ],
+  "prompt_template": "Problem: {problem}\n\nSolution:\n",
+  "stop": [
+    "\n\nProblem:",
+    "\nProblem:"
+  ],
+  "greedy": true,
+  "parent_cap": 2048,
+  "selection": "all parent outputs that hit the cap; regenerate from the original prompt"
+}
