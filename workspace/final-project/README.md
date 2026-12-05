@@ -1,5 +1,7 @@
 # Final project: do longer teaching traces make a better small model?
 
+**Final report.** [Read the paper (PDF)](final-report/final-report-Junyi-He.pdf), [edit the LaTeX source](final-report/final-report.tex), or [download the self-contained submission ZIP](final-report/final-project-Junyi-He.zip). The [experiment record](final-report/experiment-record.md) describes how to rebuild the paper and recheck the results offline.
+
 **December 5 final results.** All training and evaluation runs are complete. The [report materials and offline reproduction instructions](experiment-record-2026-12-05/README.md) include the results draft, figures, saved predictions and paired error analysis. The November handoff below records the earlier project state.
 
 
