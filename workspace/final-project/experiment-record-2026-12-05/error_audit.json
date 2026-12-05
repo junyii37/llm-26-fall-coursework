@@ -1,0 +1,404 @@
+{
+  "long_output_repetition_at_8192": {
+    "finished": 614,
+    "truncated": 886,
+    "truncated_with_repeated_line": 768,
+    "finished_with_repeated_line": 3
+  },
+  "retention_by_target_length_quartile": [
+    {
+      "min_tokens": 60,
+      "max_tokens": 268,
+      "n": 1295,
+      "retained": 997
+    },
+    {
+      "min_tokens": 268,
+      "max_tokens": 376,
+      "n": 1295,
+      "retained": 1035
+    },
+    {
+      "min_tokens": 376,
+      "max_tokens": 541,
+      "n": 1295,
+      "retained": 1005
+    },
+    {
+      "min_tokens": 541,
+      "max_tokens": 1803,
+      "n": 1295,
+      "retained": 1014
+    }
+  ],
+  "primary_cap": 3072,
+  "metrics_by_run": {
+    "base": {
+      "3072": {
+        "correct": 97,
+        "truncated": 67,
+        "malformed": 174,
+        "wrong": 162
+      },
+      "8192": {
+        "correct": 97,
+        "truncated": 63,
+        "malformed": 174,
+        "wrong": 166
+      },
+      "mean_generated_tokens_at_3072": 820.6
+    },
+    "eqex-answer-s1": {
+      "3072": {
+        "correct": 61,
+        "wrong": 439
+      },
+      "8192": {
+        "correct": 61,
+        "wrong": 439
+      },
+      "mean_generated_tokens_at_3072": 13.5
+    },
+    "eqex-answer-s2": {
+      "3072": {
+        "correct": 61,
+        "wrong": 439
+      },
+      "8192": {
+        "correct": 61,
+        "wrong": 439
+      },
+      "mean_generated_tokens_at_3072": 13.5
+    },
+    "eqex-answer-s3": {
+      "3072": {
+        "correct": 73,
+        "wrong": 427
+      },
+      "8192": {
+        "correct": 73,
+        "wrong": 427
+      },
+      "mean_generated_tokens_at_3072": 14.2
+    },
+    "eqex-long-s1": {
+      "3072": {
+        "correct": 145,
+        "truncated": 299,
+        "wrong": 56
+      },
+      "8192": {
+        "correct": 147,
+        "truncated": 296,
+        "wrong": 57
+      },
+      "mean_generated_tokens_at_3072": 2273.5
+    },
+    "eqex-long-s2": {
+      "3072": {
+        "wrong": 55,
+        "truncated": 296,
+        "correct": 149
+      },
+      "8192": {
+        "wrong": 60,
+        "truncated": 291,
+        "correct": 149
+      },
+      "mean_generated_tokens_at_3072": 2280.6
+    },
+    "eqex-long-s3": {
+      "3072": {
+        "wrong": 59,
+        "truncated": 302,
+        "correct": 139
+      },
+      "8192": {
+        "wrong": 61,
+        "truncated": 299,
+        "correct": 140
+      },
+      "mean_generated_tokens_at_3072": 2304.7
+    },
+    "eqex-rewrite-s1": {
+      "3072": {
+        "correct": 214,
+        "wrong": 269,
+        "truncated": 17
+      },
+      "8192": {
+        "correct": 214,
+        "wrong": 269,
+        "truncated": 17
+      },
+      "mean_generated_tokens_at_3072": 423.9
+    },
+    "eqex-rewrite-s2": {
+      "3072": {
+        "correct": 227,
+        "wrong": 264,
+        "truncated": 9
+      },
+      "8192": {
+        "correct": 227,
+        "wrong": 264,
+        "truncated": 9
+      },
+      "mean_generated_tokens_at_3072": 395.5
+    },
+    "eqex-rewrite-s3": {
+      "3072": {
+        "correct": 233,
+        "wrong": 255,
+        "truncated": 12
+      },
+      "8192": {
+        "correct": 233,
+        "wrong": 255,
+        "truncated": 12
+      },
+      "mean_generated_tokens_at_3072": 415.2
+    },
+    "eqex-short-s1": {
+      "3072": {
+        "correct": 260,
+        "wrong": 210,
+        "truncated": 30
+      },
+      "8192": {
+        "correct": 260,
+        "wrong": 210,
+        "truncated": 30
+      },
+      "mean_generated_tokens_at_3072": 642.7
+    },
+    "eqex-short-s2": {
+      "3072": {
+        "correct": 256,
+        "wrong": 208,
+        "truncated": 36
+      },
+      "8192": {
+        "correct": 257,
+        "wrong": 209,
+        "truncated": 34
+      },
+      "mean_generated_tokens_at_3072": 667.3
+    },
+    "eqex-short-s3": {
+      "3072": {
+        "correct": 239,
+        "wrong": 226,
+        "truncated": 35
+      },
+      "8192": {
+        "correct": 239,
+        "wrong": 227,
+        "truncated": 34
+      },
+      "mean_generated_tokens_at_3072": 674.8
+    },
+    "eqtok-long-s1": {
+      "3072": {
+        "correct": 162,
+        "truncated": 280,
+        "wrong": 58
+      },
+      "8192": {
+        "correct": 164,
+        "truncated": 273,
+        "wrong": 63
+      },
+      "mean_generated_tokens_at_3072": 2180.4
+    },
+    "eqtok-long-s2": {
+      "3072": {
+        "truncated": 325,
+        "correct": 134,
+        "wrong": 40,
+        "malformed": 1
+      },
+      "8192": {
+        "truncated": 321,
+        "correct": 136,
+        "wrong": 42,
+        "malformed": 1
+      },
+      "mean_generated_tokens_at_3072": 2359.7
+    },
+    "eqtok-long-s3": {
+      "3072": {
+        "truncated": 316,
+        "correct": 148,
+        "wrong": 36
+      },
+      "8192": {
+        "truncated": 315,
+        "correct": 149,
+        "wrong": 36
+      },
+      "mean_generated_tokens_at_3072": 2341.2
+    },
+    "eqtok-short-s1": {
+      "3072": {
+        "correct": 256,
+        "wrong": 214,
+        "truncated": 30
+      },
+      "8192": {
+        "correct": 256,
+        "wrong": 215,
+        "truncated": 29
+      },
+      "mean_generated_tokens_at_3072": 631.1
+    },
+    "eqtok-short-s2": {
+      "3072": {
+        "correct": 259,
+        "wrong": 200,
+        "truncated": 41
+      },
+      "8192": {
+        "correct": 259,
+        "wrong": 200,
+        "truncated": 40,
+        "malformed": 1
+      },
+      "mean_generated_tokens_at_3072": 703.4
+    },
+    "eqtok-short-s3": {
+      "3072": {
+        "correct": 248,
+        "wrong": 206,
+        "truncated": 46
+      },
+      "8192": {
+        "correct": 248,
+        "wrong": 207,
+        "truncated": 45
+      },
+      "mean_generated_tokens_at_3072": 720.1
+    },
+    "public-s1": {
+      "3072": {
+        "correct": 250,
+        "wrong": 221,
+        "truncated": 29
+      },
+      "8192": {
+        "correct": 250,
+        "wrong": 221,
+        "truncated": 29
+      },
+      "mean_generated_tokens_at_3072": 643.3
+    },
+    "public-s2": {
+      "3072": {
+        "correct": 245,
+        "truncated": 31,
+        "wrong": 223,
+        "malformed": 1
+      },
+      "8192": {
+        "correct": 245,
+        "truncated": 31,
+        "wrong": 223,
+        "malformed": 1
+      },
+      "mean_generated_tokens_at_3072": 647.0
+    },
+    "public-s3": {
+      "3072": {
+        "correct": 256,
+        "truncated": 41,
+        "wrong": 203
+      },
+      "8192": {
+        "correct": 256,
+        "truncated": 41,
+        "wrong": 203
+      },
+      "mean_generated_tokens_at_3072": 701.4
+    },
+    "matched-s1": {
+      "3072": {
+        "correct": 244,
+        "wrong": 232,
+        "truncated": 24
+      },
+      "8192": {
+        "correct": 244,
+        "wrong": 233,
+        "truncated": 23
+      },
+      "mean_generated_tokens_at_3072": 662.0
+    },
+    "matched-s2": {
+      "3072": {
+        "correct": 229,
+        "wrong": 229,
+        "truncated": 42
+      },
+      "8192": {
+        "correct": 230,
+        "wrong": 233,
+        "truncated": 37
+      },
+      "mean_generated_tokens_at_3072": 748.3
+    },
+    "matched-s3": {
+      "3072": {
+        "correct": 243,
+        "wrong": 231,
+        "truncated": 26
+      },
+      "8192": {
+        "correct": 243,
+        "wrong": 232,
+        "truncated": 25
+      },
+      "mean_generated_tokens_at_3072": 684.8
+    }
+  },
+  "paired_question_seed_counts": {
+    "both_correct": 583,
+    "both_incorrect": 616,
+    "public_only": 168,
+    "matched_only": 133
+  },
+  "paired_majority_correct_question_counts": {
+    "both_correct": 197,
+    "both_incorrect": 222,
+    "matched_only": 36,
+    "public_only": 45
+  },
+  "unanimous_discordance_counts": {
+    "public_only": 5,
+    "matched_only": 6
+  },
+  "case_ids": {
+    "public_only": [
+      "test/geometry/226.json",
+      "test/algebra/668.json",
+      "test/number_theory/533.json"
+    ],
+    "matched_only": [
+      "test/algebra/1143.json",
+      "test/number_theory/914.json",
+      "test/counting_and_probability/377.json"
+    ]
+  },
+  "truncated_long_seed1_case_ids": [
+    "test/precalculus/1082.json",
+    "test/counting_and_probability/731.json",
+    "test/intermediate_algebra/1063.json"
+  ],
+  "training_case_ids": [
+    "train-01003",
+    "train-04596"
+  ],
+  "target_tokens_median": {
+    "retained": 375,
+    "excluded": 378
+  }
+}

@@ -1,5 +1,8 @@
 # Final project: do longer teaching traces make a better small model?
 
+**December 5 final results.** All training and evaluation runs are complete. The [report materials and offline reproduction instructions](experiment-record-2026-12-05/README.md) include the results draft, figures, saved predictions and paired error analysis. The November handoff below records the earlier project state.
+
+
 ## Project handoff · November 25, 2026
 
 With a fixed number of training tokens, should a small math model study fewer detailed solutions or more concise ones? We teach Qwen3-0.6B-Base by supervised fine-tuning (SFT) with LoRA. For each math problem the student learns to predict the teacher's solution one token at a time. Only the solution and its end token contribute to the loss. The comparison that motivates this project is whether compressing a given teacher's solution has the same effect as replacing it with a short solution from a different teacher.
