@@ -9,7 +9,7 @@ cd workspace/assignments/a3-sft-rm-ppo
 
 Follow the [A3 runtime guide](../assignments/a3-sft-rm-ppo/runtime.md) for the GPU on the machine you are using. Each assignment has its own setup instructions.
 
-The [final project](final-project/README.md) includes its prepared datasets, [progress report](final-project/progress-2026-11-25/progress-report-Junyi-He.pdf) and pilot results. On an NVIDIA server with a compatible driver, run `bash server/setup.sh` inside `workspace/final-project/` to prepare the environment. Model weights are downloaded on that machine. The [school A100 helpers](remote/a100/README.md) target the school cluster.
+The [final project](final-project/README.md) contains the December 18 paper, offline reproduction tools and submission package. On the company ROCm server, follow the [one-GPU experiment plan](final-project/gpu-plan.md) for the remaining 4,051-record control. The [school A100 helpers](remote/a100/README.md) target a different environment.
 
 ## Working from two computers
 

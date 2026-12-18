@@ -4,7 +4,7 @@
 
 ## Evidence and versions
 
-The submission ZIP contains the report and editable source under `final-report/`, research code under `fp/` and `server/rocm_dec03/`, prepared input data under `data/`, and the offline evidence archive, run-level CSV, figures and analysis under `experiment-record-2026-12-05/`. These experiment materials correspond to project snapshot `3f37f05cdbe932eddc19de7f9b9701e90fa7af0a`. The report uses the [official ACL style](https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409).
+The submission ZIP contains the report and editable source under `final-report/`, research code under `fp/` and `server/rocm_dec03/`, prepared input data under `data/`, and the offline evidence archive, run-level CSV, figures and analysis under `experiment-record-2026-12-05/`. The original measurements come from snapshot `3f37f05cdbe932eddc19de7f9b9701e90fa7af0a`. The December 18 revision adds an offline analysis, updates the figure and removes machine-specific paths. The archived responses and scores are unchanged. The report uses the [official ACL style](https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409).
 
 | Component | Version or recorded choice |
 |---|---|
@@ -22,6 +22,14 @@ The submission ZIP contains the report and editable source under `final-report/`
 2. **December primary experiment.** The rewriter in `fp/rewrite.py` first decodes greedily and retries failures up to twice with sampling. All 5,180 rewrites passed. `fp/make_sets.py --seeds 1 2 3` defines the two budget controls. For each dataset–seed assignment, `fp/train.py --set DATASET --seed SEED --out RUN_DIRECTORY` uses the recorded defaults. Eighteen new adapters and the untuned base supply the main comparison. ROCm orchestration and scoring code are archived under `server/rocm_dec03/`.
 3. **Follow-up.** For targets equal to the public short token count, require a completed, answer-verified rewrite within ±15% and shorter than its long source. The revised length feedback passed 14/16 pilot items, following 1/16 under the first version. Five total attempts were allowed. Keep 4,051 question pairs, drop the other 1,129 from both arms, and train six fresh adapters. The final prompt and check are in `server/rocm_dec03/length-match-dec05-v2/rewrite_matched.py`; `study.py` contains dataset publication, SFT invocation, evaluation and paired analysis.
 4. **Error review.** Check test ID order, reference answers, both caps and every seed. Select three consistently discordant questions in each direction by a deterministic hash and inspect the saved outputs. Compare repetition among completed and capped long responses. All selection IDs, per-run counts and target-length statistics are in `error_audit.json`.
+
+## Completion and robustness checks
+
+The primary protocol uses the public short solution’s last boxed answer as the training and development reference. The long source must agree. The rewriter only sees the question and the long text in the primary experiment. The follow-up adds a length target. Answer acceptance checks equivalence to the reference, without certifying each intermediate step. MATH-500 supplies separate test answers.
+
+The December 18 analysis pairs the original and rewritten models by question and seed. At 3,072, the 600 jointly completed pairs yield 92 long-only and 47 rewrite-only successes. Single-completion pairs contribute 287 rewrite-only successes and one long-only success. Together these yield 241 more correct responses, or 16.07 points. Holding out one seed for scoring and requiring both models to finish on both remaining seeds gives 378 pairs across 192 questions. The rewrite leads by 54 correct answers. The change between the primary and follow-up gaps is 3.07 points (95% interval −0.33 to 6.47). These are post hoc analyses conditional on three seeds. The interval code resamples 500 questions 10,000 times with NumPy seed 20261203 and keeps each question’s three seeds together.
+
+Ignoring whitespace, development item `train-02947` matches training item `train-03041`. Two training items (`train-03081` and `train-03226`) also match. No normalized test item matches either partition. With the overlapping development record excluded, a two-answer tolerance still selects 3,072. A one-percentage-point tolerance on 199 items selects 4,096. The original evaluation remains frozen at 3,072.
 
 ## Compute accounting
 
@@ -42,7 +50,14 @@ External company research notebook, AMD Instinct MI308X (192 GiB per device). Jo
 
 ## Offline check
 
-From the root of the extracted submission ZIP, run:
+Use Python 3.10+ at the project or extracted ZIP root. The first command needs only the standard library. The second uses an isolated environment to regrade 17,500 predictions and both sets of accepted rewrites and compute paired bootstrap intervals.
+
+```bash
+python3 experiment-record-2026-12-05/audit.py > audit.json
+uv run --no-project --python 3.12 --with numpy==2.3.5 --with math-verify==0.9.0 python experiment-record-2026-12-05/audit.py --regrade > full-audit.json
+```
+
+For the original byte-level checks, run the error audit with Python and tar. The last two commands additionally require NumPy.
 
 ```bash
 record=experiment-record-2026-12-05
@@ -50,6 +65,26 @@ work=$(mktemp -d)
 tar -xzf "$record/report-evidence.tar.gz" -C "$work"
 python3 "$record/analyze_errors.py" "$work" data "$work/recomputed.json"
 cmp "$record/error_audit.json" "$work/recomputed.json"
+python3 server/rocm_dec03/evaluation/compare_results.py "$work/evaluation"
+cmp "$record/main_paired_results.json" "$work/evaluation/paired_comparisons.json"
 ```
 
-The primary and follow-up comparison JSON files provide the confidence intervals and all seed results. The supplementary README maps question IDs to the raw text and provides instructions for examining a case. To rebuild the paper, enter `final-report/` and run `latexmk -pdf final-report.tex`. Model weights and adapter binaries are unnecessary for checking these results. Material AI assistance and the checks used on its outputs are disclosed in the paper.
+## Rebuild the paper
+
+The [evidence index](../experiment-record-2026-12-05/README.md) gives file locations and sign conventions. Run `python3 final-report/plot_budget.py` with ReportLab 4.4.10 to regenerate the optional vector plot. The plot is included. Run `cd final-report && latexmk -pdf final-report.tex` with a complete TeX Live installation including BibTeX, grfext, Times and Courier. The source compiles as `final-report.pdf`. The distributed copy is named `final-report-Junyi-He.pdf`.
+
+## Original GPU workflow
+
+The scripts under `server/rocm_dec03/` implement the original experiment. Use a fresh Linux working copy for a new run. They write working files beside the orchestration scripts. Keep the package and archive separate. The wrappers now resolve paths from their own location, create log directories and start pilot jobs directly. The model, optimizer, grading and sampling code retain the measured protocol.
+
+Use the ROCm software above with both local snapshots. Set `FP_RUNTIME` to the absolute path of a writable runtime containing `models/Qwen3-0.6B-Base`, `models/Qwen3-8B` and optionally `packages/`. Alternatively set `FP_STUDENT` and `FP_REWRITER` to the two absolute snapshot paths. The wrappers run offline. The original multi-worker launchers expect eight assigned devices numbered 0–7 on a dedicated node. They set HIP visibility for each worker. Use Bash, Python, NumPy, Linux flock and the specified model stack. In order, from the project root:
+
+```bash
+bash server/rocm_dec03/parallel.sh
+bash server/rocm_dec03/evaluate.sh
+bash server/rocm_dec03/length-match-dec05-v2/launch.sh
+```
+
+The first stage recreates rewrites, builds the sets and trains 18 adapters. The second runs the base development evaluation, evaluates trained models, freezes a cap and evaluates test on one device. The last stage runs the revised pilot and, if it passes, launches the matched experiment. Its fixed 3,072 cap is the archived setting. Verify that a new primary run selected the same cap before comparing its results with this follow-up. Exact generated text may vary across software and hardware.
+
+The paper discloses the AI assistance used for implementation, running experiments, regrading, analysis and drafting. The offline checks require no weights or GPU allocation.

@@ -1,4 +1,4 @@
-# Do longer teaching traces make a better small model?
+# Shorter Math Solutions Help a Small Model Finish Its Answers
 
 ## Experimental results
 
@@ -8,7 +8,7 @@ At a fixed budget of approximately 1.47 million training response tokens per epo
 
 Each trained condition used two epochs of response-only LoRA SFT and seeds 1, 2 and 3. The public long and short solutions came from QwQ-32B-Preview and Qwen2.5-32B-Instruct, respectively. Our rewriter received the problem and the long solution. We checked completion, final-answer equivalence and reduction in length. At equal tokens we kept whole solutions, so the student saw 1,061–1,108 long solutions, 3,371–3,420 public short solutions, or 5,180 rewrites. This controls supervised response tokens per epoch. It permits variation in prompt tokens, optimizer steps and problem coverage.
 
-| Supervision | Same 5,180 questions | Same response-token budget |
+| Supervision | Same 5,180 records | Same response-token budget |
 |---|---:|---:|
 | Public short solution | 50.33% | 50.87% |
 | Our rewrite of the long solution | 44.93% | 44.93% |
@@ -37,7 +37,7 @@ Of 5,180 candidate pairs, 4,051 passed (78.2%). The resulting public and rewrite
 
 Public short led by 2.33 points on MATH-500. The paired question-bootstrap 95% interval was −0.27 to 4.93 points (10,000 resamples, conditional on the three seeds). Thus the data allow both a near tie and a practically relevant public-short advantage. At 8,192 tokens the lead was 2.27 points. The initial same-question gap was 5.40 points, but this follow-up changed the rewrite instructions and selected a new training subset. The difference between the two gaps cannot be assigned to length alone. This follow-up was designed after seeing the primary results.
 
-### Which answers changed?
+### Paired errors in the length-matched comparison
 
 Across the 500 test questions and three paired seeds, both models answered correctly 583 times and both missed 616 times. Public short alone answered correctly 168 times, and the matched rewrite alone answered correctly 133 times. The net difference of 35 out of 1,500 reproduces the 2.33-point lead. These observations share questions across seeds. Counting each question once and requiring at least two correct seeds per arm gives 197 both-correct, 222 both-incorrect, 45 public-only and 36 rewrite-only questions.
 
@@ -54,13 +54,17 @@ We inspected seed 1 for three questions in each direction. To avoid choosing exa
 | Number theory 914 | Matched rewrite | Public short omitted 29 when listing odd primes under 30 and counted eight. The rewrite included 29 and counted nine. |
 | Counting and probability 377 | Matched rewrite | Both set up the binomial probability correctly and reached 2,240/78,125. Public short changed its value in the final simplification. The rewrite divided both numerator and denominator by five, giving 448/15,625. |
 
-### What happened when long outputs ran out of space?
+### Long outputs and the scoring limit
 
-On the same 5,180 training questions, the long arm scored 433/1,500 at 3,072 tokens and 436/1,500 at 8,192 tokens. The additional 5,120 tokens recovered three correct answers. At 8,192, 886 outputs still ended at the cap. We screened for exact repetition by counting any stripped line at least 40 characters long that appeared at least five times in a response. This exploratory screen flagged **768/886 truncated outputs (86.7%)** and **3/614 finished outputs (0.5%)**. Longer outputs have more opportunity to repeat a line, and some legitimate derivations reuse formulas. This measure describes an association with truncation.
+On the same 5,180 training records, the long arm scored 433/1,500 at 3,072 tokens and 436/1,500 at 8,192 tokens. The additional 5,120 tokens recovered three correct answers. At 8,192, 886 outputs still ended at the cap. We screened for exact repetition by counting any stripped line at least 40 characters long that appeared at least five times in a response. This exploratory screen flagged **768/886 truncated outputs (86.7%)** and **3/614 finished outputs (0.5%)**. Longer outputs have more opportunity to repeat a line, and some legitimate derivations reuse formulas. This measure describes an association with truncation.
 
 We read three seed-1 capped outputs selected by a fixed hash. In Precalculus 1082 the student repeatedly expanded the same area expression and retained an extra squared term after substitution. In Counting and Probability 731 it repeated the same assertion that a region in a rectangle could be characterized by a fixed distance from its center. In Intermediate Algebra 1063 it repeatedly restarted a fractional-linear iteration from an incorrect first iterate. These cases help explain why extending generation so rarely recovered a correct answer.
 
-### What did rewriting do to the training solutions?
+### Completion and selection across training seeds
+
+On the same training records, the rewrite gained 286 correct answers among pairs where only one model finished and lost 45 among jointly completed pairs. This gives a net gain of 241. At 8,192 the net gain was 238. Of 285 pairs where the long model failed to finish and the rewrite was correct at 8,192, 244 met the repeated-line criterion in the long response. Selection on the current outputs can distort the comparison. When selecting questions on both other seeds and scoring the held-out seed, the rewrite answered 270/378 correctly versus 216/378 for the long model. See the [experiment record](../final-report/experiment-record.md) for the exploratory analysis and uncertainty checks.
+
+### Changes to the training solutions
 
 Two retained training problems were selected by the same deterministic procedure with a separate sampling label. We compared each long source, public short solution, original rewrite and length-matched rewrite. In the basement-pump problem (train-01003), the source made and later corrected an arithmetic slip while converting cubic feet to gallons. Both rewrites retained the unit conversion, combined pumping rate and division that give 360 minutes. In the spinner problem (train-04596), both rewrites preserved all five cases and their counts of 10, 10, 9, 7 and 5. They dispensed with the source's second derivation by counting the complement. These examples show how self-correction and duplicate verification can be removed while the decisive steps survive. They cannot establish step preservation across the training pool or explain an individual test error.
 
