@@ -2,7 +2,8 @@
 set -euo pipefail
 job=$(cd "$(dirname "$0")" && pwd -P)
 source "$job/../env.sh"
-export MATCH_PROJECT="$project" FP_ROOT="$job" PYTHONPATH="$rt:$PYTHONPATH" OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+export MATCH_PROJECT="$project" FP_ROOT="$job" OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+mkdir -p "$job/logs"
 exec 7>"$job/controller.lock"
 flock -n 7
 trap 'rc=$?; echo "$rc" > "$job/logs/formal.exit"' EXIT

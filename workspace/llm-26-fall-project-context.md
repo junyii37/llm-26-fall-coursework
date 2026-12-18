@@ -1,6 +1,6 @@
 # Fudan NLP and LLMs project context
 
-Historical course notes from November 14, 2026 (Asia/Shanghai). For the current project design, measured results and first steps on the company GPU server, start with the [November 25 project handoff](final-project/README.md). The [private workspace guide](README.md) describes how assignments and project files are now shared between computers.
+Historical course notes from November 14, 2026 (Asia/Shanghai). For the current project design, measured results and first steps on the company GPU server, start with the [current paper and GPU handoff](final-project/README.md). The [private workspace guide](README.md) describes how assignments and project files are now shared between computers.
 
 ## Course and workspace
 

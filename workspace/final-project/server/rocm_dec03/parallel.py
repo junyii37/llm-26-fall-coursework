@@ -76,7 +76,7 @@ def publish():
             kept.append(r)
     assert kept
     write_jsonl(DATA / "rewrites.jsonl", merged)
-    stats=dict(model=os.environ["FP_REWRITER"], problems=len(pool),accepted=len(kept),
+    stats=dict(model=Path(os.environ["FP_REWRITER"]).name, problems=len(pool),accepted=len(kept),
                accepted_first_try=sum(r["attempts"] == 1 for r in kept),
                mean_tokens=sum(r["tokens"] for r in kept)/len(kept),
                failures=dict(collections.Counter(r["fail"] for r in merged if not r["rewrite"])),
