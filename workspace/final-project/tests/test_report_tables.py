@@ -1,4 +1,4 @@
-"""Cross-check all five paper tables against the archived numerical evidence."""
+"""Cross-check all seven paper tables against the archived numerical evidence."""
 import csv
 import json
 import re
@@ -84,3 +84,17 @@ def test_retained_seeds_and_paired_intervals():
     items += [ANALYSIS["gaps"][k] for k in ("filtering_and_exposure", "change_in_gap")]
     assert rows("contrasts") == [[round(x, 2) for x in [d["difference_pp"], *d["question_bootstrap_95_pp"]]]
                                   for d in items]
+
+
+def test_masked_error_table_and_seed_sensitivity():
+    review = json.loads((NEW / "review-summary.json").read_text())
+    totals = review["labels_by_credit"]["both"]
+    labels = ["reasoning", "calculation", "omission", "reporting", "sound"]
+    counts = [[totals[name][label] for name in ("credited", "uncredited")] for label in labels]
+    assert rows("review") == [*counts, list(map(sum, zip(*counts)))]
+    credited = {row["case"] for row in review["key"]
+                if row["grade"] == "correct" and row["label"] != "sound"}
+    assert set(re.findall(r"\\item\[(\d\d[AB])\]", PAPER)) == credited
+    stats = review["seed_sensitivity_pp"]["3072"]
+    assert [entry["omit"] for entry in stats] == [None, 1, 2, 3]
+    assert rows("seeds") == [[round(entry[k], 2) for k in ("gain", "low", "high")] for entry in stats]

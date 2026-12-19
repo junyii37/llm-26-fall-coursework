@@ -1,6 +1,6 @@
 # Experiment record · Junyi He · CS40008.01
 
-How should Qwen3-0.6B-Base spend a fixed budget of supervised math-solution tokens? The primary comparison varied the training solutions under equal-example and equal-token budgets. Two exploratory follow-ups compared matched rewrites with public short solutions and then with the original free rewrites on the same 4,051 training questions.
+The primary experiment compares long solutions, free rewrites and public short solutions for Qwen3-0.6B-Base under fixed question and response-token budgets. Two exploratory follow-ups compared matched rewrites with public short solutions and then with the original free rewrites on the same 4,051 training questions.
 
 ## Evidence and versions
 
@@ -37,6 +37,12 @@ On the retained IDs, matched gained 45 correct answers over free. The 1,382 join
 
 Ignoring whitespace, development item `train-02947` matches training item `train-03041`. Two training items (`train-03081` and `train-03226`) also match. No normalized test item matches either partition. With the overlapping development record excluded, a two-answer tolerance still selects 3,072. A one-percentage-point tolerance on 199 items selects 4,096. The original evaluation remains frozen at 3,072.
 
+## Sensitivity and masked review
+
+The [follow-up analysis](../experiment-record-retained-free/analysis.md) omits each seed from both sides of the matched versus free comparison in turn. At 3,072 tokens the remaining two seeds gave gains of 1.40, 4.50 and 3.10 percentage points. The same code repeats this analysis at 4,096 and 8,192 tokens.
+
+The [review script](../experiment-record-retained-free/review.py) selected 24 pairs from the 317 joint completions with different credit, excluding two previously illustrated problems. The sample balances seeds and winning conditions. Codex annotated the first error in each response, with the training condition, seed, reference and score hidden. The [48 judgments](../experiment-record-retained-free/review-labels.csv) include the mathematical checks. The [case key](../experiment-record-retained-free/review-summary.json) restores the identities and grades. Eight of the 24 credited responses contained an error. These annotations describe the sampled disagreements and leave all grades unchanged.
+
 ## Compute accounting
 
 External company research notebook, AMD Instinct MI308X (192 GiB per device). Jobs used one device per worker, up to eight workers concurrently. No course-pool GPU allocation was used for the formal runs. Currency cost and the complete provider billing record were unavailable.
@@ -67,9 +73,10 @@ uv pip install --python .venv/bin/python numpy==2.3.5 math-verify==0.9.0 pytest
 .venv/bin/python -m pytest -q tests
 .venv/bin/python experiment-record-2026-12-05/audit.py --regrade > original-audit.json
 .venv/bin/python experiment-record-retained-free/audit.py
+.venv/bin/python experiment-record-retained-free/review.py
 ```
 
-The first audit checks all earlier predictions and rewrites. The second regrades the new responses and paired references, verifies timing and training records, then checks the [paired estimates](../experiment-record-retained-free/paired-analysis.json). The original evidence index also documents the [case analysis](../experiment-record-2026-12-05/analyze_errors.py).
+The first audit checks all earlier predictions and rewrites. The second regrades the new responses and paired references, verifies timing and training records, then checks the [paired estimates](../experiment-record-retained-free/paired-analysis.json). The last command checks the masked text hashes, label counts and sensitivity estimates. Use `review.py --masked` in the retained experiment directory to inspect the unlabeled responses. The [original case analysis](../experiment-record-2026-12-05/analyze_errors.py) compares public short and matched rewrites.
 
 ## Rebuild the paper
 
@@ -106,4 +113,4 @@ bash server/run_retained_free.sh export
 
 ## AI assistance and decisions
 
-Claude and Codex assisted with implementation. Codex ran the experiments, inspected outputs, regraded the predictions, wrote verification code and helped draft the report. The [November pilot](../progress-2026-11-25/evidence/cap_comparison_4096.json) motivated a common development-based scoring cap. The first length prompt failed on 15 of 16 examples, so retries used explicit token feedback. The smaller public lead could have reflected filtering. The added control fixed the training IDs and update count before comparing rewrite strategies. The interpretation remains limited by differences in token exposure and content. Verification of the submitted evidence needs no weights or GPU allocation.
+Claude and Codex assisted with implementation. Codex ran the experiments, inspected outputs, regraded the predictions, wrote verification code and helped draft the report. The [November pilot](../progress-2026-11-25/evidence/cap_comparison_4096.json) motivated a common development-based scoring cap. The first length prompt failed on 15 of 16 examples, so retries used explicit token feedback. The smaller public lead could have reflected filtering. The added control fixed the training IDs and update count before comparing rewrite strategies. Codex reviewed the masked cases and drafted the case notes. The checks reconstruct the sampled texts and numerical results on CPU. The labels record one model's qualitative assessment of the reasoning.

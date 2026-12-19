@@ -1,4 +1,4 @@
-# When Does Shortening Math Solutions Help a Small Model?
+# Solution Length, Completion, and Accuracy in Math Distillation
 
 Junyi He · Fudan University · CS40008.01 · Fall 2026 · Student ID 26210980043
 
@@ -14,9 +14,10 @@ uv pip install --python .venv/bin/python numpy==2.3.5 math-verify==0.9.0 pytest
 .venv/bin/python -m pytest -q tests
 .venv/bin/python experiment-record-2026-12-05/audit.py --regrade > original-audit.json
 .venv/bin/python experiment-record-retained-free/audit.py
+.venv/bin/python experiment-record-retained-free/review.py
 ```
 
-The first audit checks 17,500 original predictions and both sets of teacher rewrites. The second verifies 2,100 additional predictions, all 762 optimizer steps in the new control, 69 timed shards and the paired contrasts. It also reads earlier predictions for pairing. The total of 19,600 excludes the November pilot and GPU smoke tests.
+The first audit checks 17,500 original predictions and both sets of teacher rewrites. The second verifies 2,100 additional predictions, all 762 optimizer steps in the new control, 69 timed shards and the paired contrasts. It also reads earlier predictions for pairing. The total of 19,600 excludes the November pilot and GPU smoke tests. The last command checks the masked sample, links the 48 annotations to the saved text and recalculates the seed sensitivity estimates.
 
 | Paper item | Evidence |
 |---|---|
@@ -24,7 +25,9 @@ The first audit checks 17,500 original predictions and both sets of teacher rewr
 | Table 1 and Figure 1 | [Per-run CSV](experiment-record-2026-12-05/main_runs.csv), [paired estimates](experiment-record-2026-12-05/main_paired_results.json), [plot script](final-report/plot_budget.py) |
 | Table 2, completion | [Original audit](experiment-record-2026-12-05/audit.py) under `test → 3072 → long_to_rewrite` and [retained analysis](experiment-record-retained-free/paired-analysis.json) under `scores → test-3072 → transitions → matched_minus_free` |
 | Tables 3 and 4, paired contrasts | [Results](experiment-record-retained-free/results.json), [change in gaps](experiment-record-retained-free/paired-analysis.json), [analysis](experiment-record-retained-free/analysis.md) |
-| Table 5 and Appendices A–C | [Table checks](tests/test_report_tables.py), [original evidence](experiment-record-2026-12-05/README.md), [retained evidence](experiment-record-retained-free/README.md) |
+| Table 5 and Appendix B, error review | [Method and cases](experiment-record-retained-free/analysis.md#masked-review-of-completed-responses), [annotations](experiment-record-retained-free/review-labels.csv), [case key](experiment-record-retained-free/review-summary.json) |
+| Table 6, sensitivity to seed | [Analysis script](experiment-record-retained-free/review.py) and [results](experiment-record-retained-free/review-summary.json) under `seed_sensitivity_pp` |
+| Table 7 and Appendices A and C | [Table checks](tests/test_report_tables.py), [original evidence](experiment-record-2026-12-05/README.md), [retained evidence](experiment-record-retained-free/README.md) |
 | Training and evaluation | [Training code](fp/), [ROCm scripts](server/rocm_dec03/), [retained control](server/retained_free.py), [inputs](data/), [GPU protocol](gpu-plan.md) |
 | Earlier checkpoints | [Proposal](../projects/proposal-何俊懿-26210980043.pdf) and [progress report](progress-2026-11-25/progress-report-Junyi-He.pdf) |
 
