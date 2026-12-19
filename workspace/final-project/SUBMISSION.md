@@ -1,25 +1,31 @@
-# Shorter Math Solutions Help a Small Model Finish Its Answers
+# When Does Shortening Math Solutions Help a Small Model?
 
-Junyi He · Fudan University · CS40008.01 · Fall 2026
+Junyi He · Fudan University · CS40008.01 · Fall 2026 · Student ID 26210980043
 
-Start with the [five-page paper](final-report/final-report-Junyi-He.pdf). The [experiment record](final-report/experiment-record.md) gives the model revisions, training settings, computation and commands. The [evidence index](experiment-record-2026-12-05/README.md) maps each result to a file.
+Start with the [paper](final-report/final-report-Junyi-He.pdf). The main text ends on page 5. References and appendices follow. The [experiment record](final-report/experiment-record.md) documents the data, models, commands, costs, checks and AI assistance. The archive includes code and evidence for the untuned base and 27 LoRA runs. It excludes model weights.
 
-## Verify the findings offline
+## Reproduce the results
 
-From the extracted ZIP root, run the following with Python 3.10 or newer. The default check uses the standard library and saved grades. It does not load a model.
+From the extracted root, use Python 3.12 and install the audit dependencies once. After installation the checks run offline on CPU.
 
 ```bash
-python3 experiment-record-2026-12-05/audit.py > audit.json
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python numpy==2.3.5 math-verify==0.9.0 pytest
+.venv/bin/python -m pytest -q tests
+.venv/bin/python experiment-record-2026-12-05/audit.py --regrade > original-audit.json
+.venv/bin/python experiment-record-retained-free/audit.py
 ```
 
-Expected values include 17,500 predictions, a 3,072-token scoring limit, and 241 additional correct responses for the same-question rewrite condition. The paired counts are under `test → 3072 → long_to_rewrite`. For text regrading and question bootstrap intervals, follow the [full check](final-report/experiment-record.md#offline-check).
+The first audit checks 17,500 original predictions and both sets of teacher rewrites. The second verifies 2,100 additional predictions, all 762 optimizer steps in the new control, 69 timed shards and the paired contrasts. It also reads earlier predictions for pairing. The total of 19,600 excludes the November pilot and GPU smoke tests.
 
-| Paper item | Supporting files |
+| Paper item | Evidence |
 |---|---|
-| Table 1 and Figure 1 | [Runs](experiment-record-2026-12-05/main_runs.csv), [paired comparisons](experiment-record-2026-12-05/main_paired_results.json), [plot script](final-report/plot_budget.py) |
-| Table 2 and Appendix A | [Completion and split audit](experiment-record-2026-12-05/audit.py) |
-| Table 3 and paired examples | [Matched estimates](experiment-record-2026-12-05/length_matched_results.json), [audit and case IDs](experiment-record-2026-12-05/error_audit.json) |
-| Training and evaluation | [Source](fp/), [ROCm scripts](server/rocm_dec03/), [prepared inputs](data/), [predictions and training logs](experiment-record-2026-12-05/report-evidence.tar.gz) |
-| Earlier checkpoints | [Proposal](../projects/proposal-何俊懿-26210980043.pdf), [progress report](progress-2026-11-25/progress-report-Junyi-He.pdf) |
+| Section 2, evaluation pilot | [Saved cap comparisons](progress-2026-11-25/evidence/cap_comparison_4096.json) and [pilot code](progress-2026-11-25/compare_caps.py) |
+| Table 1 and Figure 1 | [Per-run CSV](experiment-record-2026-12-05/main_runs.csv), [paired estimates](experiment-record-2026-12-05/main_paired_results.json), [plot script](final-report/plot_budget.py) |
+| Table 2, completion | [Original audit](experiment-record-2026-12-05/audit.py) under `test → 3072 → long_to_rewrite` and [retained analysis](experiment-record-retained-free/paired-analysis.json) under `scores → test-3072 → transitions → matched_minus_free` |
+| Tables 3 and 4, paired contrasts | [Results](experiment-record-retained-free/results.json), [change in gaps](experiment-record-retained-free/paired-analysis.json), [analysis](experiment-record-retained-free/analysis.md) |
+| Table 5 and Appendices A–C | [Table checks](tests/test_report_tables.py), [original evidence](experiment-record-2026-12-05/README.md), [retained evidence](experiment-record-retained-free/README.md) |
+| Training and evaluation | [Training code](fp/), [ROCm scripts](server/rocm_dec03/), [retained control](server/retained_free.py), [inputs](data/), [GPU protocol](gpu-plan.md) |
+| Earlier checkpoints | [Proposal](../projects/proposal-何俊懿-26210980043.pdf) and [progress report](progress-2026-11-25/progress-report-Junyi-He.pdf) |
 
-The package contains evidence for one base model and 24 completed LoRA runs. Model weights and adapters are unnecessary for the offline checks. New training requires an external GPU environment.
+The two prediction archives are [report-evidence.tar.gz](experiment-record-2026-12-05/report-evidence.tar.gz) and [retained-free-evidence.tar.gz](experiment-record-retained-free/retained-free-evidence.tar.gz). The audit scripts read the compressed files directly. The [paper source](final-report/final-report.tex), bibliography, ACL style and vector figure are included.

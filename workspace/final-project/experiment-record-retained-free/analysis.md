@@ -88,7 +88,7 @@ We examined short disagreements in both directions. For each direction among joi
 
 The original long-to-free comparison on 5,180 questions remains intact. Rewriting increased accuracy by 16.07 points, with 286 net additional correct answers on one-sided completions and 45 fewer on joint completions. Within the shorter supervision regimes examined here, the direction of the completion contribution reverses. The most concise rewrite yields fewer truncations and lower accuracy than either alternative on the same retained IDs. The evidence supports a completion benefit from shortening very long solutions and cautions against assuming that further compression always improves accuracy.
 
-For the next revision, add the retained free row to the matched table and report the direct 3.00-point contrast before discussing the change in gaps. Pair the two completion decompositions and distinguish their denominators. Keep the original 3,072-token limit, the exploratory designation and the confidence interval for the total change. Update the experiment count to 27 trained adapters and 19,600 development and test predictions including the base model. Add the [measured incremental compute](README.md), disclose AI assistance in running and checking this follow-up, and revise the packaging allowlist when integrating the paper.
+The [integrated report](../final-report/final-report-Junyi-He.pdf) pairs the two completion analyses in Table 2. Tables 3 and 4 report all three retained conditions, the direct 3.00-point contrast and the less precise change in gaps. Table 5 gives the full results at both limits. Appendix C accounts for [incremental compute](README.md) and describes AI assistance.
 
 ## Limitations and possible next checks
 

@@ -1,17 +1,20 @@
 # Experiment record · Junyi He · CS40008.01
 
-**Question.** How should Qwen3-0.6B-Base spend a fixed budget of supervised math-solution tokens? The primary experiment compared two public teachers, verified rewrites of the long teacher, and answer-only training. A follow-up retrained the public-short and length-matched rewrite arms on identical retained questions. The report distinguishes the planned comparison from the follow-up designed after the first test results.
+How should Qwen3-0.6B-Base spend a fixed budget of supervised math-solution tokens? The primary comparison varied the training solutions under equal-example and equal-token budgets. Two exploratory follow-ups compared matched rewrites with public short solutions and then with the original free rewrites on the same 4,051 training questions.
 
 ## Evidence and versions
 
-The submission ZIP contains the report and editable source under `final-report/`, research code under `fp/` and `server/rocm_dec03/`, prepared input data under `data/`, and the offline evidence archive, run-level CSV, figures and analysis under `experiment-record-2026-12-05/`. The original measurements come from snapshot `3f37f05cdbe932eddc19de7f9b9701e90fa7af0a`. The December 18 revision adds an offline analysis, updates the figure and removes machine-specific paths. The archived responses and scores are unchanged. The report uses the [official ACL style](https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409).
+The [paper](final-report-Junyi-He.pdf) uses the [ACL style](https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409). Code lives in [fp](../fp/) and [server](../server/). The [prepared inputs](../data/) and two archives cover 27 trained adapters and the untuned base. Each model contributed 200 development and 500 test predictions, for 19,600 in total.
+
+- [Original study](../experiment-record-2026-12-05/README.md) includes 17,500 predictions, 24 training logs, rewrites, the frozen cap and analyses. Original measurement snapshot `3f37f05cdbe932eddc19de7f9b9701e90fa7af0a`.
+- [Retained free control](../experiment-record-retained-free/README.md) includes 2,100 predictions, three training logs, 69 timed batches and all paired comparisons. Runner revision `f4d1f494292500f44534ca358ac99dbd6cc07312`, verified evidence revision `f2cedd89e4840a5abc55ef0220e51f0bed16d997`.
 
 | Component | Version or recorded choice |
 |---|---|
-| Student / free-length and matched rewriter | Qwen/Qwen3-0.6B-Base, model metadata revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd`; Qwen/Qwen3-8B, `b968826d9c46dd6066d109eabc6255188de91218` |
-| Paired training data | UWNSL/MATH_training_split_long_cot and UWNSL/MATH_training_split_short_cot; 5,383 paired questions, three removed, split seed 0, 200 development, 5,180 pool |
+| Student / free-length and matched rewriter | Qwen/Qwen3-0.6B-Base, model metadata revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd` and Qwen/Qwen3-8B, `b968826d9c46dd6066d109eabc6255188de91218` |
+| Paired training data | UWNSL/MATH_training_split_long_cot and UWNSL/MATH_training_split_short_cot. 5,383 paired questions, three removed, split seed 0, 200 development, 5,180 pool |
 | Test data | HuggingFaceH4/MATH-500, all 500 questions. Preparation checks for identical problem text across test and the training/development corpus. |
-| Input checksums (SHA-256) | `problems.jsonl`: `ee5e7b1755c061b526538cbc0ada5f9a962c57253c6c63b133c4edf9ef60bc32`; `test.jsonl`: `cd8dcd9e49d089ef1b7a654823c6976338fcfb44d4a2d9c9afb53b8437e29876` |
+| Input checksums (SHA-256) | `problems.jsonl` `ee5e7b1755c061b526538cbc0ada5f9a962c57253c6c63b133c4edf9ef60bc32` and `test.jsonl` `cd8dcd9e49d089ef1b7a654823c6976338fcfb44d4a2d9c9afb53b8437e29876` |
 | Software | PyTorch 2.6.0+rocm6.4.1.lw.gita36323ae, Transformers 4.57.6, PEFT 0.17.0, Math-Verify 0.9.0. BF16, SDPA, per-worker greedy evaluation. |
 | Training | Two epochs, response-only loss including EOS, 32 examples per optimizer batch, 8,192 padded tokens per microbatch, LoRA rank 32/alpha 64/dropout 0.05, attention and MLP projections, AdamW, LR 0.0002, 3% linear warmup and cosine decay. Seeds 1, 2, 3. |
 | Scoring | The final box on a completed response is checked against the reference. Primary test cap 3,072, sensitivity cap 8,192. An EOS or configured new-problem marker terminates generation. Paired bootstrap resamples questions with all seeds held together. |
@@ -20,14 +23,17 @@ The submission ZIP contains the report and editable source under `final-report/`
 
 1. **November baseline.** On an 8 GiB Mac, compare the original and published prompts on the same 16 development questions (seed 20261125). The 512-token cap hid some correct answers. Its effect varied by prompt. Keep one prompt fixed and choose the formal common cap on held-out development data.
 2. **December primary experiment.** The rewriter in `fp/rewrite.py` first decodes greedily and retries failures up to twice with sampling. All 5,180 rewrites passed. `fp/make_sets.py --seeds 1 2 3` defines the two budget controls. For each dataset–seed assignment, `fp/train.py --set DATASET --seed SEED --out RUN_DIRECTORY` uses the recorded defaults. Eighteen new adapters and the untuned base supply the main comparison. ROCm orchestration and scoring code are archived under `server/rocm_dec03/`.
-3. **Follow-up.** For targets equal to the public short token count, require a completed, answer-verified rewrite within ±15% and shorter than its long source. The revised length feedback passed 14/16 pilot items, following 1/16 under the first version. Five total attempts were allowed. Keep 4,051 question pairs, drop the other 1,129 from both arms, and train six fresh adapters. The final prompt and check are in `server/rocm_dec03/length-match-dec05-v2/rewrite_matched.py`; `study.py` contains dataset publication, SFT invocation, evaluation and paired analysis.
+3. **Follow-up.** For targets equal to the public short token count, require a completed, answer-verified rewrite within ±15% and shorter than its long source. The revised length feedback passed 14/16 pilot items, following 1/16 under the first version. Five total attempts were allowed. Keep 4,051 question pairs, drop the other 1,129 from both arms, and train six fresh adapters. The final prompt and check are in `server/rocm_dec03/length-match-dec05-v2/rewrite_matched.py`. The adjacent `study.py` contains dataset publication, SFT invocation, evaluation and paired analysis.
 4. **Error review.** Check test ID order, reference answers, both caps and every seed. Select three consistently discordant questions in each direction by a deterministic hash and inspect the saved outputs. Compare repetition among completed and capped long responses. All selection IDs, per-run counts and target-length statistics are in `error_audit.json`.
+5. **Retained free control.** Restrict the archived free rewrites to the matched IDs in source order. No teacher regeneration. The ordered data SHA-256 is `bcf6f70ea36a0f9bbd8332a47ecbad2b1e4efd4dc81a328a7a565b37050ea5f6`. Each new adapter uses 1,105,594 supervised tokens per epoch and the same 254 updates as the other retained conditions. The [runner](../server/retained_free.py) saves greedy responses up to 8,192 tokens. All three seeds and both scoring limits enter the analysis.
 
 ## Completion and robustness checks
 
 The primary protocol uses the public short solution’s last boxed answer as the training and development reference. The long source must agree. The rewriter only sees the question and the long text in the primary experiment. The follow-up adds a length target. Answer acceptance checks equivalence to the reference, without certifying each intermediate step. MATH-500 supplies separate test answers.
 
 The December 18 analysis pairs the original and rewritten models by question and seed. At 3,072, the 600 jointly completed pairs yield 92 long-only and 47 rewrite-only successes. Single-completion pairs contribute 287 rewrite-only successes and one long-only success. Together these yield 241 more correct responses, or 16.07 points. Holding out one seed for scoring and requiring both models to finish on both remaining seeds gives 378 pairs across 192 questions. The rewrite leads by 54 correct answers. The change between the primary and follow-up gaps is 3.07 points (95% interval −0.33 to 6.47). These are post hoc analyses conditional on three seeds. The interval code resamples 500 questions 10,000 times with NumPy seed 20261203 and keeps each question’s three seeds together.
+
+On the retained IDs, matched gained 45 correct answers over free. The 1,382 jointly finished pairs contributed +51 and one-sided completions contributed −6. The direct contrast is +3.00 points [0.27, 5.73]. Holding out the scored seed for selection yielded 690 versus 644 correct responses in 1,297 pairs. Restricting both training sets changed the public lead by only 0.07 points [−2.87, 2.87]. This includes changes in both selection and exposure. See the [decomposition](../experiment-record-retained-free/analysis.md).
 
 Ignoring whitespace, development item `train-02947` matches training item `train-03041`. Two training items (`train-03081` and `train-03226`) also match. No normalized test item matches either partition. With the overlapping development record excluded, a two-answer tolerance still selects 3,072. A one-percentage-point tolerance on 199 items selects 4,096. The original evaluation remains frozen at 3,072.
 
@@ -43,41 +49,43 @@ External company research notebook, AMD Instinct MI308X (192 GiB per device). Jo
 | Two length-control pilots | 0.16 + 0.12 |
 | Formal length-matched rewrites | 37.25 |
 | Follow-up development and test generation batches | 35.43 |
-| All 24 completed SFT runs | 5.43 |
-| **Accounted subtotal** | **192.59** |
+| Original 24 SFT runs | 5.43 |
+| Original subtotal | 192.59 |
+| Three retained free SFT runs | 0.36 |
+| Retained free development and test generation | 2.04 + 8.91 |
+| **Combined timed total** | **203.90** |
 
-[Per-batch generation timings](generation-timings.csv) give the phase, source log, line number and elapsed seconds for each counted batch. The [first length-control pilot script](../server/rocm_dec03/length-match-dec05/rewrite_matched.py) preserves the initial prompt. Generation time sums single-device worker entries labeled `last batch`, including logged retry batches. Training time sums `wall_seconds` for completed single-device adapters. Maximum recorded training allocation was 47.31 GB. Untimed interrupted work, cache tests, loading, idle reservations and Mac work are outside the subtotal. The original six-GPU-hour proposal was an estimate. Autoregressive generation, especially long evaluations, dominated measured compute.
+The [original batch timings](generation-timings.csv) include logged retries. The [control timings](../experiment-record-retained-free/results.json) sum 69 per-shard records and three training logs from one device, totaling 11.3064 GPU-hours. Across both archives, training used 5.79 GPU-hours with peak allocated memory of 47.31 GB. Timed totals exclude loading, idle time, untimed interruptions, the Mac pilot and the control's separate 19.51-second smoke test. Generation dominated the cost and exceeded the proposal's six-GPU-hour planning estimate. The [control record](../experiment-record-retained-free/README.md) distinguishes sampled device usage from training allocation.
 
 ## Offline check
 
-Use Python 3.10+ at the project or extracted ZIP root. The first command needs only the standard library. The second uses an isolated environment to regrade 17,500 predictions and both sets of accepted rewrites and compute paired bootstrap intervals.
+From the project or extracted ZIP root, use the following commands. Package installation needs internet access once. The checks use saved outputs only. The original audit also supports a standard-library check without `--regrade` or bootstrap intervals.
 
 ```bash
-python3 experiment-record-2026-12-05/audit.py > audit.json
-uv run --no-project --python 3.12 --with numpy==2.3.5 --with math-verify==0.9.0 python experiment-record-2026-12-05/audit.py --regrade > full-audit.json
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python numpy==2.3.5 math-verify==0.9.0 pytest
+.venv/bin/python -m pytest -q tests
+.venv/bin/python experiment-record-2026-12-05/audit.py --regrade > original-audit.json
+.venv/bin/python experiment-record-retained-free/audit.py
 ```
 
-For the original byte-level checks, run the error audit with Python and tar. The last two commands additionally require NumPy.
-
-```bash
-record=experiment-record-2026-12-05
-work=$(mktemp -d)
-tar -xzf "$record/report-evidence.tar.gz" -C "$work"
-python3 "$record/analyze_errors.py" "$work" data "$work/recomputed.json"
-cmp "$record/error_audit.json" "$work/recomputed.json"
-python3 server/rocm_dec03/evaluation/compare_results.py "$work/evaluation"
-cmp "$record/main_paired_results.json" "$work/evaluation/paired_comparisons.json"
-```
+The first audit checks all earlier predictions and rewrites. The second regrades the new responses and paired references, verifies timing and training records, then checks the [paired estimates](../experiment-record-retained-free/paired-analysis.json). The original evidence index also documents the [case analysis](../experiment-record-2026-12-05/analyze_errors.py).
 
 ## Rebuild the paper
 
-The [evidence index](../experiment-record-2026-12-05/README.md) gives file locations and sign conventions. Run `python3 final-report/plot_budget.py` with ReportLab 4.4.10 to regenerate the optional vector plot. The plot is included. Run `cd final-report && latexmk -pdf final-report.tex` with a complete TeX Live installation including BibTeX, grfext, Times and Courier. The source compiles as `final-report.pdf`. The distributed copy is named `final-report-Junyi-He.pdf`.
+The vector figure is included. Optionally regenerate it with `python3 final-report/plot_budget.py` and ReportLab 4.4.10. With TeX Live, latexmk, BibTeX, Times and Courier installed, build from the project or extracted ZIP root.
+
+```bash
+cd final-report
+latexmk -pdf -halt-on-error final-report.tex
+cp final-report.pdf final-report-Junyi-He.pdf
+```
 
 ## Original GPU workflow
 
 The scripts under `server/rocm_dec03/` implement the original experiment. Use a fresh Linux working copy for a new run. They write working files beside the orchestration scripts. Keep the package and archive separate. The wrappers now resolve paths from their own location, create log directories and start pilot jobs directly. The model, optimizer, grading and sampling code retain the measured protocol.
 
-Use the ROCm software above with both local snapshots. Set `FP_RUNTIME` to the absolute path of a writable runtime containing `models/Qwen3-0.6B-Base`, `models/Qwen3-8B` and optionally `packages/`. Alternatively set `FP_STUDENT` and `FP_REWRITER` to the two absolute snapshot paths. The wrappers run offline. The original multi-worker launchers expect eight assigned devices numbered 0–7 on a dedicated node. They set HIP visibility for each worker. Use Bash, Python, NumPy, Linux flock and the specified model stack. In order, from the project root:
+Use the ROCm software above with both local snapshots. Set `FP_RUNTIME` to the absolute path of a writable runtime containing `models/Qwen3-0.6B-Base`, `models/Qwen3-8B` and optionally `packages/`. Alternatively set `FP_STUDENT` and `FP_REWRITER` to the two absolute snapshot paths. The wrappers run offline. The original multi-worker launchers expect eight assigned devices numbered 0–7 on a dedicated node. They set HIP visibility for each worker. Use Bash, Python, NumPy, Linux flock and the specified model stack. Run the following from the project root.
 
 ```bash
 bash server/rocm_dec03/parallel.sh
@@ -87,4 +95,15 @@ bash server/rocm_dec03/length-match-dec05-v2/launch.sh
 
 The first stage recreates rewrites, builds the sets and trains 18 adapters. The second runs the base development evaluation, evaluates trained models, freezes a cap and evaluates test on one device. The last stage runs the revised pilot and, if it passes, launches the matched experiment. Its fixed 3,072 cap is the archived setting. Verify that a new primary run selected the same cap before comparing its results with this follow-up. Exact generated text may vary across software and hardware.
 
-The paper discloses the AI assistance used for implementation, running experiments, regrading, analysis and drafting. The offline checks require no weights or GPU allocation.
+For the [retained control](../gpu-plan.md), use the original saved evidence and one assigned GPU. The training set is reconstructed from archived responses. From the project root, run the stages in order.
+
+```bash
+bash server/run_retained_free.sh prepare
+bash server/run_retained_free.sh smoke
+bash server/run_retained_free.sh run
+bash server/run_retained_free.sh export
+```
+
+## AI assistance and decisions
+
+Claude and Codex assisted with implementation. Codex ran the experiments, inspected outputs, regraded the predictions, wrote verification code and helped draft the report. The [November pilot](../progress-2026-11-25/evidence/cap_comparison_4096.json) motivated a common development-based scoring cap. The first length prompt failed on 15 of 16 examples, so retries used explicit token feedback. The smaller public lead could have reflected filtering. The added control fixed the training IDs and update count before comparing rewrite strategies. The interpretation remains limited by differences in token exposure and content. Verification of the submitted evidence needs no weights or GPU allocation.

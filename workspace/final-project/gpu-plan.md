@@ -27,7 +27,7 @@ The runner looks for the earlier `.final-project-runtime/dec03` next to the repo
 
 ## Run sequence
 
-From the repository root:
+In a repository checkout, update the working copy and enter the project directory. From the extracted submission root, start with the first Bash command.
 
 ```bash
 git pull --ff-only origin main
@@ -52,4 +52,4 @@ Preserve `manifest.json`, `results.json`, each `runs/free-s*/environment.json`, 
 bash server/run_retained_free.sh export
 ```
 
-The [validated evidence](experiment-record-retained-free/retained-free-evidence.tar.gz) and [paired analysis](experiment-record-retained-free/paired-analysis.json) are available offline. When revising the paper, include actual GPU timings, update the AI disclosure and rerun the checks before updating the submission package. The current ZIP excludes this study.
+The [validated evidence](experiment-record-retained-free/retained-free-evidence.tar.gz) and [paired analysis](experiment-record-retained-free/paired-analysis.json) are available offline. The [paper](final-report/final-report-Junyi-He.pdf) and submission ZIP include this control. The [experiment record](final-report/experiment-record.md) accounts for the additional GPU time and documents AI assistance.
