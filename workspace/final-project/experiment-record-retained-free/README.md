@@ -1,6 +1,6 @@
 # Free-length rewrite on the retained questions
 
-This directory supplements the [original evidence](../experiment-record-2026-12-05/README.md). It is independent of the existing paper and submission ZIP. See the [analysis](analysis.md) for the estimates and their interpretation and the [protocol](../gpu-plan.md) for the GPU commands.
+This directory supplements the [original evidence](../experiment-record-2026-12-05/README.md). The [paper](../final-report/final-report-Junyi-He.pdf) and submission ZIP include both studies. See the [analysis](analysis.md) for the estimates and their interpretation and the [protocol](../gpu-plan.md) for the GPU commands.
 
 ## Contents
 
@@ -11,7 +11,7 @@ This directory supplements the [original evidence](../experiment-record-2026-12-
 
 ## CPU verification
 
-Use a checkout of the private repository. No model, GPU, external data or access to the training host is needed. From `workspace/final-project/`, install the audit dependencies once while connected. For example, use Python 3.12 and uv.
+Use a project checkout or the extracted ZIP. No model, GPU, external data or access to the training host is needed. From `workspace/final-project/` or the extracted root, install the audit dependencies once while connected. For example, use Python 3.12 and uv.
 
 ```bash
 uv venv --python 3.12 .venv

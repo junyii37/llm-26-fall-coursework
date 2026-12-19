@@ -2,6 +2,8 @@
 
 [Paper](../final-report/final-report-Junyi-He.pdf) · [Experiment record](../final-report/experiment-record.md) · [Case notes](experimental-results.md) · [Prediction archive](report-evidence.tar.gz)
 
+This archive covers the base, the 18 primary adapters and the six public and matched follow-up adapters. The [retained free control](../experiment-record-retained-free/README.md) adds three adapters in a separate archive.
+
 ## Recompute the main results
 
 Run `python3 experiment-record-2026-12-05/audit.py` from the project or extracted submission root. The default check reads saved grades with Python 3.10+. With NumPy installed the command also computes paired intervals. Add `--regrade` with Math-Verify 0.9.0 to score the text again and verify the final answers in both rewrite sets. The original scoring rule accepts the last boxed answer on a completed response.
