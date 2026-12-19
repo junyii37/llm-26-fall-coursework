@@ -4,40 +4,42 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{microtype,graphicx,booktabs,amsmath}
-\hypersetup{pdftitle={When Does Shortening Math Solutions Help a Small Model?},pdfauthor={Junyi He}}
-\title{When Does Shortening Math Solutions Help a Small Model?}
+\hypersetup{pdftitle={Solution Length, Completion, and Accuracy in Math Distillation},pdfauthor={Junyi He}}
+\title{Solution Length, Completion, and Accuracy in Math Distillation}
 \author{Junyi He\\Fudan University\\CS40008.01, Fall 2026\\Student ID 26210980043}
 \begin{document}
 \maketitle
 \begin{abstract}
-How much of a math teacher's solution should a small language model study? I fine-tuned Qwen3-0.6B-Base on long solutions, shorter rewrites of the same solutions, and short solutions from another teacher. At 1.47 million supervised tokens per epoch, MATH-500 accuracy reached 29.60\%, 44.93\% and 50.87\%, respectively. With the same 5,180 training questions, rewriting gained 16.07 percentage points, largely because the student finished more answers. I then compared two rewrite strategies on 4,051 shared questions. Rewrites targeting the other teacher's length were longer than the original rewrites and improved accuracy from 44.73\% to 47.73\% (paired 95\% interval for the gain, 0.27 to 5.73 points). The student finished fewer answers but gained 51 correct responses on pairs where both students finished. The results favor concise worked solutions while leaving the effects of length, step selection and training tokens intertwined.
+Shorter training solutions helped a small language model finish more math problems. The longer of two concise rewrites produced more correct answers. I fine-tuned Qwen3-0.6B-Base and paired its MATH-500 responses by problem and training seed. Replacing long solutions with concise rewrites on the same 5,180 training problems raised accuracy from 28.87\% to 44.93\%. Across 1,500 pairs, the model gained 286 correct answers when only one response finished and lost 45 when both finished. I then compared two rewrite strategies on 4,051 of those problems. Targeting the length of a second teacher's solutions increased the average rewrite from 273 to 432 tokens and raised accuracy from 44.73\% to 47.73\%. The longer rewrites produced more truncations, yet gained 51 correct answers on pairs where both responses finished. Choosing a rewrite by completion rate alone would have favored the less accurate model.
 \end{abstract}
 
 \section{Introduction}
-A teacher can spend a thousand tokens trying approaches, checking arithmetic, and correcting mistakes before it reaches an answer. Those tokens might teach a small model how to recover from errors. They might also teach it to keep talking after it has enough information to finish. With a fixed training budget, every additional step also takes space that could have been used for a different problem.
+A long worked solution can show a student how to catch an arithmetic error. It can also teach the student to repeat a calculation it has already completed. Both behaviors cost tokens at inference time. At training time, every extra check takes space that could go to another problem.
 
-Two results motivate this comparison. \citet{li2025} found that smaller students often learned more from short solutions than from long ones. Their short and long solutions came from different teachers. In \emph{Compress-Distill}, \citet{griot2026} rewrote existing solutions. Their 0.8B LoRA student performed better with the original traces, although compression reduced training and inference cost. These studies leave a practical question open. Given paired solutions and one small student, how much does it gain from switching teachers or rewriting the original teacher's work?
+Prior work points to two ways of shortening supervision. \citet{li2025} compared solutions from different teachers and found that small students often learned more from the shorter solutions. \citet{griot2026} compressed each teacher's own solutions. Their 0.8B LoRA student trained faster on the compressed traces and scored higher on the original traces. These findings leave a practical choice open. Given a collection of long solutions, how much can a student gain by rewriting them or by switching teachers?
 
-\citet{zhang2025} observed repetitive failures after supervised fine-tuning on long reasoning traces. They used a model to identify repetition in incorrect responses. I use a simple repeated-line criterion and pair outputs from the two students for each test question and seed. This connects the failure mode to the measured accuracy gap.
+I study that choice under two budgets. Fixing the number of supervised tokens rewards solutions that cover more problems. Fixing the training questions lets me compare the solutions themselves. I also train on just the final answers to measure what the worked steps contribute.
 
-The proposal predicted that shorter solutions would remain competitive on identical questions, use supervised tokens more efficiently, and lose part of their advantage when derived from the long source. It also predicted little benefit from final answers alone. I tested these predictions under two budget rules. The initial results raised a second question. If rewriting helps the student finish, does the shortest rewrite also teach it to answer most accurately? Two follow-up experiments separate the choice of training questions from the choice of rewrite strategy.
+\citet{zhang2025} observed that after supervised fine-tuning on long reasoning traces, small models often repeated themselves on problems they got wrong. I pair responses to the same problem to distinguish gains in completion from gains in correctness when both models finish. This distinction led to a second experiment. The rewrites had the lowest truncation rate among the worked solutions, yet the second teacher's longer solutions scored higher. I therefore trained the student on rewrites targeting that teacher's length and compared both rewrites on identical problems.
 
 \section{Data and experimental design}
-\paragraph{Paired supervision.}
-The UWNSL data from \citet{li2025} pair two solutions for each of 5,383 MATH records \citep{hendrycks2021}. QwQ-32B-Preview wrote the long solutions and Qwen2.5-32B-Instruct wrote the short ones. I used the last boxed answer from the public short solution as the training and development reference and dropped three pairs whose long solution disagreed. The two teachers can still share a mistake. I set aside 200 records for development and trained on the remaining 5,180. MATH-500 supplied its own 500 test questions and reference answers. Appendix~\ref{app:split} reports a check for duplicate questions.
+\paragraph{Paired solutions.}
+The UWNSL data of \citet{li2025} contain two solutions for each of 5,383 MATH problems \citep{hendrycks2021}. QwQ-32B-Preview generated the \emph{long} solutions and Qwen2.5-32B-Instruct generated the \emph{public short} solutions. I took the last boxed answer in each public short solution as the reference and dropped three pairs whose answers disagreed. I reserved 200 problems for development and used 5,180 for training. MATH-500 provides independent reference answers for its 500 test problems. Appendix~\ref{app:split} reports the overlap checks.
 
-For each training question I asked Qwen3-8B, in non-thinking mode, to rewrite the long solution using the same method, keep essential calculations and remove repetition, discarded approaches and self-checks. I call these \emph{free rewrites} because the rewriter saw the problem and the long solution without a target length. Acceptance required a completed response, a final boxed answer equivalent to the reference, and fewer response tokens than the source. Of 5,180 rewrites, 5,174 passed on the first attempt and six passed on retry. On average the long, public short and rewritten solutions used 1,378, 432 and 284 student tokens, respectively. The answer check does not verify intermediate mathematics. A fourth condition retained only a sentence giving the boxed answer.
+\paragraph{Free rewrites.}
+I prompted Qwen3-8B in non-thinking mode to preserve the method and essential calculations while removing false starts, repetition and self-checks. The rewriter saw the problem and the long solution. The prompt set no target length. I accepted a completed rewrite if its boxed answer matched the reference and it used fewer student tokens than the source. Of 5,180 rewrites, 5,174 passed on the first attempt and six on retry. Long solutions, public short solutions and free rewrites averaged 1,378, 432 and 284 tokens. The \emph{answer-only} condition used a single sentence containing the boxed answer.
 
-\paragraph{Two ways to allocate training.}
-At \emph{equal examples}, every condition used the same 5,180 training records. At \emph{equal tokens}, the budget was the response-token count of the cheaper complete short-trace set (1,469,392 per epoch, including end tokens). For each seed I shuffled each candidate set and took whole solutions that fit. This gave 1,061--1,108 long solutions, 3,371--3,420 public short solutions, or all 5,180 rewrites. The rewrite runs serve both comparisons. Answer-only supervision cannot spend this budget on distinct training records. Equal response tokens also allow different prompt-token counts and optimizer-step counts. The comparison measures the return on supervised tokens under this allocation rule.
+\paragraph{Training budgets.}
+I first held the questions fixed, using all 5,180 in each condition. I then held the supervision budget fixed at 1,469,392 response tokens per epoch, the cost of the free rewrites including end tokens. For each seed, I shuffled the problems and kept each whole solution that fit the remaining budget. This yielded 1,061--1,108 long solutions or 3,371--3,420 public short solutions. The full set of free rewrites serves both comparisons. Answer-only training exhausts the available problems well below the token budget. Prompt tokens and optimizer steps vary with the number of problems.
 
-\paragraph{Student and scoring.}
-Each run began from Qwen3-0.6B-Base. LoRA \citep{hu2021} adapted the attention and MLP projections for two epochs with next-token loss on response tokens only. I used three seeds per condition and evaluated the untuned student once. The 18 primary and nine follow-up adapters shared this setup. All models received the same problem followed by \texttt{Solution:} and decoded greedily. Scoring used the last boxed answer, with exact matching followed by Math-Verify equivalence. A missing box, an unfinished response, or a response that exceeded the scoring cap earned zero.
+\paragraph{Student and evaluation.}
+I fine-tuned Qwen3-0.6B-Base for two epochs with LoRA \citep{hu2021} on the attention and MLP projections. Only response tokens contributed to the loss. I trained three adapters per condition with seeds 1, 2 and 3, yielding 18 primary and nine follow-up runs. I also evaluated the untuned student once. Each model received the same problem followed by \texttt{Solution:} and decoded greedily. A response finished when it generated an end token or the start of a new problem within the scoring limit. A finished response earned credit if its last boxed answer matched the reference exactly or passed Math-Verify.
 
-\paragraph{The pilot informed the scoring limit.}
-On the same 16 development questions, the untuned student answered 5 correctly at 512 tokens and 8 at 1,024 under the project prompt. With an explicit request for a boxed answer, the counts were 10 and 11. One correct angle ratio appeared before token 512 but the model only boxed it and stopped at token 640. A fixed short cap could therefore penalize a model that knew the answer. The pilot also exposed a correct final count with faulty reasoning. For the formal comparison I kept the project prompt fixed, saved generations up to 8,192 tokens, and chose the smallest candidate cap at which \emph{every} primary trained run was within two correct answers of its 8,192-token development score. This selected 3,072 before the main test was scored. Both follow-ups reused that cap.
+\paragraph{Scoring limit.}
+In a pilot on 16 development problems, the untuned model answered 5 correctly at 512 tokens and 8 at 1,024. With an explicit request for a boxed answer, the counts rose to 10 and 11. In one solution the correct angle ratio appeared before token 512, but the model boxed it and stopped at token 640. I kept the prompt fixed for the formal runs and saved up to 8,192 tokens per response. Before scoring the test set, I chose the smallest limit at which each of the 18 primary adapters came within two correct development answers of its score at 8,192. Both follow-ups used the same 3,072-token limit as the primary experiment.
 
-\section{Results}
+\section{Accuracy and answer completion}
+
 \begin{table}[t]
 \centering\small
 \begin{tabular}{@{}lrr@{}}
@@ -51,25 +53,30 @@ Answer only & 13.00 & ---\\
 Untuned & 19.40 & 19.40\\
 \bottomrule
 \end{tabular}
-\caption{MATH-500 accuracy (\%) at 3,072 tokens. Trained entries are three-seed means. The rewrite and untuned entries are reused across columns.}
+\caption{MATH-500 accuracy (\%) at 3,072 tokens. Each trained score averages three seeds. The two columns share the free rewrite runs and untuned baseline.}
 \label{tab:main}
 \end{table}
+
 \begin{figure*}[t]
 \centering\includegraphics[width=0.96\textwidth]{training-budget.pdf}
 \caption{MATH-500 accuracy at 3,072 tokens versus mean supervision over two epochs. Bars show one standard deviation over seeds. Free rewrites define the shared budget.}
 \label{fig:tokens}
 \end{figure*}
 
-\paragraph{Concise solutions improved accuracy under both budgets.}
-At equal tokens the model trained on public short solutions gained 21.27 points over the model trained on long solutions and the rewrite gained 15.33 (Table~\ref{tab:main}). More problems per token could explain part of this ordering. At equal examples, however, the rewrite still gained 16.07 points (paired 95\% interval 13.00 to 19.13), despite receiving only about one fifth of the supervised tokens used for long solutions. Thus greater question coverage is insufficient to explain the benefit of rewriting. Figure~\ref{fig:tokens} shows how the two budget rules change the cost of each condition. The public short condition performed similarly under the two allocation rules. At the other extreme, reducing supervision to the final answer produced 13.00\%, below the 19.40\% untuned baseline. The answer-only model finished all 1,500 responses and gave 1,305 incorrect answers. The untuned model failed to produce a recognizable answer box in 174 of 500 responses. Gains over the base model therefore also reflect adherence to the expected format.
+\paragraph{Both training budgets favor shorter solutions.}
+At 1.47 million supervised tokens per epoch, public short solutions achieved 50.87\% accuracy, free rewrites 44.93\%, and long solutions 29.60\% (Table~\ref{tab:main}). The student saw nearly five times as many problems with free rewrites as with long solutions.
 
-\paragraph{A longer output allowance recovered few answers.}
-At the common cap, the long, public short, and rewrite models used on average 2,286, 662 and 412 generated tokens per test response at equal examples, counting unfinished answers up to the cap. Their truncation rates were 59.8\%, 6.7\% and 2.5\%. Raising the cap from 3,072 to 8,192 lifted long accuracy from 28.87\% to 29.07\%, three more correct responses in 1,500. Public short changed from 50.33\% to 50.40\%, and rewrite stayed at 44.93\%.
+The advantage persisted when every student saw the same problems. Free rewrites raised accuracy by 16.07 percentage points (paired 95\% interval 13.00 to 19.13) while using about a fifth of the supervision in the long solutions (Figure~\ref{fig:tokens}). I computed paired intervals by resampling test questions, keeping each question's seeds together.
 
-Of the 886 long responses still truncated at 8,192, 768 (86.7\%) repeated an identical line of at least 40 characters five or more times. Only 3 of the 614 finished responses did so. In one trigonometry problem, the model repeatedly expanded the same area expression and retained an extra squared term after substitution. In a complex-number recurrence, it restarted from the same incorrect first iterate. Longer generations have more opportunity to repeat, and valid derivations sometimes reuse formulas. The count and the inspected examples describe a frequent failure mode without establishing what caused it during training.
+Removing the worked steps altogether reduced accuracy to 13.00\%, below the untuned baseline of 19.40\%. With answer-only training the model finished all 1,500 responses and gave 1,305 wrong answers. The untuned model omitted a usable answer box in 174 of 500 responses.
 
-\paragraph{Which answers account for the gain?}
-I paired the two models' outputs by test question and training seed at each scoring limit. A gain can arise when only one model finishes or when both finish and only one is correct. I counted wins minus losses in each group. Pairs with two unfinished responses cannot contribute. Table~\ref{tab:completion} applies the same accounting to the primary comparison and the follow-up in Section~\ref{sec:retained}.
+\paragraph{Extra decoding recovered few answers.}
+With training questions fixed, responses averaged 2,286 tokens after training on long solutions, 662 on public short solutions and 412 on free rewrites, counting up to the limit. Truncation rates were 59.8\%, 6.7\% and 2.5\%. Raising the limit to 8,192 recovered three correct answers in 1,500 attempts for long solutions, one for public short solutions and none for free rewrites.
+
+The model trained on long solutions still left 886 responses unfinished at 8,192. Of these, 768 (86.7\%) repeated a line of at least 40 characters five or more times. Among the 614 finished responses, three met the same criterion. On one trigonometry problem the student repeatedly expanded an area expression with an extra squared term. On a complex-number recurrence it kept restarting from the same incorrect first iterate.
+
+\paragraph{Paired outcomes.}
+For each question and training seed, I counted a win when only the first student answered correctly and a loss when only the second did. Splitting these counts by completion separates gains on pairs with just one finished response from gains on pairs with two (Table~\ref{tab:completion}).
 
 \begin{table}[t]
 \centering\small
@@ -95,31 +102,24 @@ Total & 1,500 & 188 & 143 & $\mathbf{+45}$\\
 \label{tab:completion}
 \end{table}
 
-The free rewrite gained 241 correct responses. Its advantage on pairs with only one completion was even larger, at 286. On the 600 pairs where both finished, the long model led by 45. At 8,192 tokens the corresponding counts were 284 in favor of the rewrite and 46 in favor of long. Of the 285 pairs where the long response still failed to finish and the rewrite was correct, 244 long responses met the repeated-line criterion.
+Free rewrites gained 286 correct answers on pairs where only one student finished. On the 600 pairs where both finished, long solutions led by 45. The net gain was 241 answers. At 8,192 tokens the two contributions were $+284$ and $-46$. In 285 cases, the model trained on long solutions ran out of tokens while its counterpart answered correctly. The repetition test flagged 244 of those unfinished responses.
 
-Conditioning on completion selects questions using the very outputs
-being scored. To check how this affects the comparison, I held out each
-training seed in turn. I selected questions on which both models
-finished under both other seeds, then scored the held-out seed,
-counting unfinished answers as incorrect. Across 378 selected pairs
-covering 192 distinct questions, the rewrite answered 270 correctly
-and the long model answered 216 correctly. The difference was 14.29 points (paired 95\% interval 8.01 to 20.94). The rewrite led in all three folds. The long model failed to
-finish 99 times and the rewrite once. Even on questions where the
-other two seeds finished, completion was unreliable for the long
-model. This analysis describes the observed failures and cannot
-isolate a causal effect on mathematical reasoning.
+\paragraph{Completion varies across seeds.}
+The 600 jointly completed pairs depend on the very responses being scored. I therefore repeated the comparison using two seeds to select questions and the third to score them. I selected a question if both students finished it under both selection seeds. I then scored every selected response from the held-out seed, including unfinished responses.
 
-\section{How much detail should a rewrite keep?}
+Across the three folds, this procedure selected 378 pairs covering 192 questions. The model trained on free rewrites answered 270 correctly, compared with 216 for the model trained on long solutions. The difference was 14.29 points (95\% interval 8.01 to 20.94). Even on these questions, the model trained on long solutions left 99 responses unfinished, compared with one for free rewrites.
+
+\section{Two rewrites of the same problems}
 \label{sec:retained}
-Public short led by 5.40 points and averaged 148 tokens more than free rewrites. Did rewriting omit useful steps, or did the other teacher explain them better? I tested these explanations in two exploratory follow-ups.
+On the full training set, public short solutions averaged 148 tokens more than free rewrites and led by 5.40 points. I used the length of each public short solution as a target for a second rewrite of the corresponding long solution.
 
-\paragraph{Targeting the public solution length.}
-I gave the rewriter the public solution's token count alongside the problem and long solution. It had to come within 15\% of that target and remain shorter than the source. The first pilot accepted only one of 16 length-stratified examples. Repeating the request often reproduced a draft that was too short. Moving the length request to the end of the prompt and reporting the token deficit or excess on retries raised acceptance to 14 of 16. I allowed five attempts in the formal run and kept the original completion and final-answer checks.
+\paragraph{Matching the target length.}
+I supplied the target token count alongside the problem and long solution. A \emph{matched rewrite} had to fall within 15\% of the target, remain shorter than the source and pass the original completion and answer checks. The first pilot accepted one of 16 examples. Retries often repeated an overly short draft. Moving the length request to the end of the prompt and giving the exact token shortfall or excess on each retry raised acceptance to 14 of 16.
 
-The filter retained 4,051 records (78.2\%). The median absolute length error was 7.62\%. I retrained the public and matched conditions on the retained questions. Their response budgets were similar at 1,756,667 and 1,751,144 tokens per epoch. Public short led by 2.33 points (Table~\ref{tab:retained}). Comparing that lead with the original 5.40 points raised a concern. Rejecting 1,129 questions could change the gap even if the revised rewrites did nothing.
+With up to five attempts per problem, 4,051 rewrites passed (78.2\%). The median absolute relative length error was 7.62\%. On these problems, the public short and matched sets contained 1,756,667 and 1,751,144 response tokens per epoch. Public short solutions led by 2.33 points (Table~\ref{tab:retained}).
 
-\paragraph{Holding the training questions fixed.}
-For the second follow-up, I retrieved the original free rewrite for each retained ID. This required no new teacher calls. I trained three fresh adapters with the same question order, seed-specific shuffles, two epochs and 254 optimizer steps as the other retained conditions. Free rewrites averaged 273 tokens and matched rewrites averaged 432. The free condition used 1,105,594 response tokens per epoch. Matching therefore increased supervision by 58.4\% while keeping the number of updates fixed.
+\paragraph{Holding the training problems fixed.}
+The first follow-up changed both the rewrite and the training set. To measure the effect of changing the rewrite on the same problems, I retrieved the original free rewrites for the 4,051 retained IDs and trained three new adapters. The three conditions shared each seed's training order, two epochs and 254 updates. Matched rewrites averaged 432 tokens and free rewrites 273, a 58.4\% increase in supervision.
 
 \begin{table}[t]
 \centering\small
@@ -153,34 +153,93 @@ Restricting both sets & $+0.07$ & $[-2.87, 2.87]$\\
 Total gap reduction & $+3.07$ & $[-0.33, 6.47]$\\
 \bottomrule
 \end{tabular}
-\caption{Paired differences in MATH-500 accuracy (percentage points) at 3,072 tokens. The first three rows compare retained conditions. The last two give reductions in the public lead after restricting both sets and after also changing the rewrites. Intervals resample questions jointly across conditions.}
+\caption{Paired differences in MATH-500 accuracy (percentage points) at 3,072 tokens. The last two rows track the reduction in the public lead after restricting the training set and after also changing the rewrite.}
 \label{tab:contrasts}
 \end{table}
 
-\paragraph{The effect of changing the rewrite.}
-I specified matched minus free as the primary contrast before training the retained free models. Matched gained 3.00 points (Table~\ref{tab:contrasts}). The gains were 6.2, 0.0 and 2.8 points across seeds, so the size of the improvement varied. Raising the limit to 8,192 recovered one more correct matched response and none for free. The advantage was then 3.07 points (95\% interval 0.33 to 5.80). Public short led matched on each seed at the main cap, but its interval includes a tie.
+\paragraph{Accuracy rose as completion fell.}
+Before training the three new adapters, I chose the accuracy difference between matched and free rewrites as the primary comparison. Matching raised accuracy from 44.73\% to 47.73\%, a gain of 3.00 points (95\% interval 0.27 to 5.73, Table~\ref{tab:contrasts}). The number of truncated responses rose from 40 to 92.
 
-\paragraph{Could filtering explain the smaller gap?}
-Moving both public and free to the retained questions lowered their accuracies by 0.27 and 0.20 points. The public lead fell from 5.40 to 5.33 points. Substituting matched rewrites for free rewrites on these same questions reduced the lead further to 2.33. Thus the two estimated reductions were 0.07 and 3.00 points. The first comparison combines selection, fewer tokens and a drop from 324 to 254 updates. Its wide interval allows effects in either direction. The 95\% interval for the total reduction also includes zero. The direct comparison on retained records answers a narrower question and has a tighter interval.
+On the 1,382 pairs in which both responses finished, matched rewrites yielded 712 correct answers and free rewrites 661 (Table~\ref{tab:completion}). Those 51 extra correct answers outweighed a net loss of six on pairs with one completion. Holding out each seed in turn selected 1,297 pairs across 477 questions. Matched rewrites led by 690 correct answers to 644, a gain of 3.55 points (95\% interval 0.61 to 6.50).
 
-\paragraph{The gain came from completed answers.}
-The pattern in Table~\ref{tab:completion} reversed. Matched truncated 92 responses compared with 40 for free. Among the 1,382 pairs where both finished, matched answered 712 correctly (51.52\%) and free answered 661 (47.83\%). These 51 extra correct answers contributed 3.40 points over all 1,500 pairs. The net loss of six on pairs with just one completion cost 0.40 points. Repeating the held-out-seed check selected 1,297 pairs spanning 477 questions. Matched answered 690 correctly and free 644, a gain of 3.55 points (95\% interval 0.61 to 6.50).
+\paragraph{Sensitivity to training seed.}
+The gains were 6.2, 0.0 and 2.8 points across seeds. Seed 1 contributed 31 of the 45 additional correct answers. Omitting one seed at a time left a gain of 1.4 to 4.5 points. The interval included zero when I omitted seed 1 (Table~\ref{tab:seeds}). At 8,192 tokens the three-seed gain was 3.07 points, one more correct answer than at 3,072.
 
-\paragraph{What did the models get wrong?}
-I inspected short disagreements in both directions among jointly finished answers. On a remainder problem, the free model wrote $12\times167=1964$ and reported that dividing 2,004 by 12 left 4. The matched model correctly returned zero in 86 tokens, compared with 155 for free. When simplifying $(-k+4)+(-2+3k)$, the matched model combined $-k+3k$ as $(1-1)k$ and returned 2. The free model correctly obtained $2k+2$ in 73 tokens. Both mistakes occurred well before the cap. Appendix~\ref{app:cases} gives the selection rule and a check on the limits of answer grading.
+\paragraph{Training set selection.}
+Restricting both the public short and free rewrite conditions to the retained problems changed the public lead from 5.40 to 5.33 points. This comparison also reduced the number of updates from 324 to 254. Switching from free to matched rewrites on those same problems narrowed the lead to 2.33 points. The estimated reductions were therefore 0.07 and 3.00 points. The wide interval around the first estimate includes zero. The second directly compares rewriting strategies on the same problems.
+
+\section{Errors in completed solutions}
+\label{sec:review}
+Two responses can share a mathematical error and earn different scores. One problem asks for the larger of two consecutive positive even integers whose product is 288. Both models denoted the smaller integer by $x$ and set up $x(x+2)=288$. Both factored the resulting quadratic as $(x+16)(x-18)$, reversing the sign of the linear term. The correct factorization is
+\[
+ x^2+2x-288=(x-16)(x+18).
+\]
+Both took $x=18$. The model trained on matched rewrites added two and returned 20. The model trained on free rewrites boxed 18, earning credit for the larger integer after treating it as the smaller one.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+First issue in the solution & Credit & No credit\\
+\midrule
+Invalid inference or rule & 4 & 15\\
+Calculation error & 4 & 6\\
+Omitted term or case & 0 & 1\\
+Reported the wrong result & 0 & 2\\
+No error identified & 16 & 0\\
+\midrule
+Total & 24 & 24\\
+\bottomrule
+\end{tabular}
+\caption{Masked review of 24 pairs from 23 problems. Both responses finished and exactly one earned credit. The sample includes 12 wins per model.}
+\label{tab:review}
+\end{table}
+
+Of the 1,382 jointly completed pairs, 317 differed in final-answer credit. I sampled four wins per model for each seed, giving 24 pairs. Codex reviewed the solutions with model labels, scores and reference answers hidden, recording the first mathematical or reporting error in each response (Appendix~\ref{app:cases}).
+
+Eight of the 24 credited responses contained an error (Table~\ref{tab:review}). Four used a faulty inference and four made a calculation error. Two uncredited responses reached the requested result before reporting a different answer. One correctly accepted $x=5$ and rejected $x=1$ by substitution in $x=\sqrt{11-2x}+4$, then boxed 1. The other problem asked for two applications of the proper-divisor sum to 284. It correctly obtained 220 and then 284, took one extra step and reported 220. In each case, inspecting the last box alone obscures where the solution went wrong.
 
 \section{Discussion}
-For someone training this student under a fixed response-token budget, the strongest option was the public short solution. It also beat long solutions when all training questions were held fixed. Removing all intermediate steps reduced accuracy below the untuned baseline. On the full set, the free rewrite recovered 16.07 of the 21.47 points separating the two teachers' students. The residual 5.40 points cannot be assigned to teacher style alone.
+Public short solutions gave Qwen3-0.6B-Base the highest accuracy under both budgets. Rewriting long solutions recovered 16.07 of the 21.47 points separating the two teachers. Most unfinished responses from the model trained on long solutions contained repeated lines. Allowing another 5,120 tokens recovered just three correct answers.
 
-My initial expectation was that shortening solutions would help the student finish. The comparison with long solutions supported that expectation. The retained control changed the practical recommendation. Of the two rewrites, the shorter one yielded more completed answers, yet the longer one produced more correct answers. An evaluation that tracked only completion would have selected the less accurate model.
+On the retained set, free rewrites produced 52 more completed responses than matched rewrites but 45 fewer correct answers. Matching changed the instructions, retry feedback, selected steps and amount of supervision together. The three-point gain measures their combined effect.
 
-The evidence leaves open which steps matter. In a flooded-basement problem, both rewrites preserved the depth conversion, water volume and combined pumping rate needed to obtain 360 minutes. Both dropped a corrected arithmetic slip and a second division check. Neither final-answer verification nor a token target guarantees such preservation across the dataset. The matched prompt, retry feedback, choice of steps and amount of supervision all changed together.
+\citet{griot2026} found an advantage for the original traces. Paired counts could reveal how often those students failed to finish. Here, shortening long solutions paid off when truncation was common. Once most responses fit the limit, accuracy on completed answers determined which rewrite to use.
 
-The rewrite gain on the full set differs from the raw-trace advantage reported by \citet{griot2026}. Comparing completion and repetition across students under a common decoding rule could help explain this difference. These results concern one student, one benchmark and three seeds. They support checking both completion and accuracy when compressing solutions, and do not identify an optimal length.
+The paired review identifies two useful checks. In the radical equation, comparing the boxed root with the substitutions would catch a reporting error. In the consecutive-integer problem, expanding the factors would catch the sign error that both models made, including the one that earned credit.
 
 \bibliography{references}
+\newpage
 \appendix
 \section{Data and uncertainty checks}\label{app:split}
+
+
+
+Table~\ref{tab:rates} reports all conditions. On the retained free rewrites, the seed with the highest development accuracy (64.5\%) had the lowest test accuracy (42.6\%). Table~\ref{tab:seeds} shows how much each seed contributed to the difference between rewrites. Omitting seed 1 reduces the gain from 3.00 to 1.40 points. Omitting seed 2, where both models answered 229 questions correctly, raises the gain to 4.50 points.
+
+\paragraph{Data overlap.}
+Removing whitespace revealed one problem shared between training and development (two renderings of $\log_8 2$) and a duplicate pair within training. Both persist in the retained set. No normalized test statement matched a training or development statement. Excluding the overlapping development item preserved the 3,072-token limit under the two-answer rule. A one-percentage-point tolerance on 199 problems allows one lost answer and selects 4,096. At that limit, training on all 5,180 problems yielded 29.00\% for long, 44.93\% for free and 50.40\% for public short. The matched advantage on 4,051 problems remained 3.00 points.
+
+\paragraph{Paired intervals.}
+I resampled the 500 test questions with replacement 10,000 times, keeping all conditions and seeds for a question together. I recomputed the differences and held-out rates on each draw, preserving selection indicators. The 95\% percentile intervals describe variation across questions for the fitted models. The exploratory comparisons use no multiplicity adjustment.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Omitted seed & Gain & 95\% interval\\
+\midrule
+None & $+3.00$ & $[0.27, 5.73]$\\
+Seed 1 & $+1.40$ & $[-1.70, 4.50]$\\
+Seed 2 & $+4.50$ & $[1.40, 7.70]$\\
+Seed 3 & $+3.10$ & $[0.10, 6.20]$\\
+\bottomrule
+\end{tabular}
+\caption{Accuracy gain in percentage points for matched over free rewrites on the retained set at 3,072 tokens. Each omission removes the same seed from both conditions.}
+\label{tab:seeds}
+\end{table}
+
 \begin{table*}[t]
 \centering\small
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
@@ -207,23 +266,31 @@ Equal tokens & Long & 37.67 & 29.60 & 8.93 & 61.40 & 0.07 & 29.93\\
 \caption{Outcomes (\%) for every distinct training condition. Development accuracy uses the 3,072-token cap. The four central columns partition all test responses, allowing for rounding. Wrong and no box refer to completed answers. The last column rescores the same test generations at 8,192. The 5,180-record free rewrite also serves as the equal-token reference.}
 \label{tab:rates}
 \end{table*}
-Table~\ref{tab:rates} reports all conditions. Development scores of 64.5\%, 59.5\% and 58.0\% for retained free rewrites put the weakest test seed first. All three seeds enter every comparison.
-
-Removing whitespace revealed one overlap between training and development (two renderings of $\log_8 2$) and one duplicate pair within training. Both persist in the retained set. No normalized test statement matched a training or development statement. This screen can miss paraphrases. Excluding the overlapping development item left the two-answer rule at 3,072. A strict one-percentage-point tolerance on 199 records permits only one lost answer and selects 4,096. At that limit, the same-question results were 29.00\% for long, 44.93\% for free and 50.40\% for public short. I kept the original split and scoring limit.
-
-I resampled the 500 test questions with replacement 10,000 times, keeping all seeds and conditions together. On each draw I recomputed the paired gaps, their differences and the held-out rates using fixed selection flags. The 95\% percentile intervals condition on these seeds and use no multiplicity adjustment.
 
 \newpage
-\section{Case selection and scoring}\label{app:cases}
-I took one example for each direction of disagreement between matched and free. Among pairs where both models finished, I minimized the sum of the problem length and the two response lengths, counting up to 500 characters per response. The remainder problem is MATH-500 number theory item 132, seed 1. The algebraic simplification is prealgebra item 1924, seed 2. The free model used 73 tokens on this problem and the matched model used 169. In both examples the correct response happened to be shorter, despite opposite winners.
+\section{Masked review protocol}\label{app:cases}
+Among the 317 disagreements, matched rewrites won 184 and free rewrites won 133. I excluded the two problems from the initial review of short examples. Within each seed and winning condition, I ranked pairs by a SHA-256 hash of seed and problem ID and took the first four. Separate hashes determined pair order and response labels A and B. One seating problem appeared under two seeds.
 
-For public short versus matched, five questions favored public short on all three seeds and six favored matched. A fixed hash selected three questions per direction for inspection at seed 1. On the arithmetic sequence $9,x,81$, the public model equated $x-9$ and $81-x$ to obtain 45. The matched model assigned the full two-step difference to one step. Conversely, asked for the smallest squared distance from the origin to $y=x^2/2-9$, the public model chose the vertex and returned 81. The matched model minimized $u^2/4-8u+81$ over $u=x^2\ge0$ and obtained 17. A public short response in geometry earned credit for a $180^\circ$ sum despite assigning right angles to the wrong vertices. The selected examples illustrate failures and cannot estimate their prevalence.
+Codex saw the problem and both responses. It recorded a judgment and a mathematical check for each before the script restored the model labels and grades. An invalid rule counted as a reasoning error. Incorrect execution of a valid operation counted as a calculation error. Omissions and reporting errors had separate labels. The review included errors in extra steps after a valid solution. The counts describe a balanced sample of disagreements.
 
-\newpage
+\paragraph{Checks on credited responses.}
+The following case IDs link to the review sheet. Each entry identifies the step that failed.
+\begin{description}
+\setlength{\itemsep}{1pt}
+\item[02B] The second component of the projected vector needs a factor of $-2$ on both sides.
+\item[03B] The terms $1/(1+\omega^k)$ have varying ratios. Pairing $k$ with $1997-k$ gives the sum.
+\item[07A] At $x=1$, the radicand equals 9. The sign of $x-4$ rules out this root.
+\item[09B] Dividing $x^2-y^2=4$ by 4 gives two denominators of 4. The response used 1 for the second.
+\item[12A] At $1,-1,\pm e^{i\pi/3}$ the product vanishes but the proposed quadratic expression is nonzero.
+\item[15A] The cosine expansion counts each conjugate pair twice before dropping the extra factor.
+\item[17A] The denominator 312,500 divides $10^7$. The response called it a power of ten.
+\item[23A] The factorization reverses the sign of the linear term (Section~\ref{sec:review}).
+\end{description}
+
 \section{Experiment record and AI use}
-The archives contain 27 training logs and predictions from the 27 adapters and the base model (5,600 development and 14,000 test responses). I used AdamW, learning rate $2\times10^{-4}$, cosine decay, 3\% warmup, 32 examples per step, LoRA rank 32, scaling parameter 64 and dropout 0.05. The experiment record lists the model revisions, data checksums, commands and per-phase costs.
+The archives contain 27 training logs and 19,600 predictions from the adapters and the untuned model. I used AdamW with a peak learning rate of $2\times10^{-4}$, cosine decay, 3\% warmup and 32 examples per step. LoRA used rank 32, scaling parameter 64 and dropout 0.05.
 
-Up to eight external AMD Instinct MI308X GPUs (192\,GiB each) ran independent workers. The retained free control used one GPU for 11.31 timed GPU-hours. This raised the total for training and generation from 192.59 to 203.90 GPU-hours, including 5.79 for training. Peak training allocation was 47.31\,GB. These figures exclude setup, idle time and untimed interruptions. No course GPUs were used. Monetary cost was unavailable.
+Up to eight external AMD Instinct MI308X GPUs (192\,GiB each) ran independent workers. The retained free control used one GPU for 11.31 GPU-hours. The runs used 203.90 GPU-hours in total, including 5.79 for training. Peak training allocation was 47.31\,GB. The total excludes setup, idle time and untimed interruptions. An external company server supplied the GPUs. Monetary cost was unavailable.
 
-Claude and Codex assisted with implementation. Codex ran the experiments, inspected saved examples, analyzed errors and helped draft and revise the paper. The pilot motivated the development-based scoring limit. A failed length pilot led to revised retry instructions. Comparing two different training sets left a selection concern, which motivated the retained free control. Codex checked the ordered inputs and shuffled token counts against the archives, regraded the saved responses and recomputed paired estimates. These checks establish agreement with the grading rule. They cannot validate every reasoning step.
+Claude and Codex assisted with implementation. Codex ran experiments, reviewed responses, checked the analysis and helped write the paper. A late boxed answer in the pilot motivated the development-set rule. I adopted explicit feedback on length after the first pilot accepted one of 16 drafts. Excluding 1,129 problems led to the final control. Offline checks reconstructed shuffled token counts, regraded the outputs and verified case identities, paired estimates and table entries against the archives.
 \end{document}

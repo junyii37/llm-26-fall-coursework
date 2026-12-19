@@ -1,0 +1,49 @@
+case,sha256,label,check
+01A,add87135e7d06283ecfeb32aea15c2a7aac6a7adbc1832823967bc7838217128,sound,Counts all 100 ordered assignments and subtracts the ten shared dishes.
+01B,65dbb04fd9fb305360dd2c16f2575d2d7f2ed077a11fa6f074558c983b4dbad0,reasoning,Choosing an unordered pair merges the two assignments to distinct diners.
+02A,d35cea4d60c93337b306c05dff555f8846822179ee67ebede3126be8c64210bf,calculation,The constant part of the dot product is 2 - 5 = -3. The response uses -7.
+02B,0f79044394c666a060dd283c40001ead5c06f36c7ebe37d4d52703d04162cbb4,calculation,The second component equation drops the factor -2 on the left. The first component alone gives y = -4.
+03A,6a85e7f7aea204a5c821fc2389c084bd816e22a47a879b95da9a33e6f49c001f,reasoning,Summing powers from 0 through 1997 counts unity twice. The displayed sum is 1.
+03B,4a78a66bfe0d94323619b044183e1d09be60fc866d8c4b335be753398c5bb9c9,reasoning,The reciprocals of 1 plus successive roots do not form a geometric series. Pairing opposite exponents gives the stated total.
+04A,5ca7c3af26ca27c7374ca4d3fe7d07115c4de4b96cd2c0eda098a797842694a9,reasoning,The three blocks become four and then five. Order the people within each five-person block in 5! ways.
+04B,2ad8f92e7cc493f02c631dbeaac3ec27b7cf018783c43537c86dfca6d1bb2630,sound,Fixes one block and multiplies 2! by the two independent factors of 5!.
+05A,5f26aa290990578ad886e6f4da1b74043ce3086cd3b18443c8400f0ef7238f09,calculation,"The critical points are correct. Evaluating 64 - 128 + 81 gives 17, whereas the response gets -3."
+05B,f7620a8703c9f71d0062f485e741857796d01a02111080c5e285672814f733b2,sound,The quadratic in the nonnegative variable u has its minimum at 16 and value 17.
+06A,042b37de39f3e8084ba939ebd29e7934d7fe6d32dfd562675e1f7545c0f2664a,reasoning,The second lookup uses f(2) in place of its inverse. The preimage of 2 is 1.
+06B,c7f5c8280cb2d08ef4e2ecd470dfdfaf305864f6fa28a310bc44cf7e026cc767,sound,"Inverts the two given mappings in order, first 6 to 2 and then 2 to 1."
+07A,4ef63236b29ba0fa56416e0fec83b74a6f010fad01cd5aff5047e93847065a31,reasoning,"The substitutions correctly reject 1. Step 9 then appeals to a negative radicand restriction, although 11 - 2(1) is positive. The issue is the sign of x - 4."
+07B,79ac0f25b5c51adad9e069001b7f1a0e0d6eb6597154a484d9165c305a215240,reporting,"The check accepts 5 and rejects 1, then the final box gives the rejected root."
+08A,a76e0b46ad12ea88b5f02f8630478b8f8d4eecda7fad0e52ac93b20853373e56,sound,"Six circular units give 5! arrangements, with 3! orders inside the block."
+08B,f928fd07d677a3fb60566e8182e2591b9ea1e20810609d45d7ce406c7b80bd08,calculation,One block plus the five listed individuals gives six units. The response counts five.
+09A,2da53fac5d122d45be09d5fd5e60f340b4d9dd88c4adf4f419d787aaff73db7f,reasoning,The claim that the rearranged polar equation defines a parabola ignores the opposite signs in x squared minus y squared.
+09B,26d7f5fa07cc916a84dac5082aa8da873f3fbef33af0869c36d80ad2989fc944,calculation,"After deriving the hyperbola, the normalization assigns 1 to b squared. Dividing both terms by 4 gives b squared equal to 4."
+10A,9a2ea807e2d8e0beefd6abd6f701dc7aa7126212ae7ec21919d97a3b4504fac0,sound,"The denominator must be positive, so the open interval above 5 is correct."
+10B,a8d247784052d98876a766fb7c62f4ad50e02dd7db2db2cb8f59f88fca17208e,reasoning,A negative denominator with a positive numerator makes the fraction negative. The second interval violates the inequality.
+11A,aec23cb1479ee7678d76187f27ed3239c0171ce65bbf2b19d290f9864cdab0b2,sound,The sine and principal range both agree with negative pi over six.
+11B,af6e4f728095ab64cf8536ed10eac6c93653609a461dd66f88dd9db26380460f,reasoning,Both positive angles cited exceed pi over two and lie outside the prescribed range.
+12A,20f387da10abbecf2fde5c16df0b3ab8c05d1997466fa10f8782a6bcd8e342df,reasoning,"The proposed identity fails for roots 1, -1, exp(i pi/3), -exp(i pi/3). The product vanishes while the quadratic expression does not."
+12B,675c0eaa0f9b524f42fa770e73bcdd4d6fce3ef3061489a3a269562744a9122d,reasoning,The reduction sets the square of a unit complex number equal to zero. Its square has modulus one.
+13A,2aa6ea1d8134fadec597086b16802a841427b378154a89cf901911c59fc58480,calculation,The square root of 5.76 is 2.4. The response uses 2.5.
+13B,112e8e31701d11af80e4dee33e786e2c31afb4104cec86d92eb4ad890cfd9fb0,sound,"The square root is 2.4 and the denominator is 0.2, giving 12."
+14A,e233b05122a718c849bbf5dae9fd3bb97dbd2689b1b40d2ca911217d7528065f,reasoning,The count 5! already accounts for rotations. Dividing by three counts the symmetry twice.
+14B,4af9fc900e10cd5179c15dbcb434a6a9ad13105c3cc492ce02de53a407d32e2d,sound,There are six units around the table and six internal orders of the trio.
+15A,1ccfc7c006024686a12c2445b96b0549244ea6738262373b183e89509cad10dd,calculation,The cosine expansion doubles both members of each conjugate pair. The next line drops that extra factor.
+15B,9125b21407e3f8608aaa01487b041d61f71c79fc266e866eac296cc4c5d1cf3d,reasoning,The eight-term sum counts each nontrivial root twice and omits 1. It equals -2.
+16A,92b5e0c67dee7cd85014145883c2daec15d92501e52cedaf3b70240b7cbdbfdf,reasoning,The claimed inverse fails since twice three leaves remainder zero on division by six. This loses the valid group of 21.
+16B,0e9f11e24a3f507cd8278c94cbea142db5096562a701a8c2c42e8f8fc444d9de,sound,"Reducing the modulus to three gives the two positive counts 21 and 45, whose sum is 66."
+17A,5deef67c82bda3c6f70f2db652b14e8306248f41cd3d41df590e89d403790a6b,reasoning,"Calling 312500 a power of ten is false. It divides 10 to the seventh power, which explains the terminating decimal."
+17B,8e5910d81ca1be6e12c103852688b0ab0c6dd91636136e9a3bbec03b3a11dd16,reasoning,The denominator 312500 is identified as a power of ten. Multiplying it by 32 gives a power of ten.
+18A,62df716146c97a6617f67b4497e285d2b7005123d8b0d25ee87c4658892fbdca,sound,The two lists of proper divisors sum to 220 and then 284.
+18B,ff7f5aa3931ae5840d39bd0c0a365f99734e3b98b8d45a59825fed27a90aec23,reporting,"The requested second sum is 284. The response reports the third iterate, 220."
+19A,fd0cf2323c217e83ab9cbb7603a6a9928e6742ee44f41365c9338163d98dadcd,sound,Subtracting the square of the base in the median formula gives a radicand of 3600 and a median of 30.
+19B,c2a2674f9e03dc65b9ceecf5f275918eaecee8bbebe0608b9200a8582eb0cb32,reasoning,"The median to PR requires subtracting PR squared, whereas the formula used subtracts QR squared."
+20A,849c807c94396fd34a5ed31d7d8f8a78b9d9ad0d4c11b798588dd13710cefcf6,reasoning,The triangle is classified as right even though 36 differs from 25 + 25.
+20B,950ff8b8097acd8a5362ae7760e15d6e06d57a832ab75961be81f07d458c7950,sound,Heron's formula with semiperimeter 8 gives an area of 12.
+21A,1ba6e7a8eefad9c01979b730428af2bd9571ee5e5e844fccf5e9b18b70b1f6f3,sound,The endpoint 1 satisfies the square root condition and the denominator is nonzero there.
+21B,9aa3845fa85813b692e36dd703caa381fcec48d123098bf154470e839e14c3d3,reasoning,"Combining the two restrictions turns a weak inequality into a strict one, excluding the valid endpoint 1."
+22A,7e4ab2a38a0c4db42a6f36b2a0989c91d7ff8e46806fef1917b3d5cd8e62ce48,sound,Both numerator factors enter the product and exponent subtraction gives the fifth power.
+22B,42ab5d58f0718d10c89b0409d855e5d90e4304b434012dda0a2e76310d35f8d3,omission,"The entire second numerator factor, 4 times r to the sixth, disappears from the calculation."
+23A,b9419cfa68c30be9be8798ab51e787591a0520d51cf412adf3ac935981918059,calculation,The factors produce a linear coefficient of -2 instead of +2. The larger integer 18 appears as the supposed smaller one.
+23B,f349fb4c4b77164bf41af239d513c5ec869e9cd85fbe95fd7a86f05b23e8eec0,calculation,The proposed factor constants 16 and -18 sum to -2. The correct pair of integers is 16 and 18.
+24A,7d0f8993e8aa6136ab539210b21dd7174984f6e126ad734140a5a5b2fa7188bc,sound,"The three contributions 20, -6 and 4 sum to 18."
+24B,84fbbcf7fee89943eded86cb9c2c157ab9f92583a5f3018f42db23bb7ec0d9c7,calculation,The expression 20 - 6 + 4 is set equal to 14. It equals 18.

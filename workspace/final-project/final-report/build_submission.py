@@ -32,8 +32,9 @@ def members():
               "experimental-results.md length_matched_results.json main_paired_results.json main_runs.csv "
               "report-evidence.tar.gz"),
         CONTROL: ("README.md analysis.md audit.py paired-analysis.json results.json "
-                  "retained-free-evidence.tar.gz smoke-check.json telemetry.csv"),
-        "tests": "test_retained_free.py test_retained_free_audit.py test_report_tables.py",
+                  "retained-free-evidence.tar.gz smoke-check.json telemetry.csv "
+                  "review.py review-labels.csv review-summary.json"),
+        "tests": "test_retained_free.py test_retained_free_audit.py test_report_tables.py test_review.py",
         "server": "retained_free.py run_retained_free.sh",
         "fp": "analyze.py common.py evaluate.py gen.py make_sets.py prepare.py rewrite.py train.py",
         "server/rocm_dec03": ("assay.py assay_fast.py env.sh eval_cache.py eval_kv_heads.py evaluate.sh "

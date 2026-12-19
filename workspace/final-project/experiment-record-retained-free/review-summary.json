@@ -1,0 +1,526 @@
+{
+  "distinct_questions": 23,
+  "pairs": 24,
+  "labels_by_credit": {
+    "free": {
+      "credited": {
+        "calculation": 2,
+        "reasoning": 1,
+        "omission": 0,
+        "reporting": 0,
+        "sound": 9,
+        "unclear": 0
+      },
+      "uncredited": {
+        "calculation": 3,
+        "reasoning": 6,
+        "omission": 1,
+        "reporting": 2,
+        "sound": 0,
+        "unclear": 0
+      }
+    },
+    "matched": {
+      "credited": {
+        "calculation": 2,
+        "reasoning": 3,
+        "omission": 0,
+        "reporting": 0,
+        "sound": 7,
+        "unclear": 0
+      },
+      "uncredited": {
+        "calculation": 3,
+        "reasoning": 9,
+        "omission": 0,
+        "reporting": 0,
+        "sound": 0,
+        "unclear": 0
+      }
+    },
+    "both": {
+      "credited": {
+        "calculation": 4,
+        "reasoning": 4,
+        "omission": 0,
+        "reporting": 0,
+        "sound": 16,
+        "unclear": 0
+      },
+      "uncredited": {
+        "calculation": 6,
+        "reasoning": 15,
+        "omission": 1,
+        "reporting": 2,
+        "sound": 0,
+        "unclear": 0
+      }
+    }
+  },
+  "seed_sensitivity_pp": {
+    "3072": [
+      {
+        "omit": null,
+        "gain": 3.0,
+        "low": 0.2667,
+        "high": 5.7333
+      },
+      {
+        "omit": 1,
+        "gain": 1.4,
+        "low": -1.7,
+        "high": 4.5
+      },
+      {
+        "omit": 2,
+        "gain": 4.5,
+        "low": 1.3975,
+        "high": 7.7
+      },
+      {
+        "omit": 3,
+        "gain": 3.1,
+        "low": 0.1,
+        "high": 6.2
+      }
+    ],
+    "4096": [
+      {
+        "omit": null,
+        "gain": 3.0,
+        "low": 0.2667,
+        "high": 5.7333
+      },
+      {
+        "omit": 1,
+        "gain": 1.4,
+        "low": -1.7,
+        "high": 4.5
+      },
+      {
+        "omit": 2,
+        "gain": 4.5,
+        "low": 1.3975,
+        "high": 7.7
+      },
+      {
+        "omit": 3,
+        "gain": 3.1,
+        "low": 0.1,
+        "high": 6.2
+      }
+    ],
+    "8192": [
+      {
+        "omit": null,
+        "gain": 3.0667,
+        "low": 0.3333,
+        "high": 5.8
+      },
+      {
+        "omit": 1,
+        "gain": 1.5,
+        "low": -1.6,
+        "high": 4.6
+      },
+      {
+        "omit": 2,
+        "gain": 4.5,
+        "low": 1.3975,
+        "high": 7.7
+      },
+      {
+        "omit": 3,
+        "gain": 3.2,
+        "low": 0.2,
+        "high": 6.3
+      }
+    ]
+  },
+  "key": [
+    {
+      "case": "01A",
+      "seed": 2,
+      "question": "test/prealgebra/2057.json",
+      "condition": "matched",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "01B",
+      "seed": 2,
+      "question": "test/prealgebra/2057.json",
+      "condition": "free",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "02A",
+      "seed": 3,
+      "question": "test/precalculus/34.json",
+      "condition": "free",
+      "grade": "wrong",
+      "label": "calculation"
+    },
+    {
+      "case": "02B",
+      "seed": 3,
+      "question": "test/precalculus/34.json",
+      "condition": "matched",
+      "grade": "correct",
+      "label": "calculation"
+    },
+    {
+      "case": "03A",
+      "seed": 3,
+      "question": "test/intermediate_algebra/1354.json",
+      "condition": "free",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "03B",
+      "seed": 3,
+      "question": "test/intermediate_algebra/1354.json",
+      "condition": "matched",
+      "grade": "correct",
+      "label": "reasoning"
+    },
+    {
+      "case": "04A",
+      "seed": 3,
+      "question": "test/counting_and_probability/159.json",
+      "condition": "matched",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "04B",
+      "seed": 3,
+      "question": "test/counting_and_probability/159.json",
+      "condition": "free",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "05A",
+      "seed": 1,
+      "question": "test/algebra/1143.json",
+      "condition": "free",
+      "grade": "wrong",
+      "label": "calculation"
+    },
+    {
+      "case": "05B",
+      "seed": 1,
+      "question": "test/algebra/1143.json",
+      "condition": "matched",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "06A",
+      "seed": 2,
+      "question": "test/algebra/1199.json",
+      "condition": "matched",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "06B",
+      "seed": 2,
+      "question": "test/algebra/1199.json",
+      "condition": "free",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "07A",
+      "seed": 3,
+      "question": "test/algebra/2193.json",
+      "condition": "matched",
+      "grade": "correct",
+      "label": "reasoning"
+    },
+    {
+      "case": "07B",
+      "seed": 3,
+      "question": "test/algebra/2193.json",
+      "condition": "free",
+      "grade": "wrong",
+      "label": "reporting"
+    },
+    {
+      "case": "08A",
+      "seed": 2,
+      "question": "test/counting_and_probability/134.json",
+      "condition": "matched",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "08B",
+      "seed": 2,
+      "question": "test/counting_and_probability/134.json",
+      "condition": "free",
+      "grade": "wrong",
+      "label": "calculation"
+    },
+    {
+      "case": "09A",
+      "seed": 1,
+      "question": "test/precalculus/452.json",
+      "condition": "free",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "09B",
+      "seed": 1,
+      "question": "test/precalculus/452.json",
+      "condition": "matched",
+      "grade": "correct",
+      "label": "calculation"
+    },
+    {
+      "case": "10A",
+      "seed": 1,
+      "question": "test/intermediate_algebra/1714.json",
+      "condition": "free",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "10B",
+      "seed": 1,
+      "question": "test/intermediate_algebra/1714.json",
+      "condition": "matched",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "11A",
+      "seed": 3,
+      "question": "test/precalculus/1105.json",
+      "condition": "free",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "11B",
+      "seed": 3,
+      "question": "test/precalculus/1105.json",
+      "condition": "matched",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "12A",
+      "seed": 1,
+      "question": "test/intermediate_algebra/1510.json",
+      "condition": "matched",
+      "grade": "correct",
+      "label": "reasoning"
+    },
+    {
+      "case": "12B",
+      "seed": 1,
+      "question": "test/intermediate_algebra/1510.json",
+      "condition": "free",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "13A",
+      "seed": 2,
+      "question": "test/prealgebra/951.json",
+      "condition": "matched",
+      "grade": "wrong",
+      "label": "calculation"
+    },
+    {
+      "case": "13B",
+      "seed": 2,
+      "question": "test/prealgebra/951.json",
+      "condition": "free",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "14A",
+      "seed": 1,
+      "question": "test/counting_and_probability/134.json",
+      "condition": "matched",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "14B",
+      "seed": 1,
+      "question": "test/counting_and_probability/134.json",
+      "condition": "free",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "15A",
+      "seed": 1,
+      "question": "test/intermediate_algebra/207.json",
+      "condition": "free",
+      "grade": "correct",
+      "label": "calculation"
+    },
+    {
+      "case": "15B",
+      "seed": 1,
+      "question": "test/intermediate_algebra/207.json",
+      "condition": "matched",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "16A",
+      "seed": 2,
+      "question": "test/number_theory/149.json",
+      "condition": "matched",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "16B",
+      "seed": 2,
+      "question": "test/number_theory/149.json",
+      "condition": "free",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "17A",
+      "seed": 1,
+      "question": "test/number_theory/598.json",
+      "condition": "free",
+      "grade": "correct",
+      "label": "reasoning"
+    },
+    {
+      "case": "17B",
+      "seed": 1,
+      "question": "test/number_theory/598.json",
+      "condition": "matched",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "18A",
+      "seed": 3,
+      "question": "test/number_theory/737.json",
+      "condition": "matched",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "18B",
+      "seed": 3,
+      "question": "test/number_theory/737.json",
+      "condition": "free",
+      "grade": "wrong",
+      "label": "reporting"
+    },
+    {
+      "case": "19A",
+      "seed": 1,
+      "question": "test/geometry/221.json",
+      "condition": "matched",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "19B",
+      "seed": 1,
+      "question": "test/geometry/221.json",
+      "condition": "free",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "20A",
+      "seed": 2,
+      "question": "test/geometry/802.json",
+      "condition": "free",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "20B",
+      "seed": 2,
+      "question": "test/geometry/802.json",
+      "condition": "matched",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "21A",
+      "seed": 3,
+      "question": "test/algebra/2023.json",
+      "condition": "free",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "21B",
+      "seed": 3,
+      "question": "test/algebra/2023.json",
+      "condition": "matched",
+      "grade": "wrong",
+      "label": "reasoning"
+    },
+    {
+      "case": "22A",
+      "seed": 2,
+      "question": "test/algebra/2680.json",
+      "condition": "matched",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "22B",
+      "seed": 2,
+      "question": "test/algebra/2680.json",
+      "condition": "free",
+      "grade": "wrong",
+      "label": "omission"
+    },
+    {
+      "case": "23A",
+      "seed": 3,
+      "question": "test/number_theory/521.json",
+      "condition": "free",
+      "grade": "correct",
+      "label": "calculation"
+    },
+    {
+      "case": "23B",
+      "seed": 3,
+      "question": "test/number_theory/521.json",
+      "condition": "matched",
+      "grade": "wrong",
+      "label": "calculation"
+    },
+    {
+      "case": "24A",
+      "seed": 2,
+      "question": "test/algebra/849.json",
+      "condition": "free",
+      "grade": "correct",
+      "label": "sound"
+    },
+    {
+      "case": "24B",
+      "seed": 2,
+      "question": "test/algebra/849.json",
+      "condition": "matched",
+      "grade": "wrong",
+      "label": "calculation"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ This directory supplements the [original evidence](../experiment-record-2026-12-
 - [Results](results.json) is a byte copy of the exported summary for both splits and both scoring limits. [Paired analysis](paired-analysis.json) adds per-seed counts, training diagnostics, duplicate groups, paired outcomes and the joint change in gaps. In the transition tables the first character denotes the left model and the second denotes the right model. C means correct, W means finished without credit and T means unfinished or over the scoring limit. Differences are right minus left.
 - [Audit](audit.py) reads both evidence archives and the original data, reconstructs the ordered training set and every shuffled batch's response-token total, and checks the training options against the two earlier retained arms. It regrades predictions from text using the original offline grader. It checks the four contrasts against the exported estimates, including intervals, and recomputes the completion decomposition and the change in gaps.
 - The training code, runner and generation implementation are preserved in [fp/train.py](../fp/train.py), [server/retained_free.py](../server/retained_free.py), [server/run_retained_free.sh](../server/run_retained_free.sh) and [server/rocm_dec03](../server/rocm_dec03/). The experiment uses the code at revision `f4d1f494292500f44534ca358ac99dbd6cc07312`.
+- [Masked review](analysis.md#masked-review-of-completed-responses) describes the sampling and error categories for Table 5. [Review labels](review-labels.csv) store one check per response and [the summary](review-summary.json) maps case IDs to archived predictions. [Review code](review.py) checks each text hash and recomputes the sensitivity estimates in Table 6.
 
 ## CPU verification
 
@@ -19,9 +20,10 @@ uv pip install --python .venv/bin/python numpy==2.3.5 math-verify==0.9.0 pytest
 .venv/bin/python -m pytest -q tests
 .venv/bin/python experiment-record-2026-12-05/audit.py --regrade
 .venv/bin/python experiment-record-retained-free/audit.py
+.venv/bin/python experiment-record-retained-free/review.py
 ```
 
-The last three commands work offline once the packages are installed. The first audit covers all original predictions and both sets of rewrites. The second covers the new predictions plus all four reference groups used in the gap calculation. Running the latter with `--write` regenerates the paired analysis. Its default mode only checks the saved files. A matching adapter digest records the identity of weights verified on the training host. The weights themselves are excluded, so this CPU audit cannot rerun inference or verify the model's internal computations.
+The last four commands work offline once the packages are installed. The first audit covers all original predictions and both sets of rewrites. The second covers the new predictions plus all four reference groups used in the gap calculation. Running the retained `audit.py` with `--write` regenerates the paired analysis. Its default mode only checks the saved files. The final command rebuilds the masked sample and seed analysis. Pass `--masked` to `review.py` to read the original problem and responses, or `--json` to print the decoded summary. A matching adapter digest records the identity of weights verified on the training host. The weights themselves are excluded, so this CPU audit cannot rerun inference or verify the model's internal computations.
 
 ## Run record
 

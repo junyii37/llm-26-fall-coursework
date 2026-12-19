@@ -1,4 +1,4 @@
-# What changes when rewrites are trained on the same questions?
+# Rewrite length and accuracy on the same training problems
 
 **Junyi He · December 19, 2026 · Exploratory follow-up to the MATH-500 study**
 
@@ -26,7 +26,7 @@ Each seed column reports MATH-500 accuracy at 3,072 tokens. The last three colum
 | Matched rewrite, retained | 4,051 | 1,751,144 | 48.8 | 45.8 | 48.6 | 47.73 | 47.80 | 63.50 |
 | **Free rewrite, retained** | **4,051** | **1,105,594** | **42.6** | **45.8** | **45.8** | **44.73** | **44.73** | **60.67** |
 
-The new models answered 213, 229 and 229 test questions correctly. Their sample standard deviation was 1.85 points. Development scores were 64.5%, 59.5% and 58.0%. Seed 1 ranked first on development and last on test. The matched advantage was 6.2, 0.0 and 2.8 points by seed. It depended most on seed 1 and did not improve every run. Raising the scoring cap recovered one more correct matched response and no additional correct responses for the retained free-length models.
+The new models answered 213, 229 and 229 test questions correctly. Their sample standard deviation was 1.85 points. Development scores were 64.5%, 59.5% and 58.0%. Seed 1 ranked first on development and last on test. The matched advantage was 6.2, 0.0 and 2.8 points by seed. Seed 1 accounted for 31 of the 45 net additional correct answers. Raising the scoring cap recovered one more correct matched response and no additional correct responses for the retained free-length models.
 
 ### Paired estimates
 
@@ -41,7 +41,20 @@ We sampled 500 question IDs with replacement 10,000 times using NumPy seed 20261
 
 Here public, matched and free refer to the retained records. Public short led matched rewrites on each seed, but the interval for their mean difference includes zero. This reproduces the earlier comparison with its sign expressed as the public lead. On development data, the matched advantage over free was 2.83 points [−2.50, 8.17] at either limit.
 
-### How much of the change in gaps could reflect filtering?
+### Sensitivity to training seed
+
+The paired intervals resample questions for the trained models. To check how the estimate depends on the choice of training runs, I removed one seed from both rewrite conditions at a time and repeated the question bootstrap. All three omissions leave a positive point estimate. Removing seed 1 gives the smallest gain and an interval spanning zero.
+
+| Omitted seed | Matched minus free at 3,072 [95% CI], points |
+|---|---:|
+| None | +3.00 [0.27, 5.73] |
+| 1 | +1.40 [−1.70, 4.50] |
+| 2 | +4.50 [1.40, 7.70] |
+| 3 | +3.10 [0.10, 6.20] |
+
+The [summary](review-summary.json) gives the estimates for 3,072, 4,096 and 8,192 tokens under `seed_sensitivity_pp`. At 4,096 the gain and intervals match the primary cap. At 8,192 one more matched response earns credit in seed 2.
+
+### Change in the public lead
 
 The public lead over free rewrites was 5.40 points [2.60, 8.20] on the full set and 5.33 on the retained set. Public accuracy fell by 0.27 points and free accuracy fell by 0.20. Using the same bootstrap draw for all terms, we can partition the observed 3.07-point narrowing of the public lead.
 
@@ -51,7 +64,7 @@ The public lead over free rewrites was 5.40 points [2.60, 8.20] on the full set 
 | Replace free with matched rewrites on the retained set | +3.00 | [0.27, 5.73] |
 | Total narrowing from 5.40 to 2.33 | +3.07 | [−0.33, 6.47] |
 
-The point estimates attribute nearly all the narrowing to the second comparison. The first term bundles question selection with fewer updates, fewer tokens and changes to the shuffled batches. Its interval permits effects in either direction. The total interval also crosses zero. A causal fraction attributable to filtering cannot be estimated from these data. In particular, a positive interval for matched versus free on retained IDs can coexist with uncertainty about the total change across training sets.
+The direct estimate compares rewriting strategies on identical training questions. The first term also includes the drop from 324 to 254 updates, lower token exposure and a change in minibatches. Its interval and the interval for the total change both span zero.
 
 ## Completion and correctness
 
@@ -79,19 +92,50 @@ Conditioning on completion selects on a model outcome. As a sensitivity check, f
 
 ### Illustrative errors
 
-We examined short disagreements in both directions. For each direction among jointly finished pairs, the example minimizes the problem's character count plus the first 500 characters of each response counted by length. These examples illustrate possible errors without estimating their frequency.
+The initial case review selected one short example in each direction. It minimized the sum of the problem length and the two response lengths, counting at most 500 characters per response.
 
 - On `test/number_theory/132.json` (seed 1), free incorrectly multiplied 12 by 167 to obtain 1,964 and reported remainder 4 for 2,004 divided by 12. Matched returned 0 in 86 tokens, fewer than the free model's 155.
 - On `test/prealgebra/1924.json` (seed 2), free combined the coefficients of −k and 3k correctly and returned 2k + 2 in 73 tokens. Matched replaced the coefficient 3 with 1 when combining terms and returned 2 after 169 tokens.
 
-## Implications for the paper
+## Masked review of completed responses
 
-The original long-to-free comparison on 5,180 questions remains intact. Rewriting increased accuracy by 16.07 points, with 286 net additional correct answers on one-sided completions and 45 fewer on joint completions. Within the shorter supervision regimes examined here, the direction of the completion contribution reverses. The most concise rewrite yields fewer truncations and lower accuracy than either alternative on the same retained IDs. The evidence supports a completion benefit from shortening very long solutions and cautions against assuming that further compression always improves accuracy.
+Of 1,382 pairs in which both models finished at 3,072 tokens, 317 differed in final-answer credit. Matched won 184 and free won 133. I excluded the two problems described above across all seeds before sampling. The review covers 24 pairs across 23 MATH-500 problems. One seating problem appears under two seeds.
 
-The [integrated report](../final-report/final-report-Junyi-He.pdf) pairs the two completion analyses in Table 2. Tables 3 and 4 report all three retained conditions, the direct 3.00-point contrast and the less precise change in gaps. Table 5 gives the full results at both limits. Appendix C accounts for [incremental compute](README.md) and describes AI assistance.
+### Sampling and annotation
 
-## Limitations and possible next checks
+Within each seed, the script selects four matched wins and four free wins by sorting SHA-256 digests of `sample|seed|problem_id`. Two separate hashes, `order|seed|problem_id` and `side|seed|problem_id|condition`, determine presentation order and A/B labels. The review sheet contains the problem, response and a case ID. It hides model labels, seed, reference answers and grades. The original response style and length remain visible.
 
-The matched prompt, retries, chosen reasoning steps and token exposure changed together. An answer-based verifier does not establish the validity of intermediate steps. The matched result applies to the 78.2% of the pool that passed the length filter. The original whitespace-normalized development/training duplicate (`train-02947` and `train-03041`) and one internal training duplicate (`train-03081` and `train-03226`) remain. No normalized test question matched a training or development statement. This screen cannot exclude paraphrases or pretraining exposure. The cap and splits were left unchanged.
+Codex read each pair and recorded a label and a mathematical check for each response before joining the labels to the grades. The [annotations](review-labels.csv) store a SHA-256 digest of the question text, a vertical bar and the response text, encoded as UTF-8. The [key](review-summary.json) records each condition, seed and MATH-500 ID. A single reviewer assigned the labels. No label changes the benchmark grade.
 
-The intervals describe variation over test questions conditional on three seeds, one student and one benchmark. A blinded audit of paired reasoning errors could assess step validity using saved text at zero additional GPU cost. If training-seed uncertainty becomes central, two more paired seeds would cost approximately 20 GPU-hours at observed rates, with considerable variation from long generations. Additional seeds would improve the stability estimate while leaving length and content confounded. No additional GPU runs were made.
+| First error | Credited | Uncredited | Rule |
+|---|---:|---:|---|
+| Reasoning | 4 | 15 | Invalid premise, rule or inference |
+| Calculation | 4 | 6 | Arithmetic or local symbolic error within a valid method |
+| Omission | 0 | 1 | Missing factor, term or case |
+| Reporting | 0 | 2 | Selected the wrong output after obtaining the requested result |
+| No error identified | 16 | 0 | No substantive fault found in the written solution |
+| Total | 24 | 24 | Four wins per model and seed |
+
+The review counts errors in additional steps, including explanations after the decisive calculation. For instance, case 09B derived the correct hyperbola and then misstated one squared semiaxis. The 8 flagged responses among 24 credited answers describe this balanced sample of disagreements. The test accuracy still measures final-answer credit on all 500 questions.
+
+### Examples
+
+- **A shared sign error, cases 23A and 23B.** Both models factored `x² + 2x − 288` as `(x + 16)(x − 18)`. The middle term of this product is `−2x`. The correct consecutive even integers are 16 and 18. Free reported 18 after treating it as the smaller number. Matched added two and returned 20.
+- **A rejected root, case 07B.** Free substituted both candidates into the original equation and accepted 5, then boxed the invalid candidate 1.
+- **One extra operation, case 18B.** Free correctly summed the proper divisors of 284 to obtain 220 and repeated the calculation to obtain 284. It applied the operation a third time and boxed 220.
+
+### Reproduction
+
+From the project or extracted package root with the [audit dependencies](README.md#cpu-verification) installed, run the commands below. The first creates a fresh masked sheet, the second verifies text hashes and the saved analysis, and the third emits the case key and statistics.
+
+```bash
+.venv/bin/python experiment-record-retained-free/review.py --masked > cases.jsonl
+.venv/bin/python experiment-record-retained-free/review.py
+.venv/bin/python experiment-record-retained-free/review.py --json > review-recomputed.json
+```
+
+## Interpretation
+
+On the full training set, shortening long solutions yielded 286 additional correct answers on pairs where only one model finished and a loss of 45 on jointly completed pairs. On the retained set, the longer of the two rewrites gained 51 correct answers on joint completions and lost six on pairs with one completion. Matching changed the prompt, retries, content and supervision budget together. The 3.00-point gain compares the two strategies on the 78.2% of training examples that passed the length filter.
+
+The [paper](../final-report/final-report-Junyi-He.pdf) reports paired completion counts in Table 2, retained results and contrasts in Tables 3 and 4, review counts in Table 5, seed sensitivity in Table 6 and all outcome rates in Table 7. Appendix C describes compute and AI assistance.
