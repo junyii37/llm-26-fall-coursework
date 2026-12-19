@@ -1,0 +1,38 @@
+{
+  "status": 0,
+  "n_examples": 32,
+  "steps": 1,
+  "log": [
+    {
+      "step": 1,
+      "epoch": 0,
+      "loss": 0.4902052879333496,
+      "grad_norm": 1.2658699750900269,
+      "lr": 0.0002,
+      "response_tokens": 5588,
+      "time": 9.726253271102905
+    }
+  ],
+  "wall_seconds": 9.88162875175476,
+  "peak_mem_gb": 44.756143104,
+  "adapter_sha256": "f91b07fa3b046addba0e2db0ef9b319a6cec0b5b0ad20480a0e67a3b37bef5ea",
+  "inference_seconds": 9.629113648086786,
+  "predictions": [
+    {
+      "id": "train-00032",
+      "answer": "49",
+      "text": "To find the product of all integer divisors of \\(105\\) that also divide \\(14\\), follow these steps:\n\n1. **Factorize the Numbers:**\n   - \\(105 = 3 \\times 5 \\times 7\\)\n   - \\(14 = 2 \\times 7\\)\n\n2. **Identify Common Divisors:**\n   - The common divisors of \\(105\\) and \\(14\\) are the divisors of \\(14\\): \\(1, 2, 7, 14\\).\n\n3. **Calculate the Product:**\n",
+      "n_tokens": 128,
+      "finished": false,
+      "grade": "truncated"
+    },
+    {
+      "id": "train-00035",
+      "answer": "\\frac{9}{26}",
+      "text": "- The word `PROBABILITY' has 11 letters.\n- The alphabet has 26 letters.\n- The word `PROBABILITY' contains 11 unique letters: P, R, O, B, A, I, L, T, Y.\n- The probability of picking a letter from `PROBABILITY' is the number of unique letters divided by the total number of letters in the alphabet.\n\nProbability Calculation:\n- Probability = Number of favorable outcomes / Total number of outcomes\n- Probability = 11 / 26\n\nFinal Answer:\n- The probability that Jeff picks a letter from the word `",
+      "n_tokens": 128,
+      "finished": false,
+      "grade": "truncated"
+    }
+  ]
+}

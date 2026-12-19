@@ -1,19 +1,23 @@
 # Free-length rewrites on the same 4,051 training records
 
-**Status on December 18, 2026.** Inputs prepared and checked offline. GPU smoke test, training and evaluation pending. This is an exploratory follow-up designed after the primary test results. Keep the original scores and evaluation rules fixed.
+**Completed on December 19, 2026.** Preparation, smoke test, three training runs, evaluation, export and CPU regrading passed. All 2,100 predictions and 69 timing records were verified. See the [record](experiment-record-retained-free/README.md) and [analysis](experiment-record-retained-free/analysis.md). This is an exploratory follow-up designed after the primary test results. Keep the original scores and evaluation rules fixed.
 
 ## Comparison and interpretation
 
-In the primary comparison, public short led the free rewrite by 5.40 percentage points. On the retained records, public short led the length-matched rewrite by 2.33 points. The decrease was 3.07 points with a paired 95% interval of −0.33 to 6.47. Matching the lengths also changed the prompt and the set of questions. The missing comparison uses the original rewrites on the retained subset.
+In the primary comparison, public short led the free rewrite by 5.40 percentage points. On the retained records, public short led the length-matched rewrite by 2.33 points. The decrease was 3.07 points with a paired 95% interval of −0.33 to 6.47. Matching the lengths also changed the prompt and the set of questions. The added comparison uses the original rewrites on the retained subset.
 
 | Name in results | Supervision | Training records | Response tokens per epoch | Status |
 |---|---|---:|---:|---|
 | full | Free-length rewrite | 5,180 | 1,469,392 | Archived, 44.93% |
 | public | Public short solution | 4,051 | 1,756,667 | Archived, 50.07% |
 | matched | Length-matched rewrite | 4,051 | 1,751,144 | Archived, 47.73% |
-| free | Free-length rewrite, retained IDs | 4,051 | 1,105,594 | Pending |
+| free | Free-length rewrite, retained IDs | 4,051 | 1,105,594 | Verified, 44.73% |
 
 The primary contrast is `matched_minus_free` on MATH-500 at 3,072 tokens. The question set, ordering and optimizer step count are identical. A difference can reflect the rewrite instructions, number of supervised tokens and choice of steps. It cannot be assigned to length alone. Also report `public_minus_free` on the same records and `free_minus_full` to describe the joint effect of filtering and reducing training exposure. `public_minus_matched` must reproduce the archival result before interpretation. Report all seeds regardless of direction.
+
+## Observed results
+
+At 3,072 tokens, free scored 42.6%, 45.8% and 45.8% across seeds. Matched exceeded free by 3.00 points [0.27, 5.73]. Public exceeded free by 5.33 points [2.53, 8.07]. Free differed from full by −0.20 points [−2.33, 2.00]. Public exceeded matched by 2.33 points [−0.27, 4.93], reproducing the archived result. Intervals are paired 95% question bootstrap intervals. The formal run used 11.31 timed GPU-hours on one MI308X. The commands below preserve the original reproduction protocol.
 
 ## Inputs and hardware
 
@@ -48,4 +52,4 @@ Preserve `manifest.json`, `results.json`, each `runs/free-s*/environment.json`, 
 bash server/run_retained_free.sh export
 ```
 
-Review the new results and paired failures before revising the paper. Add actual GPU timings, update the AI disclosure, rerun the offline checks and include the validated new evidence when preparing the next submission. The current ZIP excludes this planned study.
+The [validated evidence](experiment-record-retained-free/retained-free-evidence.tar.gz) and [paired analysis](experiment-record-retained-free/paired-analysis.json) are available offline. When revising the paper, include actual GPU timings, update the AI disclosure and rerun the checks before updating the submission package. The current ZIP excludes this study.
