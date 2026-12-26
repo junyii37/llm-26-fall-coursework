@@ -1,6 +1,6 @@
 # Assignment 03 · Grounded lookup with GPT-2
 
-Junyi He · Student ID 26210980043
+junyii37
 
 On the course test set, PPO corrected ten SFT errors on answerable questions and introduced three errors on missing-field questions. A follow-up asks whether the model can retain both abilities when a single change to the record reverses the correct answer.
 
@@ -147,10 +147,10 @@ All three seeds met every benchmark on the new families and course test. On cour
 
 For the required experiment, deduplicated runner times total 0.0506 GPU-hours including preflight. The launcher elapsed time from preflight invocation to test process exit was 618 s (0.172 single-GPU hours), including Python startup and shutdown outside the runner timer. Peak RSS is a process-lifetime high-water mark. SFT, reward fitting, and PPO loops took 41.2, 59.1, and 44.2 s. SFT consumed 537,532 input tokens and scored 8,192 response tokens. Reward fitting processed 1,075,064 input tokens. PPO sampled 4,097 response tokens in 2,048 sequences.
 
-The clean `coursework/a3` checkout was at `8a514276dad0c8d191ffbdb4bd43ac6700fcbb45`. The training run ID is `e83a21f0320e4b7aa338ac7363f73d87`. Commands ran in `workspace/assignments/a3-sft-rm-ppo` on junyi-xAMD. See `outputs/main` and `outputs/logs/pipeline.log`.
+The clean `coursework/a3` checkout was at `8a514276dad0c8d191ffbdb4bd43ac6700fcbb45`. The training run ID is `e83a21f0320e4b7aa338ac7363f73d87`. Commands ran in `workspace/assignments/a3-sft-rm-ppo` on junyii37-xAMD. See `outputs/main` and `outputs/logs/pipeline.log`.
 
 ```bash
-cache=/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache
+cache=/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache
 opts=(--device cuda --disable-tf32 --cache "$cache" --max-wall-minutes 180)
 python run.py preflight "${opts[@]}" --out outputs/preflight
 python run.py train "${opts[@]}" --out outputs/main

@@ -1,10 +1,10 @@
 # NLP and LLMs — Fall 2026
 
-Junyi He’s public coursework for Fudan University’s CS40008.01.
+junyii37’s public coursework for Fudan University’s CS40008.01.
 
 ## Individual final project
 
-**[Output Budgets Can Reverse the Ranking of Math Distillation Targets](workspace/final-project/final-report/final-report-Junyi-He.pdf)**
+**[Output Budgets Can Reverse the Ranking of Math Distillation Targets](workspace/final-project/final-report/final-report-junyii37.pdf)**
 
 A comparison of math solution rewrites across 27 fine-tuned students. The shorter rewrites led at a 512-token output limit. The longer rewrites led at 3,072. The study pairs the same test questions and training seeds to count how many correct answers arrive late.
 

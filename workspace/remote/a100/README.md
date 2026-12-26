@@ -1,14 +1,16 @@
 # FDU A100 workspace
 
+This public copy uses `junyii37` in example paths. Set the path segments in the scripts to your own storage account before running them.
+
 The course snapshot is on project storage at
-`/inspire/hdd/project/fdu-llm-26-fall/public/hejunyi/llm-26-fall`. Open that
+`/inspire/hdd/project/fdu-llm-26-fall/public/junyii37/llm-26-fall`. Open that
 folder in VS Code Remote SSH using the
 `fdu-a100-80g` host. Its Python interpreter is `.venv/bin/python`. Assignment
 A2 also has an independent environment at
 `workspace/assignments/a2-build-a-small-lm/.venv/bin/python`.
 
 The project storage persists when this Notebook stops. No personal global
-storage quota is currently allocated. The `hejunyi` subdirectory has mode
+storage quota is currently allocated. The `junyii37` subdirectory has mode
 `700`, but this is still project shared storage and should not be treated as a
 private personal storage allocation. Keep the Mac repository as the source
 copy and pull any new experiment results before stopping the instance.
@@ -16,7 +18,7 @@ copy and pull any new experiment results before stopping the instance.
 ## Shell and environments
 
 ```bash
-source /inspire/hdd/project/fdu-llm-26-fall/public/hejunyi/llm-26-fall/workspace/remote/a100/env.sh
+source /inspire/hdd/project/fdu-llm-26-fall/public/junyii37/llm-26-fall/workspace/remote/a100/env.sh
 cd "$FDU_LLM_ROOT"
 uv run --no-sync python workspace/remote/a100/verify-env.py
 cd workspace/assignments/a2-build-a-small-lm

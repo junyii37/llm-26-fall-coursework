@@ -9,7 +9,7 @@ import torch
 
 def main():
     prefix = Path(sys.prefix).resolve()
-    storage = Path('/inspire/hdd/project/fdu-llm-26-fall/public/hejunyi').resolve()
+    storage = Path('/inspire/hdd/project/fdu-llm-26-fall/public/junyii37').resolve()
     if storage not in prefix.parents:
         raise RuntimeError(f'Python environment is outside project storage: {prefix}')
     if not torch.cuda.is_available():

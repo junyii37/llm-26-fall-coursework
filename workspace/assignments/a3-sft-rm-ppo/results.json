@@ -14038,7 +14038,7 @@
         "timestamp": "2026-12-01T15:14:31.735956+08:00",
         "timezone": "Asia/Shanghai",
         "attempt_id": "c3e56fb5c455411bafee9fec6cad3903",
-        "command": "run.py train --device cuda --out outputs/main --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+        "command": "run.py train --device cuda --out outputs/main --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
         "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
         "git_dirty": false,
         "source_hashes": {
@@ -14342,8 +14342,8 @@
         },
         "budget_wall_minutes": 180.0,
         "calibration_only": false,
-        "artifact_directory": "/home/tione/notebook/private/junyiihe/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
-        "model_cache": "/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache",
+        "artifact_directory": "/home/tione/notebook/private/junyii37/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
+        "model_cache": "/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache",
         "fingerprint": "93e9d2714eeea35f37ad8d66abfa0e9fe8b4923bb1c7b9d09b0a126220e3eb71"
       },
       "attempts": [
@@ -14352,14 +14352,14 @@
           "started_at": "2026-12-01T15:14:31.735956+08:00",
           "resume": false,
           "status": "completed",
-          "command": "run.py train --device cuda --out outputs/main --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+          "command": "run.py train --device cuda --out outputs/main --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
           "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
           "git_dirty": false,
           "provenance": {
             "timestamp": "2026-12-01T15:14:31.735956+08:00",
             "timezone": "Asia/Shanghai",
             "attempt_id": "c3e56fb5c455411bafee9fec6cad3903",
-            "command": "run.py train --device cuda --out outputs/main --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+            "command": "run.py train --device cuda --out outputs/main --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
             "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
             "git_dirty": false,
             "source_hashes": {
@@ -14663,8 +14663,8 @@
             },
             "budget_wall_minutes": 180.0,
             "calibration_only": false,
-            "artifact_directory": "/home/tione/notebook/private/junyiihe/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
-            "model_cache": "/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache",
+            "artifact_directory": "/home/tione/notebook/private/junyii37/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
+            "model_cache": "/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache",
             "fingerprint": "93e9d2714eeea35f37ad8d66abfa0e9fe8b4923bb1c7b9d09b0a126220e3eb71"
           },
           "budget_wall_minutes": 180.0,
@@ -14723,7 +14723,7 @@
         "timestamp": "2026-12-01T15:18:54.960758+08:00",
         "timezone": "Asia/Shanghai",
         "attempt_id": "3453f5b9bcaf421db1af8255d60390c0",
-        "command": "run.py evaluate --device cuda --out outputs/main --split dev --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+        "command": "run.py evaluate --device cuda --out outputs/main --split dev --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
         "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
         "git_dirty": false,
         "source_hashes": {
@@ -15027,8 +15027,8 @@
         },
         "budget_wall_minutes": 180.0,
         "calibration_only": false,
-        "artifact_directory": "/home/tione/notebook/private/junyiihe/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
-        "model_cache": "/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache",
+        "artifact_directory": "/home/tione/notebook/private/junyii37/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
+        "model_cache": "/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache",
         "fingerprint": "93e9d2714eeea35f37ad8d66abfa0e9fe8b4923bb1c7b9d09b0a126220e3eb71"
       },
       "attempts": [
@@ -15037,14 +15037,14 @@
           "started_at": "2026-12-01T15:18:54.960758+08:00",
           "resume": false,
           "status": "completed",
-          "command": "run.py evaluate --device cuda --out outputs/main --split dev --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+          "command": "run.py evaluate --device cuda --out outputs/main --split dev --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
           "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
           "git_dirty": false,
           "provenance": {
             "timestamp": "2026-12-01T15:18:54.960758+08:00",
             "timezone": "Asia/Shanghai",
             "attempt_id": "3453f5b9bcaf421db1af8255d60390c0",
-            "command": "run.py evaluate --device cuda --out outputs/main --split dev --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+            "command": "run.py evaluate --device cuda --out outputs/main --split dev --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
             "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
             "git_dirty": false,
             "source_hashes": {
@@ -15348,8 +15348,8 @@
             },
             "budget_wall_minutes": 180.0,
             "calibration_only": false,
-            "artifact_directory": "/home/tione/notebook/private/junyiihe/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
-            "model_cache": "/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache",
+            "artifact_directory": "/home/tione/notebook/private/junyii37/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
+            "model_cache": "/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache",
             "fingerprint": "93e9d2714eeea35f37ad8d66abfa0e9fe8b4923bb1c7b9d09b0a126220e3eb71"
           },
           "budget_wall_minutes": 180.0,
@@ -26240,7 +26240,7 @@
         "timestamp": "2026-12-01T15:20:53.342200+08:00",
         "timezone": "Asia/Shanghai",
         "attempt_id": "c5effb9feefe4b0f9a3c889439913372",
-        "command": "run.py evaluate --device cuda --out outputs/main --split test --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+        "command": "run.py evaluate --device cuda --out outputs/main --split test --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
         "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
         "git_dirty": false,
         "source_hashes": {
@@ -26544,8 +26544,8 @@
         },
         "budget_wall_minutes": 180.0,
         "calibration_only": false,
-        "artifact_directory": "/home/tione/notebook/private/junyiihe/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
-        "model_cache": "/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache",
+        "artifact_directory": "/home/tione/notebook/private/junyii37/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
+        "model_cache": "/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache",
         "fingerprint": "93e9d2714eeea35f37ad8d66abfa0e9fe8b4923bb1c7b9d09b0a126220e3eb71"
       },
       "attempts": [
@@ -26554,14 +26554,14 @@
           "started_at": "2026-12-01T15:20:53.342200+08:00",
           "resume": false,
           "status": "completed",
-          "command": "run.py evaluate --device cuda --out outputs/main --split test --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+          "command": "run.py evaluate --device cuda --out outputs/main --split test --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
           "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
           "git_dirty": false,
           "provenance": {
             "timestamp": "2026-12-01T15:20:53.342200+08:00",
             "timezone": "Asia/Shanghai",
             "attempt_id": "c5effb9feefe4b0f9a3c889439913372",
-            "command": "run.py evaluate --device cuda --out outputs/main --split test --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+            "command": "run.py evaluate --device cuda --out outputs/main --split test --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
             "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
             "git_dirty": false,
             "source_hashes": {
@@ -26865,8 +26865,8 @@
             },
             "budget_wall_minutes": 180.0,
             "calibration_only": false,
-            "artifact_directory": "/home/tione/notebook/private/junyiihe/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
-            "model_cache": "/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache",
+            "artifact_directory": "/home/tione/notebook/private/junyii37/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
+            "model_cache": "/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache",
             "fingerprint": "93e9d2714eeea35f37ad8d66abfa0e9fe8b4923bb1c7b9d09b0a126220e3eb71"
           },
           "budget_wall_minutes": 180.0,
@@ -51788,7 +51788,7 @@
         "timestamp": "2026-12-01T15:14:31.735956+08:00",
         "timezone": "Asia/Shanghai",
         "attempt_id": "c3e56fb5c455411bafee9fec6cad3903",
-        "command": "run.py train --device cuda --out outputs/main --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+        "command": "run.py train --device cuda --out outputs/main --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
         "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
         "git_dirty": false,
         "source_hashes": {
@@ -52092,8 +52092,8 @@
         },
         "budget_wall_minutes": 180.0,
         "calibration_only": false,
-        "artifact_directory": "/home/tione/notebook/private/junyiihe/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
-        "model_cache": "/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache",
+        "artifact_directory": "/home/tione/notebook/private/junyii37/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
+        "model_cache": "/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache",
         "fingerprint": "93e9d2714eeea35f37ad8d66abfa0e9fe8b4923bb1c7b9d09b0a126220e3eb71"
       },
       "attempts": [
@@ -52102,14 +52102,14 @@
           "started_at": "2026-12-01T15:14:31.735956+08:00",
           "resume": false,
           "status": "completed",
-          "command": "run.py train --device cuda --out outputs/main --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+          "command": "run.py train --device cuda --out outputs/main --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
           "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
           "git_dirty": false,
           "provenance": {
             "timestamp": "2026-12-01T15:14:31.735956+08:00",
             "timezone": "Asia/Shanghai",
             "attempt_id": "c3e56fb5c455411bafee9fec6cad3903",
-            "command": "run.py train --device cuda --out outputs/main --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+            "command": "run.py train --device cuda --out outputs/main --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
             "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
             "git_dirty": false,
             "source_hashes": {
@@ -52413,8 +52413,8 @@
             },
             "budget_wall_minutes": 180.0,
             "calibration_only": false,
-            "artifact_directory": "/home/tione/notebook/private/junyiihe/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
-            "model_cache": "/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache",
+            "artifact_directory": "/home/tione/notebook/private/junyii37/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
+            "model_cache": "/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache",
             "fingerprint": "93e9d2714eeea35f37ad8d66abfa0e9fe8b4923bb1c7b9d09b0a126220e3eb71"
           },
           "budget_wall_minutes": 180.0,
@@ -52473,7 +52473,7 @@
         "timestamp": "2026-12-01T15:18:54.960758+08:00",
         "timezone": "Asia/Shanghai",
         "attempt_id": "3453f5b9bcaf421db1af8255d60390c0",
-        "command": "run.py evaluate --device cuda --out outputs/main --split dev --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+        "command": "run.py evaluate --device cuda --out outputs/main --split dev --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
         "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
         "git_dirty": false,
         "source_hashes": {
@@ -52777,8 +52777,8 @@
         },
         "budget_wall_minutes": 180.0,
         "calibration_only": false,
-        "artifact_directory": "/home/tione/notebook/private/junyiihe/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
-        "model_cache": "/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache",
+        "artifact_directory": "/home/tione/notebook/private/junyii37/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
+        "model_cache": "/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache",
         "fingerprint": "93e9d2714eeea35f37ad8d66abfa0e9fe8b4923bb1c7b9d09b0a126220e3eb71"
       },
       "attempts": [
@@ -52787,14 +52787,14 @@
           "started_at": "2026-12-01T15:18:54.960758+08:00",
           "resume": false,
           "status": "completed",
-          "command": "run.py evaluate --device cuda --out outputs/main --split dev --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+          "command": "run.py evaluate --device cuda --out outputs/main --split dev --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
           "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
           "git_dirty": false,
           "provenance": {
             "timestamp": "2026-12-01T15:18:54.960758+08:00",
             "timezone": "Asia/Shanghai",
             "attempt_id": "3453f5b9bcaf421db1af8255d60390c0",
-            "command": "run.py evaluate --device cuda --out outputs/main --split dev --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+            "command": "run.py evaluate --device cuda --out outputs/main --split dev --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
             "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
             "git_dirty": false,
             "source_hashes": {
@@ -53098,8 +53098,8 @@
             },
             "budget_wall_minutes": 180.0,
             "calibration_only": false,
-            "artifact_directory": "/home/tione/notebook/private/junyiihe/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
-            "model_cache": "/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache",
+            "artifact_directory": "/home/tione/notebook/private/junyii37/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
+            "model_cache": "/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache",
             "fingerprint": "93e9d2714eeea35f37ad8d66abfa0e9fe8b4923bb1c7b9d09b0a126220e3eb71"
           },
           "budget_wall_minutes": 180.0,
@@ -63990,7 +63990,7 @@
         "timestamp": "2026-12-01T15:20:53.342200+08:00",
         "timezone": "Asia/Shanghai",
         "attempt_id": "c5effb9feefe4b0f9a3c889439913372",
-        "command": "run.py evaluate --device cuda --out outputs/main --split test --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+        "command": "run.py evaluate --device cuda --out outputs/main --split test --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
         "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
         "git_dirty": false,
         "source_hashes": {
@@ -64294,8 +64294,8 @@
         },
         "budget_wall_minutes": 180.0,
         "calibration_only": false,
-        "artifact_directory": "/home/tione/notebook/private/junyiihe/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
-        "model_cache": "/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache",
+        "artifact_directory": "/home/tione/notebook/private/junyii37/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
+        "model_cache": "/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache",
         "fingerprint": "93e9d2714eeea35f37ad8d66abfa0e9fe8b4923bb1c7b9d09b0a126220e3eb71"
       },
       "attempts": [
@@ -64304,14 +64304,14 @@
           "started_at": "2026-12-01T15:20:53.342200+08:00",
           "resume": false,
           "status": "completed",
-          "command": "run.py evaluate --device cuda --out outputs/main --split test --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+          "command": "run.py evaluate --device cuda --out outputs/main --split test --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
           "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
           "git_dirty": false,
           "provenance": {
             "timestamp": "2026-12-01T15:20:53.342200+08:00",
             "timezone": "Asia/Shanghai",
             "attempt_id": "c5effb9feefe4b0f9a3c889439913372",
-            "command": "run.py evaluate --device cuda --out outputs/main --split test --disable-tf32 --cache /home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
+            "command": "run.py evaluate --device cuda --out outputs/main --split test --disable-tf32 --cache /home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache --max-wall-minutes 180",
             "git_revision": "8a514276dad0c8d191ffbdb4bd43ac6700fcbb45",
             "git_dirty": false,
             "source_hashes": {
@@ -64615,8 +64615,8 @@
             },
             "budget_wall_minutes": 180.0,
             "calibration_only": false,
-            "artifact_directory": "/home/tione/notebook/private/junyiihe/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
-            "model_cache": "/home/tione/notebook/private/junyiihe/afdu/.a3-runtime/model-cache",
+            "artifact_directory": "/home/tione/notebook/private/junyii37/afdu/llm-26-fall-coursework/workspace/assignments/a3-sft-rm-ppo/outputs/main",
+            "model_cache": "/home/tione/notebook/private/junyii37/afdu/.a3-runtime/model-cache",
             "fingerprint": "93e9d2714eeea35f37ad8d66abfa0e9fe8b4923bb1c7b9d09b0a126220e3eb71"
           },
           "budget_wall_minutes": 180.0,

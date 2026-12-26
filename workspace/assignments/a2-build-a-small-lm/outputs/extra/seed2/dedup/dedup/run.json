@@ -30,7 +30,7 @@
     "logical_cpus": 128,
     "threads": 2,
     "command": [
-      "/inspire/hdd/project/fdu-llm-26-fall/public/hejunyi/llm-26-fall/workspace/assignments/a2-build-a-small-lm/.venv/bin/python",
+      "/inspire/hdd/project/fdu-llm-26-fall/public/junyii37/llm-26-fall/workspace/assignments/a2-build-a-small-lm/.venv/bin/python",
       "run.py",
       "train",
       "--config",
@@ -3974,7 +3974,7 @@
         "logical_cpus": 128,
         "threads": 2,
         "command": [
-          "/inspire/hdd/project/fdu-llm-26-fall/public/hejunyi/llm-26-fall/workspace/assignments/a2-build-a-small-lm/.venv/bin/python",
+          "/inspire/hdd/project/fdu-llm-26-fall/public/junyii37/llm-26-fall/workspace/assignments/a2-build-a-small-lm/.venv/bin/python",
           "run.py",
           "train",
           "--config",
@@ -4009,7 +4009,7 @@
       }
     }
   ],
-  "artifact_directory": "/inspire/hdd/project/fdu-llm-26-fall/public/hejunyi/llm-26-fall/workspace/assignments/a2-build-a-small-lm/outputs/extra/seed2/dedup/dedup",
+  "artifact_directory": "/inspire/hdd/project/fdu-llm-26-fall/public/junyii37/llm-26-fall/workspace/assignments/a2-build-a-small-lm/outputs/extra/seed2/dedup/dedup",
   "checkpoint_sha256": "9b7516a3282ec5a7fd1554f5639efb0e51d770082ed3906b595884555022e469",
   "resumed": false
 }

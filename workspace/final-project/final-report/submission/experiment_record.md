@@ -1,7 +1,7 @@
 # Experiment record
 
 **Output Budgets Can Reverse the Ranking of Math Distillation Targets**
-Junyi He · Fudan University · CS40008.01 · Fall 2026
+junyii37
 
 ## Study and protocol
 

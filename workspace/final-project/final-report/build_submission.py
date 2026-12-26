@@ -1,4 +1,4 @@
-"""Build the eLearning archive from an explicit allowlist of paper, code and evidence files."""
+"""Build the public project archive from an explicit allowlist of paper, code and evidence files."""
 import csv
 import io
 import json
@@ -11,7 +11,7 @@ import budget_replay
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "final-report"
-DEST = ROOT / "outputs/project-26210980043.zip"
+DEST = ROOT / "outputs/project-junyii37.zip"
 REC = "experiment-record-2026-12-05"
 CONTROL = "experiment-record-retained-free"
 PILOT = "progress-2026-11-25"
@@ -52,7 +52,7 @@ def inspection_files(replay):
 
 
 def members():
-    yield "report/report.pdf", (REPORT / "final-report-Junyi-He.pdf").read_bytes()
+    yield "report/report.pdf", (REPORT / "final-report-junyii37.pdf").read_bytes()
     for name in ("README.md", "requirements.txt", "verify.py", "experiment_record.md"):
         area = "experiments/" if name == "experiment_record.md" else "code/"
         yield area + name, (REPORT / "submission" / name).read_bytes()

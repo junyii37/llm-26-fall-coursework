@@ -8,7 +8,7 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parents[3]
 HOST = 'fdu-a100-80g'
-REMOTE = '/inspire/hdd/project/fdu-llm-26-fall/public/hejunyi/llm-26-fall'
+REMOTE = '/inspire/hdd/project/fdu-llm-26-fall/public/junyii37/llm-26-fall'
 SUFFIXES = {'.py', '.ipynb', '.json', '.jsonl', '.toml', '.lock', '.txt',
             '.md', '.yaml', '.yml', '.sh', '.csv'}
 SKIP = {'.venv', '.git', '__pycache__', '.pytest_cache', 'outputs', 'runs', 'build', 'downloads'}
@@ -33,15 +33,15 @@ with tarfile.open(archive, 'w:gz') as tar:
     item = tarfile.TarInfo('.a100-source-manifest.json')
     item.size, item.mode = len(data), 0o600
     tar.addfile(item, io.BytesIO(data))
-subprocess.run(['ssh', HOST, 'umask 077; mkdir -p /home/hejunyi; chmod 700 /home/hejunyi'], check=True)
-subprocess.run(['scp', str(archive), HOST + ':/home/hejunyi/a100-source.tar.gz'], check=True)
+subprocess.run(['ssh', HOST, 'umask 077; mkdir -p /home/junyii37; chmod 700 /home/junyii37'], check=True)
+subprocess.run(['scp', str(archive), HOST + ':/home/junyii37/a100-source.tar.gz'], check=True)
 remote_script = r'''
 import hashlib, json, tarfile
 from pathlib import Path
-root = Path('/inspire/hdd/project/fdu-llm-26-fall/public/hejunyi/llm-26-fall')
+root = Path('/inspire/hdd/project/fdu-llm-26-fall/public/junyii37/llm-26-fall')
 old_path = root / '.a100-source-manifest.json'
 old = json.loads(old_path.read_text()) if old_path.exists() else {}
-with tarfile.open('/home/hejunyi/a100-source.tar.gz', 'r:gz') as tar:
+with tarfile.open('/home/junyii37/a100-source.tar.gz', 'r:gz') as tar:
     manifest = json.load(tar.extractfile('.a100-source-manifest.json'))
     conflicts = [n for n, h in manifest.items() if (root/n).exists() and
                  hashlib.sha256((root/n).read_bytes()).hexdigest() not in (h, old.get(n))]

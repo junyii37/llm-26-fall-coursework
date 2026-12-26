@@ -1,6 +1,6 @@
 # A2 report
 
-Student ID: 26210980043
+junyii37
 
 All numbers are my own measurements stored in `results.json`; extra checks and
 exploratory development-only probes are in its labelled `supplementary`

@@ -1,6 +1,6 @@
 # Evidence for the MATH-500 experiments
 
-[Paper](../final-report/final-report-Junyi-He.pdf) · [Experiment record](../final-report/experiment-record.md) · [Case notes](experimental-results.md) · [Prediction archive](report-evidence.tar.gz)
+[Paper](../final-report/final-report-junyii37.pdf) · [Experiment record](../final-report/experiment-record.md) · [Case notes](experimental-results.md) · [Prediction archive](report-evidence.tar.gz)
 
 This archive covers the base, the 18 primary adapters and the six public and matched follow-up adapters. The [retained free control](../experiment-record-retained-free/README.md) adds three adapters in a separate archive.
 

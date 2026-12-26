@@ -1,8 +1,8 @@
 # Output Budgets Can Reverse the Ranking of Math Distillation Targets
 
-Junyi He · Fudan University · NLP and LLMs · Fall 2026
+junyii37
 
-[Read the paper](final-report/final-report-Junyi-He.pdf) · [Experiment record](final-report/experiment-record.md) · [Check the results](SUBMISSION.md) · [LaTeX source](final-report/final-report.tex)
+[Read the paper](final-report/final-report-junyii37.pdf) · [Experiment record](final-report/experiment-record.md) · [Check the results](SUBMISSION.md) · [LaTeX source](final-report/final-report.tex)
 
 **The preferred rewrite changes with the output limit.** At 512 tokens the student trained on shorter rewrites led by 5.27 percentage points. At the development-selected limit of 3,072 the student trained on length-matched rewrites led by 3.00 points. Relaxing the limit admitted 154 more correct responses for Matched and 30 for Free, an 8.27-point change in the gap (paired 95% interval 6.33 to 10.34).
 
@@ -29,4 +29,4 @@ A separate check holds the primary training budget at 1,469,392 supervised respo
 2. Public short scored higher despite more truncations. I matched its target lengths and then trained a [retained Free control](experiment-record-retained-free/README.md) to remove the difference in training IDs. At 3,072 tokens, Matched gained 51 correct answers on joint completions and lost six elsewhere.
 3. The [masked review](experiment-record-retained-free/analysis.md#masked-review-of-completed-responses) documents why final-answer credit can hide reasoning errors. A [paired analysis](experiment-record-retained-free/analysis.md) checks the effect of omitting each seed.
 
-The [proposal](../projects/proposal-何俊懿-26210980043.pdf) and [progress report](progress-2026-11-25/progress-report-Junyi-He.pdf) record the initial hypotheses and pilot. The [GPU protocol](gpu-plan.md) describes the retained control. The [verification guide](SUBMISSION.md) covers all 19,600 archived predictions, the three figures, the eight tables and the eLearning package.
+The [proposal](../projects/proposal-junyii37.pdf) and [progress report](progress-2026-11-25/progress-report-junyii37.pdf) record the initial hypotheses and pilot. The [GPU protocol](gpu-plan.md) describes the retained control. The [verification guide](SUBMISSION.md) covers all 19,600 archived predictions, the three figures, the eight tables and the eLearning package.
