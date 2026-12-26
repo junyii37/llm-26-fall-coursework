@@ -34,7 +34,7 @@ def verify(work, full):
     actual = json.loads(run("final-report/budget_replay.py", capture=True))
     if actual != json.loads((EVIDENCE / "budget_replay.json").read_text()):
         raise ValueError("Replay differs from the submitted results")
-    print("Verified both splits at nine output limits and the paired change between 512 and 3,072.", flush=True)
+    print("Verified nine output limits for both splits, the paired change and the equal-token comparison.", flush=True)
     if full:
         original = json.loads(run("experiment-record-2026-12-05/audit.py", "--regrade", capture=True))
         if original["predictions_checked"] != 17500 or not original["math_verify_regraded"]:

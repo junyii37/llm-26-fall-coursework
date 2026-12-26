@@ -20,9 +20,11 @@ I fine-tuned Qwen3-0.6B-Base on worked math solutions. I compared teachers and r
 ## Decisions and results
 
 1. **Pilot and scoring.** A correct solution in the 16-problem pilot finished after token 512. I chose the smallest candidate limit costing at most two correct development answers for every primary adapter relative to 8,192. Maximum loss was four at 2,048 and two at 3,072. I kept that evaluation rule fixed for both follow-ups.
-2. **Primary study.** Free rewrites preserve essential calculations, remove repetition, use fewer tokens than the original and pass the answer check. All 5,180 passed within three attempts. Each seed has four equal-question runs and two further runs at the 1,469,392-token budget shared with Free. The three-seed MATH-500 means are below. The untuned model scored 19.40%.
-3. **Length control.** The first matching prompt passed 1/16. Moving the length request to the end and quantifying the deviation on retries raised this to 14/16. Up to five attempts yielded 4,051 shorter, verified rewrites within 15% of the second teacher's length. Six new runs compared Matched and Public short. Three more trained on the original Free targets for the same IDs. All nine shared order within seed and 254 updates. Matched used 58.4% more supervision than retained Free.
+2. **Primary study.** The prompt requested essential calculations without repetition. Acceptance required a completed, shorter solution and an equivalent final answer. All 5,180 passed within three attempts. Each seed has four equal-question runs and two further runs at the 1,469,392-token budget shared with Free. The three-seed MATH-500 means are below. The untuned model scored 19.40%.
+3. **Length control.** The first matching prompt passed 1/16. Moving the length request to the end and quantifying the deviation on retries raised this to 14/16. Up to five attempts yielded 4,051 shorter, verified rewrites within 15% of the second teacher's length. Six new runs compared Matched and Public short. Three more trained on the original Free targets for the same IDs. For each seed, all three conditions shared the same questions at each of 254 optimizer steps. Matched used 58.4% more supervision than retained Free.
 4. **Reanalysis.** At 512, Matched lost 79 correct answers relative to Free. At 3,072 it gained 45, comprising +51 on joint completions and −6 on one-sided completions. The change was 124/1,500 or +8.27 points, with a 95% interval of [6.33, 10.34]. The review of 24 masked disagreements found errors in eight credited responses. Sampling was balanced by winning condition and seed.
+
+5. **Equal-token check.** For the original Free and token-limited Public short runs, Public short scored 601 versus 644 at 512 and 763 versus 674 at 3,072. The paired change was +8.80 points [6.73, 10.93]. This additional exploratory contrast changes the teacher and training coverage while holding the supervised response budget fixed.
 
 | Training condition | Long | Free | Matched | Public short | Answer only |
 |---|---:|---:|---:|---:|---:|
@@ -34,7 +36,7 @@ I fine-tuned Qwen3-0.6B-Base on worked math solutions. I compared teachers and r
 ## Evidence in this directory
 
 - `configs/` contains the three training manifests and the frozen cap. `logs/` contains all 27 training logs. These are direct copies from the archives.
-- `results/output_limits.csv` summarizes all nine limits on both splits. `budget_replay.json` adds seed counts, token usage, filtering and the paired change. The two original records are `experiment-record-2026-12-05/` and `experiment-record-retained-free/`.
+- `results/output_limits.csv` summarizes all nine limits on both splits. `budget_replay.json` adds seed counts, token usage, filtering and the paired change. The key `equal_token_test` gives the separate original-budget check in Section 8. The two original records are `experiment-record-2026-12-05/` and `experiment-record-retained-free/`.
 - `report-evidence.tar.gz` and `retained-free-evidence.tar.gz` inside those directories contain 17,500 and 2,100 predictions, respectively. The checks read them directly. Prepared inputs are in `data/`, pilot evidence in `progress-2026-11-25/evidence/`, and original timings in `final-report/generation-timings.csv`.
 - `code/README.md` at the ZIP root explains the offline checks and optional training procedure. The paper, vector figures and code use the same archived inputs. Model weights are excluded.
 

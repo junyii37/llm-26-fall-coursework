@@ -92,7 +92,7 @@ def analyze(data):
         for arm, (done, correct) in scored.items():
             row[arm] = dict(finished=int(done.sum()), correct=int(correct.sum()),
                             accuracy=round(float(100 * correct.mean()), 6),
-                            mean_tokens=round(float(np.minimum(data[arm][0], cap).mean()), 6))
+                            mean_tokens=round(float(np.where(done, data[arm][0], cap).mean()), 6))
         done_m, m = scored["matched"]
         done_f, f = scored["free"]
         delta = diffs[cap] = m - f
@@ -120,10 +120,36 @@ def rewrite_counts():
                     any(a["valid_answer"] for a in row["attempts"]) for row in rows if not row["rewrite"]))
 
 
+def equal_token_check():
+    """Compare the original Public short and Free runs under the primary token budget."""
+    runs = {}
+    sources = {"free": "eqex-rewrite", "public": "eqtok-short"}
+    with tarfile.open(ORIGINAL, "r:gz") as archive:
+        for arm, run in sources.items():
+            for seed in SEEDS:
+                name = f"evaluation/eval/{run}-s{seed}/test.jsonl"
+                rows = {r["id"]: r for r in map(json.loads, archive.extractfile(name))}
+                if len(rows) != 500:
+                    raise ValueError(f"Missing primary test questions in {name}")
+                runs[arm, seed] = rows
+    ids = sorted(runs["free", 1])
+    data = {arm: matrices([runs[arm, seed] for seed in SEEDS], ids) for arm in sources}
+    draws = np.random.default_rng(BOOT_SEED).integers(len(ids), size=(DRAWS, len(ids)))
+    caps, gaps = {}, {}
+    for limit in (512, 3072):
+        free = score(data["free"], limit)[1]
+        public = score(data["public"], limit)[1]
+        gaps[limit] = public - free
+        caps[str(limit)] = dict(free_correct=int(free.sum()), public_correct=int(public.sum()),
+                                public_minus_free=estimate(gaps[limit], draws))
+    return dict(runs=sources, questions=len(ids), caps=caps,
+                change_512_to_3072=estimate(gaps[3072] - gaps[512], draws))
+
+
 def summarize(inputs):
     return dict(arms=list(ARMS), seeds=list(SEEDS), resampling_unit="question",
                 draws=DRAWS, rng_seed=BOOT_SEED, selection=rewrite_counts(),
-                ordering="lexicographic question ID",
+                ordering="lexicographic question ID", equal_token_test=equal_token_check(),
                 **{split: analyze(data) for split, data in inputs.items()})
 
 

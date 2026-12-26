@@ -10,7 +10,7 @@ Junyi He · Fudan University · NLP and LLMs · Fall 2026
 
 ## Comparing the same training problems
 
-All three conditions below use the same 4,051 training questions, order within seed and 254 updates. Free rewrites leave length open. Matched rewrites target the length of a second teacher's solution. Public short uses that teacher's solutions directly.
+All three conditions below use the same 4,051 training questions and 254 updates. Within each seed the same questions enter each optimizer step. Free rewrites leave length open. Matched rewrites target the length of a second teacher's solution. Public short uses that teacher's solutions directly.
 
 | Output limit | Free | Matched | Public short | Matched minus Free |
 |---|---:|---:|---:|---:|
@@ -20,6 +20,8 @@ All three conditions below use the same 4,051 training questions, order within s
 | 8,192 | 44.73% | 47.80% | **50.07%** | +3.07 points |
 
 Each cell averages three training seeds on all 500 MATH-500 questions. The [budget analysis](final-report/budget_replay.py) rescores archived greedy responses under a common completion and grading rule. The multi-limit comparison is exploratory. It holds the generated answers fixed and measures when each correct completion becomes available.
+
+A separate check holds the primary training budget at 1,469,392 supervised response tokens per epoch. Public short trailed Free by 2.87 points at 512 and led by 5.93 points at 3,072. The ranking changed for each seed. The source and training coverage differ in this comparison, so it cannot isolate the effect of rewrite length.
 
 ## How the study developed
 

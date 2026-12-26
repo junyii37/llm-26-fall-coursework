@@ -29,7 +29,7 @@ The first audit checks 17,500 original predictions and both sets of teacher rewr
 | Table 5 and Appendix C, error review | [Method and cases](experiment-record-retained-free/analysis.md#masked-review-of-completed-responses), [annotations](experiment-record-retained-free/review-labels.csv), [case key](experiment-record-retained-free/review-summary.json) |
 | Table 6, sensitivity to seed | [Analysis script](experiment-record-retained-free/review.py) and [results](experiment-record-retained-free/review-summary.json) under `seed_sensitivity_pp` |
 | Table 7 and Appendices A and D | [Table checks](tests/test_report_tables.py), [original evidence](experiment-record-2026-12-05/README.md), [retained evidence](experiment-record-retained-free/README.md) |
-| Figures 1 and 2, Table 8 and Appendix B | [Plot code](final-report/plot_comparisons.py), [replay and resampling](final-report/budget_replay.py), [verification](tests/test_budget_replay.py) |
+| Figures 1 and 2, Table 8, Section 8 and Appendix B | [Plot code](final-report/plot_comparisons.py), [replay and resampling](final-report/budget_replay.py), [verification](tests/test_budget_replay.py) |
 | Training and evaluation | [Training code](fp/), [ROCm scripts](server/rocm_dec03/), [retained control](server/retained_free.py), [inputs](data/), [GPU protocol](gpu-plan.md) |
 | Earlier checkpoints | [Proposal](../projects/proposal-何俊懿-26210980043.pdf) and [progress report](progress-2026-11-25/progress-report-Junyi-He.pdf) |
 

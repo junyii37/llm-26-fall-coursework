@@ -50,6 +50,8 @@ The [replay](budget_replay.py) aligns nine retained adapters by evaluation ID an
 
 Each row has 1,500 attempts per condition. The gap changed by 124 correct responses (+8.27 points, 95% interval 6.33 to 10.34). The seed-specific changes were +41, +38 and +45. For this interval the same bootstrap draw selects questions for both limits and all trained models. The script also records mean lengths clipped at the scoring limit, including incomplete responses. At 3,072 the means were 405 for Free, 698 for Matched and 664 for Public short.
 
+A separate exploratory comparison in Section 8 uses the primary response-token budget. It pairs `eqex-rewrite` (the shared Free baseline) with `eqtok-short` on 500 test questions and three seeds. The two conditions use 5,180 and 3,371–3,420 training examples respectively. At 512 tokens, Public short minus Free was 601 − 644 = −43 correct answers. At 3,072 it was 763 − 674 = +89. The paired difference in those gaps is +132 answers, or +8.80 points (95% interval 6.73 to 10.93). The seed-specific differences at 512 were −3, −16 and −24 and at 3,072 they were +42, +32 and +15. The replay stores this calculation under `equal_token_test`. It controls the response-token budget while allowing source, coverage and update counts to differ.
+
 The length-control records show 2,153 first-pass acceptances and 1,898 more on retry. Four targets were infeasible. Among the 1,129 exclusions, 618 had at least one completed response with the correct final answer. The [replay tests](../tests/test_budget_replay.py) verify those counts, the opening example and the two archived scoring limits.
 
 ## Sensitivity and masked review

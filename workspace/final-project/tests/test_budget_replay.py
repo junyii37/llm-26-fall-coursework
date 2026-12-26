@@ -86,3 +86,16 @@ def test_opening_example():
         row, = matches
         assert row["finished"] and (row["n_tokens"], row["grade"]) == (length, grade)
         assert row["answer"] == "66"
+
+
+def test_primary_token_budget_comparison(record):
+    check = record["equal_token_test"]
+    assert check["runs"] == {"public": "eqtok-short", "free": "eqex-rewrite"}
+    low, high = [check["caps"][cap] for cap in ("512", "3072")]
+    assert (low["public_correct"], low["free_correct"]) == (601, 644)
+    assert (high["public_correct"], high["free_correct"]) == (763, 674)
+    assert low["public_minus_free"]["seed_net"] == [-3, -16, -24]
+    assert high["public_minus_free"]["seed_net"] == [42, 32, 15]
+    change = check["change_512_to_3072"]
+    assert change["net"] == 132 and change["pp"] == 8.8
+    assert change["ci_pp"] == pytest.approx([6.733333, 10.933333])

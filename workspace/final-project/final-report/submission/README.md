@@ -37,7 +37,7 @@ The two plot scripts recreate Figures 1 and 2 and Figure 3, respectively. From `
 | `server/retained_free.py` | Reconstruct and train the retained Free control |
 | `experiment-record-2026-12-05/audit.py` | Original 24 adapters, untuned baseline, split overlap and scoring cap |
 | `experiment-record-retained-free/audit.py` and `review.py` | Final three adapters, paired comparisons, review and seed sensitivity |
-| `final-report/budget_replay.py` | Nine scoring limits and the paired change in Figure 2 and Table 8 |
+| `final-report/budget_replay.py` | Nine scoring limits, the paired change in Figure 2 and Table 8, and the equal-token check in Section 8 |
 | `tests/` | Numerical checks and failure cases |
 
 ## Original GPU procedure
