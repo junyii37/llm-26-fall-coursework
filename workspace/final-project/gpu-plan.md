@@ -21,7 +21,7 @@ At 3,072 tokens, free scored 42.6%, 45.8% and 45.8% across seeds. Matched exceed
 
 ## Inputs and hardware
 
-Run from the private repository on the company server. Use one assigned AMD Instinct MI308X (192 GiB), the earlier ROCm environment and the local Qwen3-0.6B-Base snapshot. The default command uses one GPU sequentially. Earlier records put three comparable runs at roughly 18 GPU-hours including generation. This is a planning estimate based on half of the six-arm follow-up evaluation (35.43 GPU-hours) plus training, not a reservation or a measured time for this experiment. The one-step smoke test is a smaller fallback.
+Run from a local checkout on the company server. Use one assigned AMD Instinct MI308X (192 GiB), the earlier ROCm environment and the local Qwen3-0.6B-Base snapshot. The default command uses one GPU sequentially. Earlier records put three comparable runs at roughly 18 GPU-hours including generation. This is a planning estimate based on half of the six-arm follow-up evaluation (35.43 GPU-hours) plus training, not a reservation or a measured time for this experiment. The one-step smoke test is a smaller fallback.
 
 The runner looks for the earlier `.final-project-runtime/dec03` next to the repository. It uses `packages/` and `models/Qwen3-0.6B-Base/` under that directory. For a different layout, set `FP_RUNTIME` and/or `FP_STUDENT` to absolute paths. `PYTHON` can select the Python executable. Use the scheduler's GPU visibility or set `HIP_VISIBLE_DEVICES` to an assigned device. The runner never downloads weights. Match the software and base model revision in the [experiment record](final-report/experiment-record.md). Use a fresh `FP_FREE_ROOT` if the environment or snapshot has changed.
 

@@ -1,6 +1,18 @@
 # NLP and LLMs — Fall 2026
 
-Course materials for **NLP and LLMs** (CS40008.01) at Fudan University.
+Junyi He’s public coursework for Fudan University’s CS40008.01.
+
+## Individual final project
+
+**[Output Budgets Can Reverse the Ranking of Math Distillation Targets](workspace/final-project/final-report/final-report-Junyi-He.pdf)**
+
+A comparison of math solution rewrites across 27 fine-tuned students. The shorter rewrites led at a 512-token output limit. The longer rewrites led at 3,072. The study pairs the same test questions and training seeds to count how many correct answers arrive late.
+
+[Project overview and code](workspace/final-project/README.md) · [Experiment record](workspace/final-project/final-report/experiment-record.md) · [Reproduction guide](workspace/final-project/SUBMISSION.md)
+
+## Course materials
+
+The material below follows the [instructor’s repository](https://github.com/baojian/llm-26-fall).
 Visit the [course website](https://baojian.github.io/llm-26-fall/) for lectures,
 readings, and assessment information.
 

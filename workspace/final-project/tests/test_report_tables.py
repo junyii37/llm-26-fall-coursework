@@ -1,4 +1,4 @@
-"""Cross-check all seven paper tables against the archived numerical evidence."""
+"""Cross-check the seven original tables and the new budget table against the archived numerical evidence."""
 import csv
 import json
 import re
@@ -98,3 +98,16 @@ def test_masked_error_table_and_seed_sensitivity():
     stats = review["seed_sensitivity_pp"]["3072"]
     assert [entry["omit"] for entry in stats] == [None, 1, 2, 3]
     assert rows("seeds") == [[round(entry[k], 2) for k in ("gain", "low", "high")] for entry in stats]
+
+
+def test_all_output_limits():
+    replay = runpy.run_path(str(ROOT / "final-report/budget_replay.py"))
+    counts = replay["analyze"](replay["load"]()["test"])["caps"]
+    expected = []
+    for cap, entry in counts.items():
+        delta = entry["matched_minus_free"]
+        values = [entry[name]["correct"] for name in ("free", "matched", "public")]
+        effects = [delta["pp"], *delta["ci_pp"]]
+        expected.append([int(cap), *values, delta["both_net"], delta["one_net"],
+                         *[round(x, 2) for x in effects]])
+    assert rows("limits", skip=0) == expected

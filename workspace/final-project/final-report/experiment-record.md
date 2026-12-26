@@ -37,6 +37,23 @@ On the retained IDs, matched gained 45 correct answers over free. The 1,382 join
 
 Ignoring whitespace, development item `train-02947` matches training item `train-03041`. Two training items (`train-03081` and `train-03226`) also match. No normalized test item matches either partition. With the overlapping development record excluded, a two-answer tolerance still selects 3,072. A one-percentage-point tolerance on 199 items selects 4,096. The original evaluation remains frozen at 3,072.
 
+## Output budgets and paired change
+
+The [replay](budget_replay.py) aligns nine retained adapters by evaluation ID and seed. It reads 4,500 test and 1,800 development responses without another model call. It uses the recorded completion flag and counts credit only when the response finished by the scoring limit and the last box passed the grader. The sweeps are exploratory. The main evaluation retains the 3,072-token limit chosen before scoring the primary test set.
+
+| Limit | Free correct | Matched correct | Public short correct | Both finish, net | One finishes, net | Matched minus Free, points |
+|---|---:|---:|---:|---:|---:|---:|
+| 512 | 641 | 562 | 596 | +28 | −107 | −5.27 |
+| 1,024 | 671 | 696 | 745 | +48 | −23 | +1.67 |
+| 3,072 | 671 | 716 | 751 | +51 | −6 | +3.00 |
+| 8,192 | 671 | 717 | 751 | +50 | −4 | +3.07 |
+
+Each row has 1,500 attempts per condition. The gap changed by 124 correct responses (+8.27 points, 95% interval 6.33 to 10.34). The seed-specific changes were +41, +38 and +45. For this interval the same bootstrap draw selects questions for both limits and all trained models. The script also records mean lengths clipped at the scoring limit, including incomplete responses. At 3,072 the means were 405 for Free, 698 for Matched and 664 for Public short.
+
+A separate exploratory comparison in Section 8 uses the primary response-token budget. It pairs `eqex-rewrite` (the shared Free baseline) with `eqtok-short` on 500 test questions and three seeds. The two conditions use 5,180 and 3,371–3,420 training examples respectively. At 512 tokens, Public short minus Free was 601 − 644 = −43 correct answers. At 3,072 it was 763 − 674 = +89. The paired difference in those gaps is +132 answers, or +8.80 points (95% interval 6.73 to 10.93). The seed-specific differences at 512 were −3, −16 and −24 and at 3,072 they were +42, +32 and +15. The replay stores this calculation under `equal_token_test`. It controls the response-token budget while allowing source, coverage and update counts to differ.
+
+The length-control records show 2,153 first-pass acceptances and 1,898 more on retry. Four targets were infeasible. Among the 1,129 exclusions, 618 had at least one completed response with the correct final answer. The [replay tests](../tests/test_budget_replay.py) verify those counts, the opening example and the two archived scoring limits.
+
 ## Sensitivity and masked review
 
 The [follow-up analysis](../experiment-record-retained-free/analysis.md) omits each seed from both sides of the matched versus free comparison in turn. At 3,072 tokens the remaining two seeds gave gains of 1.40, 4.50 and 3.10 percentage points. The same code repeats this analysis at 4,096 and 8,192 tokens.
@@ -65,12 +82,13 @@ The [original batch timings](generation-timings.csv) include logged retries. The
 
 ## Offline check
 
-From the project or extracted ZIP root, use the following commands. Package installation needs internet access once. The checks use saved outputs only. The original audit also supports a standard-library check without `--regrade` or bootstrap intervals.
+Use the following commands from the project directory in the repository. The extracted submission has its own [verification instructions](submission/README.md). Package installation needs internet access once. The checks use saved outputs only. The original audit also supports a standard-library check without `--regrade` or bootstrap intervals.
 
 ```bash
 uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python numpy==2.3.5 math-verify==0.9.0 pytest
+uv pip install --python .venv/bin/python -r final-report/submission/requirements.txt
 .venv/bin/python -m pytest -q tests
+.venv/bin/python final-report/budget_replay.py
 .venv/bin/python experiment-record-2026-12-05/audit.py --regrade > original-audit.json
 .venv/bin/python experiment-record-retained-free/audit.py
 .venv/bin/python experiment-record-retained-free/review.py
@@ -80,9 +98,11 @@ The first audit checks all earlier predictions and rewrites. The second regrades
 
 ## Rebuild the paper
 
-The vector figure is included. Optionally regenerate it with `python3 final-report/plot_budget.py` and ReportLab 4.4.10. With TeX Live, latexmk, BibTeX, Times and Courier installed, build from the project or extracted ZIP root.
+The three vector figures are included. With the Python environment above, TeX Live, latexmk, BibTeX, Times and Courier, rebuild from the project directory.
 
 ```bash
+.venv/bin/python final-report/plot_comparisons.py
+.venv/bin/python final-report/plot_budget.py
 cd final-report
 latexmk -pdf -halt-on-error final-report.tex
 cp final-report.pdf final-report-Junyi-He.pdf
@@ -113,4 +133,4 @@ bash server/run_retained_free.sh export
 
 ## AI assistance and decisions
 
-Claude and Codex assisted with implementation. Codex ran the experiments, inspected outputs, regraded the predictions, wrote verification code and helped draft the report. The [November pilot](../progress-2026-11-25/evidence/cap_comparison_4096.json) motivated a common development-based scoring cap. The first length prompt failed on 15 of 16 examples, so retries used explicit token feedback. The smaller public lead could have reflected filtering. The added control fixed the training IDs and update count before comparing rewrite strategies. Codex reviewed the masked cases and drafted the case notes. The checks reconstruct the sampled texts and numerical results on CPU. The labels record one model's qualitative assessment of the reasoning.
+Claude and Codex assisted with implementation. Codex ran the experiments, inspected outputs, regraded the predictions, wrote verification code and helped draft the report. The [November pilot](../progress-2026-11-25/evidence/cap_comparison_4096.json) motivated a common development-based scoring cap. The first length prompt failed on 15 of 16 examples, so retries used explicit token feedback. The smaller public lead could have reflected filtering. The added control fixed the training IDs and update count before comparing rewrite strategies. Codex reviewed the masked cases and drafted the case notes. The checks reconstruct the sampled texts and numerical results on CPU. The labels record one model's qualitative assessment of the reasoning. Codex proposed the multi-limit replay and drafted the figures. The replay retains the original grading procedure and separates the exploratory limits from the primary evaluation.
