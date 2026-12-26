@@ -1,5 +1,7 @@
 # Verifying the math distillation study
 
+[GitHub repository](https://github.com/junyii37/llm-26-fall-coursework) · [Final project directory](https://github.com/junyii37/llm-26-fall-coursework/tree/main/workspace/final-project)
+
 The paper is in `report/report.pdf`. Start with `experiments/experiment_record.md` for the protocol, key results and evidence locations. All paths below are relative to the extracted ZIP root. Keep `code/`, `experiments/` and `report/` together.
 
 ## CPU verification
