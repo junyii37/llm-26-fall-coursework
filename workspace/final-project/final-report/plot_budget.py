@@ -17,7 +17,7 @@ def draw(source, dest):
     if len(rows) != 19 or len({r["run"] for r in rows}) != 19:
         raise ValueError("Expected one baseline and 18 trained models")
     ink, gray, grid = "#192C3A", "#516477", "#DBE3EA"
-    blue, green, plum = "#28559A", "#007561", "#843E65"
+    slate, green, blue = "#48556C", "#007563", "#1B5CAE"
     canvas = Canvas(str(dest), pagesize=(470, 171), invariant=True)
     canvas.setTitle("MATH-500 accuracy and supervised response tokens")
     canvas.setAuthor("Junyi He")
@@ -56,9 +56,9 @@ def draw(source, dest):
         ("eqex", "answer", "Answer only", gray, 9, -3, "left"),
         ("eqtok", "short", "Public short", green, -10, -3, "right"),
         ("eqex", "short", "Public short", green, 10, -3, "left"),
-        ("eqex", "rewrite", "Rewrite (shared)", plum, -10, -3, "right"),
-        ("eqtok", "long", "Long", blue, -10, -3, "right"),
-        ("eqex", "long", "Long", blue, -9, -3, "right"),
+        ("eqex", "rewrite", "Free (shared)", blue, -10, -3, "right"),
+        ("eqtok", "long", "Long", slate, -10, -3, "right"),
+        ("eqex", "long", "Long", slate, -9, -3, "right"),
     ]:
         group = [r for r in rows if r["regime"] == regime and r["condition"] == condition]
         if sorted(r["seed"] for r in group) != ["1", "2", "3"]:

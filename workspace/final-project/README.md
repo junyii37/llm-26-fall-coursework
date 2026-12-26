@@ -1,20 +1,30 @@
-# Solution Length, Completion, and Accuracy in Math Distillation
+# Output Budgets Can Reverse the Ranking of Math Distillation Targets
 
-**Junyi He · CS40008.01 · Fall 2026**
+Junyi He · Fudan University · NLP and LLMs · Fall 2026
 
-[Paper](final-report/final-report-Junyi-He.pdf) · [Submission ZIP](final-report/final-project-Junyi-He.zip) · [Experiment record](final-report/experiment-record.md) · [Reviewer guide](SUBMISSION.md)
+[Read the paper](final-report/final-report-Junyi-He.pdf) · [Experiment record](final-report/experiment-record.md) · [Check the results](SUBMISSION.md) · [LaTeX source](final-report/final-report.tex)
 
-On the same 5,180 training questions, free rewrites improved MATH-500 accuracy by **16.07 points** over long solutions. The student finished many more answers. On 4,051 retained questions, a longer, length-matched rewrite improved accuracy by **3.00 points** over the free rewrite (paired 95% interval 0.27 to 5.73). It finished fewer answers, yet gained 51 correct responses on jointly completed pairs and lost six on pairs with one completion.
+**The preferred rewrite changes with the output limit.** At 512 tokens the student trained on shorter rewrites led by 5.27 percentage points. At the development-selected limit of 3,072 the student trained on length-matched rewrites led by 3.00 points. Relaxing the limit admitted 154 more correct responses for Matched and 30 for Free, an 8.27-point change in the gap (paired 95% interval 6.33 to 10.34).
 
-The paper and ZIP include the base model, all 27 trained adapters' results and 19,600 predictions. The main analysis holds training questions or supervised tokens fixed. The two follow-ups investigate the rewrite strategy and selection of training questions. The retained comparison keeps question order and optimizer steps fixed while changing instructions, content and the number of supervised tokens.
+[![MATH-500 accuracy by output limit and paired differences for the two rewrites](final-report/output-budgets.png)](final-report/output-budgets.pdf)
 
-## Evidence
+## Comparing the same training problems
 
-- [Primary study and length-matched follow-up](experiment-record-2026-12-05/README.md) cover 17,500 predictions and the development-based scoring limit.
-- [Retained-question control](experiment-record-retained-free/README.md) adds 2,100 predictions, 69 timed batches and a [paired analysis](experiment-record-retained-free/analysis.md). The [GPU protocol](gpu-plan.md) preserves the run sequence.
-- [Masked review and seed sensitivity](experiment-record-retained-free/analysis.md#masked-review-of-completed-responses) link 48 judgments to the saved responses and compare the results after omitting each training seed.
-- The [proposal](../projects/proposal-何俊懿-26210980043.pdf) and [progress report](progress-2026-11-25/progress-report-Junyi-He.pdf) document the initial hypotheses and evaluation pilot.
+All three conditions below use the same 4,051 training questions, order within seed and 254 updates. Free rewrites leave length open. Matched rewrites target the length of a second teacher's solution. Public short uses that teacher's solutions directly.
 
-## Verification and packaging
+| Output limit | Free | Matched | Public short | Matched minus Free |
+|---|---:|---:|---:|---:|
+| 512 | **42.73%** | 37.47% | 39.73% | −5.27 points |
+| 1,024 | 44.73% | 46.40% | **49.67%** | +1.67 points |
+| 3,072 (primary) | 44.73% | 47.73% | **50.07%** | +3.00 points |
+| 8,192 | 44.73% | 47.80% | **50.07%** | +3.07 points |
 
-Follow the [offline checks](final-report/experiment-record.md#offline-check) from this directory or an extracted submission. No model weights or server connection are needed for regrading. To update the submission from a repository checkout, [rebuild the paper](final-report/experiment-record.md#rebuild-the-paper), then run `python3 final-report/build_submission.py` here. The packager uses an explicit file list and verifies the resulting archive against the sources.
+Each cell averages three training seeds on all 500 MATH-500 questions. The [budget analysis](final-report/budget_replay.py) rescores archived greedy responses under a common completion and grading rule. The multi-limit comparison is exploratory. It holds the generated answers fixed and measures when each correct completion becomes available.
+
+## How the study developed
+
+1. On all 5,180 training problems, Free improved accuracy from 28.87% to 44.93% over the long teacher solutions. Most of the gain came from finishing more answers. Free also led by 15.33 points at equal supervised tokens. See the [training comparisons](final-report/training-design.pdf) and [primary study](experiment-record-2026-12-05/README.md).
+2. Public short scored higher despite more truncations. I matched its target lengths and then trained a [retained Free control](experiment-record-retained-free/README.md) to remove the difference in training IDs. At 3,072 tokens, Matched gained 51 correct answers on joint completions and lost six elsewhere.
+3. The [masked review](experiment-record-retained-free/analysis.md#masked-review-of-completed-responses) documents why final-answer credit can hide reasoning errors. A [paired analysis](experiment-record-retained-free/analysis.md) checks the effect of omitting each seed.
+
+The [proposal](../projects/proposal-何俊懿-26210980043.pdf) and [progress report](progress-2026-11-25/progress-report-Junyi-He.pdf) record the initial hypotheses and pilot. The [GPU protocol](gpu-plan.md) describes the retained control. The [verification guide](SUBMISSION.md) covers all 19,600 archived predictions, the three figures, the eight tables and the eLearning package.

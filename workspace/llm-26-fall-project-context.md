@@ -1,6 +1,6 @@
 # Fudan NLP and LLMs project context
 
-Historical course notes from November 14, 2026 (Asia/Shanghai). For the current project design, measured results and first steps on the company GPU server, start with the [current paper and GPU handoff](final-project/README.md). The [private workspace guide](README.md) describes how assignments and project files are now shared between computers.
+Historical course notes from November 14, 2026 (Asia/Shanghai). For the current project design, measured results and first steps on the company GPU server, start with the [current paper and GPU handoff](final-project/README.md). The [workspace guide](README.md) describes how assignments and project files are now shared between computers.
 
 ## Course and workspace
 
@@ -12,11 +12,11 @@ English.
 
 - [Public course repository](https://github.com/baojian/llm-26-fall) and
   [course website](https://baojian.github.io/llm-26-fall/).
-- The outer Git checkout contains public course materials. The ignored
-  `workspace/` directory contains Adrian's private work. Start with
+- This public repository contains the course materials. The tracked
+  `workspace/` directory contains Adrian’s coursework. Start with
   [workspace guidance](README.md), [course README](../README.md), and
   [repository instructions](../AGENTS.md).
-- `workspace/assignments/` contains private A1 and A2 working copies.
+- `workspace/assignments/` contains A1 and A2 working copies.
   `workspace/notes/` contains quiz notes. `workspace/projects/` contains the
   written project proposal. `workspace/final-project/` contains the experiment
   implementation and local data. See the assignment handoff below for A1

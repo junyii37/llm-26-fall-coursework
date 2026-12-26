@@ -1,4 +1,8 @@
-# Private LLM coursework
+# Public LLM coursework
+
+This public repository contains Junyi He’s work for Fudan University’s Fall 2026 NLP and LLMs course. The [final paper](final-project/final-report/final-report-Junyi-He.pdf), [code and results](final-project/README.md), and [reproduction guide](final-project/SUBMISSION.md) are available here. Formal submission takes place on eLearning.
+
+## Coursework
 
 Course releases are in `assignments/`. Personal solutions, results and submission archives for A1 and A2 are in `workspace/assignments/`. For A3, copy the starter into your workspace once, before editing. From the repository root:
 
@@ -9,11 +13,11 @@ cd workspace/assignments/a3-sft-rm-ppo
 
 Follow the [A3 runtime guide](../assignments/a3-sft-rm-ppo/runtime.md) for the GPU on the machine you are using. Each assignment has its own setup instructions.
 
-The [final project](final-project/README.md) includes the December 19 paper, the completed 4,051-question control, both offline audits and the [submission ZIP](final-project/final-report/final-project-Junyi-He.zip). The [school A100 helpers](remote/a100/README.md) target a different environment.
+The [school A100 helpers](remote/a100/README.md) target a different environment.
 
 ## Working from two computers
 
-Clone the private repository on each computer using your own GitHub login. Before working, run `git pull --ff-only`. After working, commit the files you want to transfer and run `git push`. New assignment directories under `workspace/assignments/` are eligible for tracking. Environments, caches and new model checkpoints are ignored by default.
+Clone this repository on each computer using your GitHub account. Before working, run `git pull --ff-only`. Use a feature branch and a pull request for changes. Review staged files before publishing. Environments, caches and new model checkpoints are ignored by default.
 
 To receive future releases, register the instructor repository once per clone:
 
@@ -21,4 +25,4 @@ To receive future releases, register the instructor repository once per clone:
 git remote add upstream https://github.com/baojian/llm-26-fall.git
 ```
 
-When the course publishes an update, run `git fetch upstream`, then `git merge upstream/main` on your private main branch. Push coursework to `origin`, which points to your private repository.
+When the course publishes an update, run `git fetch upstream`, then integrate `upstream/main` on a feature branch. The `origin` remote points to this public coursework repository.
