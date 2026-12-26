@@ -1,6 +1,6 @@
 # A1 report
 
-Student ID: 26210980043
+junyii37
 
 All reported metrics come from this submission's `results.json` or saved
 experiment runs. Sections 2 to 4 summarize the samples, design choice, and

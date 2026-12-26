@@ -215,7 +215,7 @@
     "logical_cpus": 128,
     "threads": 1,
     "command": [
-      "/inspire/hdd/project/fdu-llm-26-fall/public/hejunyi/llm-26-fall/workspace/assignments/a2-build-a-small-lm/.venv/bin/python",
+      "/inspire/hdd/project/fdu-llm-26-fall/public/junyii37/llm-26-fall/workspace/assignments/a2-build-a-small-lm/.venv/bin/python",
       "run.py",
       "suite",
       "--out",

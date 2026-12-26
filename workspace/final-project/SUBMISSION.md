@@ -1,8 +1,8 @@
 # Output Budgets Can Reverse the Ranking of Math Distillation Targets
 
-Junyi He · Fudan University · CS40008.01 · Fall 2026 · Student ID 26210980043
+junyii37
 
-Start with the [paper](final-report/final-report-Junyi-He.pdf). The main text ends on page 6. References and appendices follow. The [experiment record](final-report/experiment-record.md) documents the data, models, commands, costs, checks and AI assistance. The archive includes code and evidence for the untuned base and 27 LoRA runs. It excludes model weights.
+Start with the [paper](final-report/final-report-junyii37.pdf). The main text ends on page 6. References and appendices follow. The [experiment record](final-report/experiment-record.md) documents the data, models, commands, costs, checks and AI assistance. The archive includes code and evidence for the untuned base and 27 LoRA runs. It excludes model weights.
 
 ## Reproduce the results
 
@@ -31,18 +31,18 @@ The first audit checks 17,500 original predictions and both sets of teacher rewr
 | Table 7 and Appendices A and D | [Table checks](tests/test_report_tables.py), [original evidence](experiment-record-2026-12-05/README.md), [retained evidence](experiment-record-retained-free/README.md) |
 | Figures 1 and 2, Table 8, Section 8 and Appendix B | [Plot code](final-report/plot_comparisons.py), [replay and resampling](final-report/budget_replay.py), [verification](tests/test_budget_replay.py) |
 | Training and evaluation | [Training code](fp/), [ROCm scripts](server/rocm_dec03/), [retained control](server/retained_free.py), [inputs](data/), [GPU protocol](gpu-plan.md) |
-| Earlier checkpoints | [Proposal](../projects/proposal-何俊懿-26210980043.pdf) and [progress report](progress-2026-11-25/progress-report-Junyi-He.pdf) |
+| Earlier checkpoints | [Proposal](../projects/proposal-junyii37.pdf) and [progress report](progress-2026-11-25/progress-report-junyii37.pdf) |
 
 The two prediction archives are [report-evidence.tar.gz](experiment-record-2026-12-05/report-evidence.tar.gz) and [retained-free-evidence.tar.gz](experiment-record-retained-free/retained-free-evidence.tar.gz). The audit scripts read the compressed files directly. The [paper source](final-report/final-report.tex), bibliography, ACL style and three vector figures are included.
 
-## Build the eLearning package
+## Build the public project archive
 
 After any source changes, [recompile the paper](final-report/experiment-record.md#rebuild-the-paper). From `workspace/final-project/`, run the following with the environment above.
 
 ```bash
 .venv/bin/python final-report/build_submission.py
-.venv/bin/python -m zipfile -e outputs/project-26210980043.zip outputs/review
+.venv/bin/python -m zipfile -e outputs/project-junyii37.zip outputs/review
 .venv/bin/python outputs/review/code/verify.py --full
 ```
 
-The package contains `report/report.pdf`, `code/README.md`, `code/requirements.txt`, source files, `experiments/experiment_record.md`, settings, logs and results. The builder verifies each file and keeps the ZIP under the ignored `outputs/` directory. It includes no model weights. The [offline guide](final-report/submission/README.md) describes commands for the extracted ZIP. Use eLearning for formal submission.
+The package contains `report/report.pdf`, `code/README.md`, `code/requirements.txt`, source files, `experiments/experiment_record.md`, settings, logs and results. The builder verifies each file and keeps the ZIP under the ignored `outputs/` directory. It includes no model weights. The [offline guide](final-report/submission/README.md) describes commands for the extracted ZIP. The public archive uses the GitHub handle. The private eLearning submission uses the student ID.

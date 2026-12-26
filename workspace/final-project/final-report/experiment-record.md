@@ -1,10 +1,10 @@
-# Experiment record · Junyi He · CS40008.01
+# Experiment record · junyii37 · CS40008.01
 
 The primary experiment compares long solutions, free rewrites and public short solutions for Qwen3-0.6B-Base under fixed question and response-token budgets. Two exploratory follow-ups compared matched rewrites with public short solutions and then with the original free rewrites on the same 4,051 training questions.
 
 ## Evidence and versions
 
-The [paper](final-report-Junyi-He.pdf) uses the [ACL style](https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409). Code lives in [fp](../fp/) and [server](../server/). The [prepared inputs](../data/) and two archives cover 27 trained adapters and the untuned base. Each model contributed 200 development and 500 test predictions, for 19,600 in total.
+The [paper](final-report-junyii37.pdf) uses the [ACL style](https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409). Code lives in [fp](../fp/) and [server](../server/). The [prepared inputs](../data/) and two archives cover 27 trained adapters and the untuned base. Each model contributed 200 development and 500 test predictions, for 19,600 in total.
 
 - [Original study](../experiment-record-2026-12-05/README.md) includes 17,500 predictions, 24 training logs, rewrites, the frozen cap and analyses. Original measurement snapshot `3f37f05cdbe932eddc19de7f9b9701e90fa7af0a`.
 - [Retained free control](../experiment-record-retained-free/README.md) includes 2,100 predictions, three training logs, 69 timed batches and all paired comparisons. Runner revision `f4d1f494292500f44534ca358ac99dbd6cc07312`, verified evidence revision `f2cedd89e4840a5abc55ef0220e51f0bed16d997`.
@@ -105,7 +105,7 @@ The three vector figures are included. With the Python environment above, TeX Li
 .venv/bin/python final-report/plot_budget.py
 cd final-report
 latexmk -pdf -halt-on-error final-report.tex
-cp final-report.pdf final-report-Junyi-He.pdf
+cp final-report.pdf final-report-junyii37.pdf
 ```
 
 ## Original GPU workflow

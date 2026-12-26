@@ -10,7 +10,7 @@ import json
 import os
 from pathlib import Path
 import sys, tarfile
-root = Path('/inspire/hdd/project/fdu-llm-26-fall/public/hejunyi/llm-26-fall/workspace/assignments')
+root = Path('/inspire/hdd/project/fdu-llm-26-fall/public/junyii37/llm-26-fall/workspace/assignments')
 skip = {'.venv', '__pycache__', '.pytest_cache', '.mypy_cache'}
 def digest(path):
     h = hashlib.sha256()

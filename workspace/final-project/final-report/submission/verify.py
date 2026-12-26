@@ -22,7 +22,7 @@ def prepare(dest):
         for base in (CODE, EVIDENCE):
             if (base / folder).is_dir():
                 shutil.copytree(base / folder, dest / folder, dirs_exist_ok=True)
-    shutil.copyfile(BUNDLE / "report/report.pdf", dest / "final-report/final-report-Junyi-He.pdf")
+    shutil.copyfile(BUNDLE / "report/report.pdf", dest / "final-report/final-report-junyii37.pdf")
 
 
 def verify(work, full):

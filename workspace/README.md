@@ -1,10 +1,12 @@
 # Public LLM coursework
 
-This public repository contains Junyi He’s work for Fudan University’s Fall 2026 NLP and LLMs course. The [final paper](final-project/final-report/final-report-Junyi-He.pdf), [code and results](final-project/README.md), and [reproduction guide](final-project/SUBMISSION.md) are available here. Formal submission takes place on eLearning.
+This public repository contains junyii37’s work for Fudan University’s Fall 2026 NLP and LLMs course. The [final paper](final-project/final-report/final-report-junyii37.pdf), [code and results](final-project/README.md), and [reproduction guide](final-project/SUBMISSION.md) are available here. Formal submission takes place on eLearning.
 
 ## Coursework
 
-Course releases are in `assignments/`. Personal solutions, results and submission archives for A1 and A2 are in `workspace/assignments/`. For A3, copy the starter into your workspace once, before editing. From the repository root:
+The original assignment releases are in `assignments/`. The A1–A3 reports, results and ZIPs in `workspace/assignments/` are public copies. They use the GitHub handle in bylines, filenames and machine paths. The private eLearning submissions are separate.
+
+To open the A3 workspace, run these commands from the repository root.
 
 ```bash
 test -d workspace/assignments/a3-sft-rm-ppo || cp -R assignments/a3-sft-rm-ppo workspace/assignments/

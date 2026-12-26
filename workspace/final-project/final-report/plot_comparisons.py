@@ -30,7 +30,7 @@ class Figure(Canvas):
     def __init__(self, filename, title, height):
         super().__init__(str(HERE / filename), pagesize=(470, height), invariant=True)
         self.setTitle(title)
-        self.setAuthor("Junyi He")
+        self.setAuthor("junyii37")
         self.setLineJoin(1)
 
     def text(self, x, y, label, size=9.4, color=INK, align="left", face=ROMAN):

@@ -26,6 +26,4 @@ checks that the saved weights reproduce the minimum development loss.
 schema/report checks, and hashes matched between the server and local copies.
 `before-final-audit-results.json` and `before-final-audit-report.md` preserve
 the preceding values; the root `results.json` and `report.md` contain the
-corrected final results. The official packager created `a1-26210980043.zip`; integrity and all seven
-archived files were verified. An identical copy is in the local Downloads
-folder for the student to upload manually to eLearning.
+corrected final results. The public archive `a1-junyii37.zip` contains the same seven files with a public byline. The original checksums refer to the private submission. The public copy has separate checksums in `public_copy`.

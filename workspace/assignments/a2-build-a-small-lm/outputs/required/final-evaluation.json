@@ -22,7 +22,7 @@
     "logical_cpus": 6,
     "threads": 2,
     "command": [
-      "/Users/hejunyi/.cache/uv/builds-v0/.tmpsqpyyf/bin/python",
+      "/Users/junyii37/.cache/uv/builds-v0/.tmpsqpyyf/bin/python",
       "run.py",
       "finalize",
       "--out",

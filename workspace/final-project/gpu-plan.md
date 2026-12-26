@@ -52,4 +52,4 @@ Preserve `manifest.json`, `results.json`, each `runs/free-s*/environment.json`, 
 bash server/run_retained_free.sh export
 ```
 
-The [validated evidence](experiment-record-retained-free/retained-free-evidence.tar.gz) and [paired analysis](experiment-record-retained-free/paired-analysis.json) are available offline. The [paper](final-report/final-report-Junyi-He.pdf) and submission ZIP include this control. The [experiment record](final-report/experiment-record.md) accounts for the additional GPU time and documents AI assistance.
+The [validated evidence](experiment-record-retained-free/retained-free-evidence.tar.gz) and [paired analysis](experiment-record-retained-free/paired-analysis.json) are available offline. The [paper](final-report/final-report-junyii37.pdf) and submission ZIP include this control. The [experiment record](final-report/experiment-record.md) accounts for the additional GPU time and documents AI assistance.
