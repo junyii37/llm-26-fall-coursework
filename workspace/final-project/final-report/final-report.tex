@@ -4,6 +4,20 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{microtype,graphicx,booktabs,amsmath}
+\definecolor{ink}{HTML}{242433}
+\definecolor{freeink}{HTML}{107570}
+\definecolor{matchink}{HTML}{805487}
+\definecolor{linkink}{HTML}{266F70}
+\hypersetup{citecolor=linkink,linkcolor=linkink,urlcolor=linkink}
+\captionsetup{labelfont={bf,color=ink}}
+\newcommand{\thead}[1]{\textcolor{ink}{{\sffamily\fontsize{9}{10}\selectfont #1}}}
+\newcommand{\studytable}{%
+  \centering\small
+  \setlength{\heavyrulewidth}{0.62pt}%
+  \setlength{\lightrulewidth}{0.34pt}%
+  \setlength{\cmidrulewidth}{0.26pt}%
+  \setlength{\tabcolsep}{2.5pt}%
+  \renewcommand{\arraystretch}{1.10}}
 \hypersetup{pdftitle={Output Budgets Can Reverse the Ranking of Math Distillation Targets},pdfauthor={Junyi He}}
 \title{Output Budgets Can Reverse the Ranking\\of Math Distillation Targets}
 \author{Junyi He\\Fudan University\\CS40008.01, Fall 2026\\Student ID 26210980043\\[2pt]
@@ -23,11 +37,11 @@ I compare long solutions, concise rewrites and a second teacher's shorter soluti
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{training-design.pdf}
-\caption{Three comparisons of training targets. \textbf{A} uses all 5,180 questions. \textbf{B} spends at most 1,469,392 response tokens per epoch. Bars in B show mean coverage and labels give the range across seeds. \textbf{C} uses the same 4,051 questions with identical batches at each optimizer step within a seed. Lengths count student tokens. Dashes mark conditions outside a comparison.}
+\caption{Three training comparisons. \textbf{A} uses all 5,180 questions. \textbf{B} shows mean coverage at 1,469,392 response tokens per epoch. Coverage ranges from 1,061 to 1,108 for Long and 3,371 to 3,420 for Public short. \textbf{C} holds the 4,051 retained questions and their order fixed within each seed. All lengths use the student's tokenizer.}
 \label{fig:design}
 \end{figure*}
 
-Across three seeds, the shortest worked solutions produced the fewest truncations, but the second teacher's solutions gave higher accuracy. I therefore tested two ways to rewrite the original solutions. Pairing responses by problem and training seed reveals why the ranking changes. Relaxing the limit from 512 to 3,072 admits 154 more correct responses from the student trained on longer rewrites and only 30 more from its counterpart.
+Rewriting without a length target (\emph{Free}) helped the student finish more often, yet the second teacher's solutions scored higher. I therefore tried matching that teacher's solution length (\emph{Matched}). \textbf{The ranking of the two rewrites depends on the output limit.} Raising it from 512 to 3,072 tokens admitted 154 more correct answers for Matched and only 30 more for Free (Figure~\ref{fig:limits}).
 
 \section{Related work}
 \paragraph{Choosing the training solution.}
@@ -57,22 +71,23 @@ In a 16-problem pilot, the untuned model answered five correctly at 512 tokens a
 \paragraph{Paired estimates.}
 I pair responses by question and seed, giving 1,500 pairs per test comparison. For 95\% intervals I resample questions 10,000 times, keeping all conditions and seeds together (Appendix~\ref{app:split}).
 
+\newpage
 \section{Shortening long solutions}
 
 \begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lrr@{}}
+\studytable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-Training solution & Same questions & Same tokens\\
+\thead{Target} & \thead{Fixed questions} & \thead{Fixed tokens}\\
 \midrule
 Public short & \textbf{50.33} & \textbf{50.87}\\
-Free rewrite & 44.93 & 44.93\\
-Original long & 28.87 & 29.60\\
+\textcolor{freeink}{Free} & 44.93 & 44.93\\
+Long & 28.87 & 29.60\\
 Answer only & 13.00 & ---\\
 Untuned & 19.40 & 19.40\\
 \bottomrule
-\end{tabular}
-\caption{MATH-500 accuracy (\%) at 3,072 tokens. Each trained score averages three seeds. Free and the untuned baseline are shared across columns.}
+\end{tabular*}
+\caption{MATH-500 accuracy (\%) at 3,072 tokens. Means use three seeds. Both columns share the Free runs and untuned baseline.}
 \label{tab:main}
 \end{table}
 
@@ -92,26 +107,25 @@ The model trained on long solutions still left 886 responses unfinished at 8,192
 If finishing more often accounts for the advantage of Free over Long, the extra correct answers should concentrate on pairs where only one model finishes. Table~\ref{tab:completion} separates these pairs from those where both finish.
 
 \begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrr@{}}
+\studytable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Completion & Pairs & Wins & Losses & Net\\
+\thead{Finished} & \thead{Pairs} & \thead{Wins} & \thead{Losses} & \thead{Net}\\
 \midrule
-\multicolumn{5}{@{}l}{\textit{Free rewrite vs.\ long, 5,180 training records}}\\
+\multicolumn{5}{@{}l}{\textcolor{freeink}{\textbf{Free $-$ Long}}\quad 5,180 questions}\\
 Both & 600 & 47 & 92 & $-45$\\
 Only one & 865 & 287 & 1 & $+286$\\
 Neither & 35 & 0 & 0 & 0\\
 Total & 1,500 & 334 & 93 & $\mathbf{+241}$\\
 \midrule
-\multicolumn{5}{@{}l}{\textit{Matched vs.\ free rewrite, 4,051 training records}}\\
+\multicolumn{5}{@{}l}{\textcolor{matchink}{\textbf{Matched $-$ Free}}\quad 4,051 questions}\\
 Both & 1,382 & 184 & 133 & $+51$\\
 Only one & 104 & 4 & 10 & $-6$\\
 Neither & 14 & 0 & 0 & 0\\
 Total & 1,500 & 188 & 143 & $\mathbf{+45}$\\
 \bottomrule
-\end{tabular}
-\caption{Paired outcomes at 3,072 tokens. A win means only the first model answered correctly. A loss means only the second did. The net counts sum over 500 questions and three seeds for each comparison.}
+\end{tabular*}
+\caption{Outcomes at 3,072 tokens for 500 questions and three seeds. A win or loss means that only the first or only the second student earned credit, respectively.}
 \label{tab:completion}
 \end{table}
 
@@ -124,6 +138,7 @@ The comparison on 600 pairs selects on the very responses being scored. I theref
 
 Across the three folds, this procedure selected 378 pairs covering 192 questions. The model trained on free rewrites answered 270 correctly, compared with 216 for the model trained on long solutions. The difference was 14.29 points (95\% interval 8.01 to 20.94). Even on these questions, the model trained on long solutions left 99 responses unfinished, compared with one for free rewrites. The lead for Long on joint completions therefore depends on the selection rule.
 
+\newpage
 \section{Rewriting to a target length}
 \label{sec:retained}
 On the full training set, public short solutions averaged 148 tokens more than free rewrites and led by 5.40 points. I used the length of each public short solution as a target for a second rewrite of the corresponding long solution.
@@ -140,49 +155,47 @@ Only 2,153 rewrites passed on the first attempt. Retries added 1,898. Of the 1,1
 I recovered the free rewrites for the 4,051 retained IDs and trained three new adapters. All three conditions used two epochs and 254 updates. Within each seed, the same questions contributed to each update. Matched rewrites averaged 432 tokens and free rewrites 273, a 58.4\% increase in supervision.
 
 \begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{3.1pt}
-\begin{tabular}{@{}lrrrrr@{}}
+\studytable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Solution & Seed 1 & Seed 2 & Seed 3 & Mean & Trunc.\\
+\thead{Target} & \thead{Seed 1} & \thead{Seed 2} & \thead{Seed 3} & \thead{Mean} & \thead{Trunc.}\\
 \midrule
-Public short & 50.0 & 49.0 & 51.2 & 50.07 & 6.73\\
-Matched & 48.8 & 45.8 & 48.6 & 47.73 & 6.13\\
-Free & 42.6 & 45.8 & 45.8 & 44.73 & 2.67\\
+Public short & 50.0 & 49.0 & 51.2 & \textbf{50.07} & 6.73\\
+\textcolor{matchink}{Matched} & 48.8 & 45.8 & 48.6 & \textbf{47.73} & 6.13\\
+\textcolor{freeink}{Free} & 42.6 & 45.8 & 45.8 & \textbf{44.73} & 2.67\\
 \bottomrule
-\end{tabular}
-\caption{MATH-500 accuracy and truncation rates (\%) at 3,072 tokens. All three conditions use the same 4,051 training records. Truncation is averaged over seeds.}
+\end{tabular*}
+\caption{MATH-500 accuracy (\%) by seed and mean truncation rate (\%) at 3,072 tokens. The three targets use the same 4,051 training questions.}
 \label{tab:retained}
 \end{table}
 
 \begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrr@{}}
+\studytable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-Comparison & Gain & 95\% interval\\
+\thead{Comparison} & \thead{Gap} & \thead{95\% interval}\\
 \midrule
-Matched $-$ free & $\mathbf{+3.00}$ & $[0.27, 5.73]$\\
-Public $-$ free & $+5.33$ & $[2.53, 8.07]$\\
-Public $-$ matched & $+2.33$ & $[-0.27, 4.93]$\\
-Free $-$ free (full set) & $-0.20$ & $[-2.33, 2.00]$\\
+\textbf{Matched $-$ Free} & $\mathbf{+3.00}$ & $[0.27, 5.73]$\\
+Public short $-$ Free & $+5.33$ & $[2.53, 8.07]$\\
+Public short $-$ Matched & $+2.33$ & $[-0.27, 4.93]$\\
+Free $-$ Free (full set) & $-0.20$ & $[-2.33, 2.00]$\\
 \midrule
 Restricting both sets & $+0.07$ & $[-2.87, 2.87]$\\
 Total gap reduction & $+3.07$ & $[-0.33, 6.47]$\\
 \bottomrule
-\end{tabular}
-\caption{Paired differences in MATH-500 accuracy (percentage points) at 3,072 tokens. The last two rows track the reduction in the public lead after restricting the training set and after also changing the rewrite.}
+\end{tabular*}
+\caption{Paired accuracy gaps in points at 3,072 tokens. The last two rows show how much the Public short lead shrinks after filtering alone and after both filtering and matching.}
 \label{tab:contrasts}
 \end{table}
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{output-budgets.pdf}
-\caption{Rescoring greedy responses from the students trained on 4,051 questions. \textbf{A} shows the fraction of all responses that finished correctly by each limit. Dashed lines mark 512 and 3,072 tokens. \textbf{B} shows the paired accuracy difference with pointwise 95\% bootstrap intervals. Negative values favor Free. Only the 3,072-token limit was fixed on development data for the main evaluation.}
+\caption{The output limit reverses the ranking of Free and Matched. \textbf{A} connects the mean scores at two limits. \textbf{B} shows the Matched $-$ Free gap in percentage points (pp). Paired 95\% bootstrap intervals describe the change in this gap (A) and the gap at each marked limit (B). Only 3,072 was fixed before testing.}
 \label{fig:limits}
 \end{figure*}
 
 \paragraph{Accuracy rose as completion fell.}
-Before training the three new adapters, I chose the accuracy difference between matched and free rewrites as the primary comparison. Matching raised accuracy from 44.73\% to 47.73\%, a gain of 3.00 points (95\% interval 0.27 to 5.73, Table~\ref{tab:contrasts}). The number of truncated responses rose from 40 to 92.
+Before training the three new adapters, I chose the accuracy difference between matched and free rewrites as the primary comparison. Matching raised accuracy from 44.73\% to 47.73\%, a gain of 3.00 points (95\% interval 0.27 to 5.73, Table~\ref{tab:contrasts}). Truncations rose from 40 to 92.
 
 On the 1,382 pairs in which both responses finished, matched rewrites yielded 712 correct answers and free rewrites 661 (Table~\ref{tab:completion}). Those 51 extra correct answers outweighed a net loss of six on pairs with one completion. Holding out each seed in turn selected 1,297 pairs across 477 questions. Matched rewrites led by 690 correct answers to 644, a gain of 3.55 points (95\% interval 0.61 to 6.50).
 
@@ -190,10 +203,11 @@ On the 1,382 pairs in which both responses finished, matched rewrites yielded 71
 The gains were 6.2, 0.0 and 2.8 points across seeds. Seed 1 contributed 31 of the 45 additional correct answers. Omitting one seed at a time left a gain of 1.4 to 4.5 points. The interval included zero when I omitted seed 1 (Table~\ref{tab:seeds}).
 
 \paragraph{Training set selection.}
-Restricting both the public short and free rewrite conditions to the retained problems changed the public lead from 5.40 to 5.33 points. This comparison also reduced the number of updates from 324 to 254. Switching from free to matched rewrites on those same problems narrowed the lead to 2.33 points. The estimated reductions were therefore 0.07 and 3.00 points. The first interval includes zero. The point estimates attribute almost all of the narrowing to the choice of rewrite on the retained questions.
+Restricting both the public short and free rewrite conditions to the retained problems changed the public lead from 5.40 to 5.33 points. This comparison also reduced the number of updates from 324 to 254. Switching from free to matched rewrites on those same problems narrowed the lead to 2.33 points. The estimated reductions were therefore 0.07 and 3.00 points. The interval for the first change includes zero. The total reduction of 3.07 points is also uncertain (Table~\ref{tab:contrasts}).
 
 Public short and Matched differ by just 0.32\% in supervised tokens. They still differ in which steps the teacher includes and how it explains them. A length target leaves both choices to the rewriter.
 
+\newpage
 \section{The effect of the output budget}
 \label{sec:budget}
 Matched produced more correct answers at 3,072 tokens even though it left more responses unfinished. To test whether a stricter limit erases this gain, I rescored all 4,500 saved test responses from the three retained conditions. This analysis is exploratory.
@@ -204,37 +218,40 @@ Let $T_{sqr}$ be the saved response length for training condition $s$, question 
  A_s(b)=\frac{1}{3N}\sum_{q,r} C_{sqr}\,\mathbf{1}\{T_{sqr}\leq b\}.
 \label{eq:score}
 \end{equation}
-An earlier box in an unfinished response earns no credit. Neither the model nor the prompt sees $b$. Each rise in a curve in Figure~\ref{fig:limits}A therefore counts newly admitted correct completions.
+An unfinished response earns no credit even if it contains a correct box. Neither student sees $b$. Figure~\ref{fig:limits}B tracks the gap between the two rewrites as $b$ increases.
 
 \paragraph{The ranking reverses.}
-At 512 tokens, Free earned credit on 641 of 1,500 responses, ahead of Public short (596) and Matched (562). Matched trailed Free by 5.27 points (95\% interval $-8.07$ to $-2.47$). Even here, Matched gained 28 correct answers on jointly completed pairs. A loss of 107 on pairs with only one completion outweighed that gain.
+At 512 tokens, Free finished 1,215 of 1,500 responses and Matched finished 842. Free earned credit on 641, ahead of Public short (596) and Matched (562). Matched trailed Free by 5.27 points (95\% interval $-8.07$ to $-2.47$). Even here, Matched gained 28 correct answers on jointly completed pairs. A loss of 107 on pairs with only one completion outweighed that gain.
 
-At 3,072, Matched gained 51 on joint completions and lost only six elsewhere. The gap thus moved from $-79$ to $+45$ correct answers. Equivalently, Matched gained $716-562=154$ correct answers as the limit rose, while Free gained $671-641=30$. This difference of 124 is an 8.27-point swing (paired 95\% interval 6.33 to 10.34). I resampled the same questions at both limits to estimate uncertainty in the change.
+At 3,072 tokens, Matched gained 51 on joint completions and lost only six elsewhere. Its net margin went from $-79$ to $+45$ correct answers.
+
+\paragraph{Late correct answers.}
+Raising the limit added $716-562=154$ correct answers for Matched and $671-641=30$ for Free. The difference of 124 amounts to 8.27 percentage points (paired 95\% interval 6.33 to 10.34). I resampled the same questions at both limits to estimate uncertainty in this change.
 
 \paragraph{Sensitivity across seeds and limits.}
 The change favored Matched in each seed by 41, 38 and 45 answers, respectively. Seed 2 ended in a tie. At 1,024 tokens, Matched led by 1.67 points, with an interval spanning zero (Figure~\ref{fig:limits}B). Moving from 3,072 to 8,192 admitted just one more correct answer for Matched and none for Free. The ordering at the two highlighted limits is clearer than the precise location of a crossover.
 
-\paragraph{When correct answers arrive.}
+\paragraph{Diminishing returns.}
 Of Free's 671 correct answers at 3,072 tokens, 95.5\% were complete by 512. The corresponding shares were 78.5\% for Matched and 79.4\% for Public short. By 1,024, Free had earned all 671 of its eventual correct answers. Matched gained 20 more by 3,072, including 16 by 1,536.
 
-The development set shows the same ordering at the two highlighted limits. Free led Matched by 9.00 points at 512 and trailed by 2.83 at 3,072. Public short ranked first at 3,072 on both splits. Appendix~\ref{app:limits} gives the counts behind the curves.
+The development set shows the same ordering at the two highlighted limits. Free led Matched by 9.00 points at 512 and trailed by 2.83 at 3,072. Public short ranked first at 3,072 on both splits. Appendix~\ref{app:limits} gives the counts for all nine limits.
 
-The opening example contributes one of the 154 additional correct answers for Matched. Its substitution checks out. Other correct answers can conceal errors in the derivation.
+The opening example contributes one of the 154 late correct answers for Matched. Its substitution check is valid. I next examine whether a correct final answer always reflects sound reasoning.
 
+\newpage
 \section{Errors in completed solutions}
 \label{sec:review}
-Outcome and process supervision reward different properties of a solution \citep{lightman2023}. In this study, two responses can share a mathematical error and earn different scores. One problem asks for the larger of two consecutive positive even integers whose product is 288. Both models denoted the smaller integer by $x$ and set up $x(x+2)=288$. Both factored the resulting quadratic as $(x+16)(x-18)$, reversing the sign of the linear term. The correct factorization is
+Correct answers can hide flawed reasoning \citep{lightman2023}. One problem asks for the larger of two consecutive positive even integers whose product is 288. Both students called the smaller integer $x$, set up $x(x+2)=288$ and factored the quadratic as $(x+16)(x-18)$. This reverses the sign of the linear term. The correct factorization is
 \[
  x^2+2x-288=(x-16)(x+18).
 \]
 Both took $x=18$. Matched added two and returned 20. Free boxed 18, earning credit for the larger integer after treating it as the smaller one.
 
 \begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrr@{}}
+\studytable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-First issue in the solution & Credit & No credit\\
+\thead{First issue} & \thead{Credit} & \thead{No credit}\\
 \midrule
 Invalid inference or rule & 4 & 15\\
 Calculation error & 4 & 6\\
@@ -242,9 +259,9 @@ Omitted term or case & 0 & 1\\
 Reported the wrong result & 0 & 2\\
 No error identified & 16 & 0\\
 \midrule
-Total & 24 & 24\\
+\textbf{Total} & \textbf{24} & \textbf{24}\\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{Masked review of 24 pairs from 23 problems. Both responses finished and exactly one earned credit. The sample includes 12 wins per model.}
 \label{tab:review}
 \end{table}
@@ -255,7 +272,7 @@ Eight of the 24 credited responses contained an error (Table~\ref{tab:review}). 
 
 \newpage
 \section{Discussion and limitations}
-\paragraph{A check at equal training budgets.}
+\paragraph{Equal training budgets.}
 Matched used more supervision than Free. To see whether the ranking could also change under a fixed training budget, I rescored the equal-token runs in Table~\ref{tab:main}. Public short trailed Free by 2.87 points at 512 tokens and led by 5.93 at 3,072. The ranking reversed in all three seeds. The gap changed by 8.80 points (paired 95\% interval 6.73 to 10.93). Here the response-token budget is fixed, but the teacher and number of training questions differ.
 
 \paragraph{Choosing supervision.}
@@ -268,7 +285,7 @@ At a limit of 3,072, Free averaged 405 tokens per question, Public short 664 and
 Matching changed the instructions, retry feedback, content and amount of supervision together. The three-point gain applies to the 78.2\% of training records that passed the filter. The intervals measure variation across questions for one student architecture and three training seeds. Replay holds decoding fixed. A student given a deadline in its prompt could choose a different solution path.
 
 \section{Conclusion}
-The student trained on long solutions often repeated itself for thousands of tokens. Shortening the solutions helped primarily by reducing failures to finish. Among the two concise rewrites, the student that finished more often won at 512 tokens and lost at 3,072. Evaluating at the intended output limit reveals the cost of late answers. Inspecting derivations reveals errors that a correct final box can hide.
+The two rewrites reversed rank on MATH-500. Free led by 5.27 points at 512 tokens. Matched led by 3.00 at 3,072 as more of its correct answers arrived late. Students trained on the original long solutions often repeated themselves, and extra tokens rarely helped. Tracking when correct answers arrive distinguishes these two cases. Checking derivations also reveals errors that a correct final answer can hide.
 
 \clearpage
 \bibliography{references}
@@ -276,7 +293,7 @@ The student trained on long solutions often repeated itself for thousands of tok
 \appendix
 \begin{figure*}[t]
 \centering\includegraphics[width=0.96\textwidth]{training-budget.pdf}
-\caption{MATH-500 accuracy at 3,072 tokens versus mean supervision over two epochs. Bars show one standard deviation over seeds. Free rewrites define the shared budget.}
+\caption{Supervised tokens over two epochs and MATH-500 accuracy at 3,072 tokens. Whiskers show one standard deviation across three seeds. The two comparisons share the same Free runs.}
 \label{fig:tokens}
 \end{figure*}
 
@@ -291,28 +308,28 @@ Removing whitespace revealed one problem shared between training and development
 I resampled the 500 test questions with replacement 10,000 times, keeping all conditions and seeds for a question together. I recomputed the differences and held-out rates on each draw, preserving selection indicators. The 95\% percentile intervals describe variation across questions for the fitted models. The exploratory comparisons use no multiplicity adjustment.
 
 \begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}lrr@{}}
+\studytable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-Omitted seed & Gain & 95\% interval\\
+\thead{Omitted seed} & \thead{Gain} & \thead{95\% interval}\\
 \midrule
-None & $+3.00$ & $[0.27, 5.73]$\\
+\textbf{None} & $\mathbf{+3.00}$ & $[0.27, 5.73]$\\
 Seed 1 & $+1.40$ & $[-1.70, 4.50]$\\
 Seed 2 & $+4.50$ & $[1.40, 7.70]$\\
 Seed 3 & $+3.10$ & $[0.10, 6.20]$\\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{Accuracy gain in percentage points for matched over free rewrites on the retained set at 3,072 tokens. Each omission removes the same seed from both conditions.}
 \label{tab:seeds}
 \end{table}
 
 \begin{table*}[t]
-\centering\small
+\studytable
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
 \toprule
- & & Dev & \multicolumn{4}{c}{MATH-500 at 3,072} & At 8,192\\
+ & & \thead{Dev} & \multicolumn{4}{c}{\thead{MATH-500 at 3,072}} & \thead{At 8,192}\\
 \cmidrule(lr){4-7}
-Allocation & Supervision & Correct & Correct & Wrong & Truncated & No box & Correct\\
+\thead{Allocation} & \thead{Target} & \thead{Correct} & \thead{Correct} & \thead{Wrong} & \thead{Trunc.} & \thead{No box} & \thead{Correct}\\
 \midrule
 Untuned & None & 33.50 & 19.40 & 32.40 & 13.40 & 34.80 & 19.40\\
 \midrule
@@ -329,31 +346,31 @@ Equal tokens & Long & 37.67 & 29.60 & 8.93 & 61.40 & 0.07 & 29.93\\
  & Public short & 68.33 & 50.07 & 43.13 & 6.73 & 0.07 & 50.07\\
 \bottomrule
 \end{tabular*}
-\caption{Outcomes (\%) for every distinct training condition. Development accuracy uses the 3,072-token cap. The four central columns partition all test responses, allowing for rounding. Wrong and no box refer to completed answers. The last column rescores the same test generations at 8,192. The 5,180-record free rewrite also serves as the equal-token reference.}
+\caption{Outcome rates (\%). The four MATH-500 columns at 3,072 partition the responses. Wrong and no box both require completion. Dev uses the same limit. The last column rescores test responses at 8,192. Free on 5,180 questions is the equal-token reference.}
 \label{tab:rates}
 \end{table*}
 
 \newpage
 \begin{table*}[t]
-\centering\small
+\studytable
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
 \toprule
- & \multicolumn{3}{c}{Correct responses} & \multicolumn{2}{c}{Net by completion} & \multicolumn{2}{c}{Matched $-$ Free}\\
+ & \multicolumn{3}{c}{\thead{Correct responses}} & \multicolumn{2}{c}{\thead{Net by completion}} & \multicolumn{2}{c}{\thead{Matched $-$ Free}}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
-Limit & Free & Matched & Public short & Both & Only one & Points & 95\% interval\\
+\thead{Limit} & \thead{Free} & \thead{Matched} & \thead{Public short} & \thead{Both} & \thead{Only one} & \thead{Gap (pp)} & \thead{95\% interval}\\
 \midrule
 256 & 459 & 258 & 234 & $+11$ & $-212$ & $-13.40$ & $[-16.40, -10.53]$\\
-512 & 641 & 562 & 596 & $+28$ & $-107$ & $-5.27$ & $[-8.07, -2.47]$\\
+\textbf{512} & \textbf{641} & 562 & 596 & $+28$ & $-107$ & \textcolor{freeink}{$\mathbf{-5.27}$} & $[-8.07, -2.47]$\\
 1,024 & 671 & 696 & 745 & $+48$ & $-23$ & $+1.67$ & $[-1.13, 4.47]$\\
 1,536 & 671 & 712 & 751 & $+51$ & $-10$ & $+2.73$ & $[0.00, 5.47]$\\
 2,048 & 671 & 715 & 751 & $+51$ & $-7$ & $+2.93$ & $[0.20, 5.67]$\\
-3,072 & 671 & 716 & 751 & $+51$ & $-6$ & $+3.00$ & $[0.27, 5.73]$\\
+\textbf{3,072} & 671 & 716 & \textbf{751} & $+51$ & $-6$ & \textcolor{matchink}{$\mathbf{+3.00}$} & $[0.27, 5.73]$\\
 4,096 & 671 & 716 & 751 & $+50$ & $-5$ & $+3.00$ & $[0.27, 5.73]$\\
 6,144 & 671 & 716 & 751 & $+50$ & $-5$ & $+3.00$ & $[0.27, 5.73]$\\
 8,192 & 671 & 717 & 751 & $+50$ & $-4$ & $+3.07$ & $[0.33, 5.80]$\\
 \bottomrule
 \end{tabular*}
-\caption{MATH-500 results for the retained training set. Each condition has 1,500 responses at every limit. The two net counts sum to the difference in correct answers between Matched and Free. Pairs where neither finishes contribute zero. Dividing the sum by 15 yields the difference in percentage points.}
+\caption{MATH-500 results on the retained set (1,500 responses per condition). The two net counts sum to the difference in correct answers between Matched and Free. Dividing by 15 gives the gap in percentage points before rounding.}
 \label{tab:limits}
 \end{table*}
 
